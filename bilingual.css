@@ -1,0 +1,255 @@
+.ui-jp {
+  display:contents!important;
+  font:inherit!important;
+  color:inherit!important;
+  letter-spacing:inherit!important;
+  text-transform:inherit!important
+}
+
+/* Language selection is presentation-only. No input nodes or values are recreated. */
+html:not([data-ui-language="en"]) :is(.ui-en,.seed-en,.english-note,.english-poll-key,.bilingual-about,.english-original-note) {
+  display:none!important
+}
+
+html[data-ui-language="en"] .ui-jp {
+  display:none!important
+}
+
+html[data-ui-language="en"] .ui-en {
+  display:inline;
+  font:inherit;
+  letter-spacing:inherit;
+  color:inherit;
+  white-space:normal;
+  text-transform:none
+}
+
+html[data-ui-language="en"] :is(.seed-en,.english-note,.bilingual-about) {
+  display:block;
+  font-size:15px;
+  line-height:1.65;
+  color:#47545d;
+  margin:10px 0
+}
+
+html[data-ui-language="en"] .seed-en {
+  font-size:16px;
+  font-weight:500;
+  color:var(--ink);
+  margin:5px 0 10px
+}
+
+html[data-ui-language="en"] .seed-en.summary {
+  font-size:16px;
+  font-weight:400;
+  max-width:48em
+}
+
+html[data-ui-language="en"] .row-copy:has(.seed-en)>h3,html[data-ui-language="en"] .card-link>div:has(.seed-en)>h3 {
+  display:none
+}
+
+html[data-ui-language="en"] .row-copy:has(.seed-en)>p:not(.seed-en),html[data-ui-language="en"] .card-link>div:has(.seed-en)>.card-excerpt {
+  display:none
+}
+
+html[data-ui-language="en"] .upcoming-copy:has(.english-note)>strong {
+  display:none
+}
+
+html[data-ui-language="en"] .upcoming-copy>.english-note {
+  font-size:18px;
+  font-weight:500;
+  line-height:1.5;
+  color:var(--ink);
+  margin:3px 0 0
+}
+
+html[data-ui-language="en"] label>.ui-en {
+  display:block;
+  margin:0 0 7px
+}
+
+html[data-ui-language="en"] :is(.admin-error,.form-error)>.ui-en {
+  display:block;
+  font-size:15px;
+  line-height:1.5
+}
+
+html[data-ui-language="en"] :is(a.admin-action,a.primary-link) {
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  text-align:center
+}
+
+html[data-ui-language="en"] .part-input-table thead th .ui-en {
+  display:block;
+  font-size:12px;
+  line-height:1.3;
+  white-space:nowrap
+}
+
+html[data-ui-language="en"] .part-input-table thead th:first-child .ui-en {
+  font-size:14px;
+  white-space:normal
+}
+
+html[data-ui-language="en"] .welcome-entry>.ui-en {
+  grid-column:2;
+  grid-row:1/3;
+  align-self:center;
+  font-size:16px;
+  font-weight:500
+}
+
+html[data-ui-language="en"] .welcome-entry>b,html[data-ui-language="en"] .welcome-entry>small:not(.ui-en) {
+  display:none
+}
+
+html[data-ui-language="en"] .opening-people .ui-en,html[data-ui-language="en"] .opening-science .ui-en {
+  font-size:12px
+}
+
+html[data-ui-language="en"] .opening-bottom h1 .ui-en {
+  font-size:inherit;
+  font-weight:500
+}
+
+html[data-ui-language="en"] .admin-state .ui-en {
+  font-size:12px
+}
+
+.english-original-note {
+  font-size:13px;
+  line-height:1.6;
+  color:#56636b;
+  margin:14px 0 0
+}
+
+.brand span {
+  font-weight:700
+}
+
+.brand small {
+  font-weight:500
+}
+
+.language-toggle {
+  appearance:none;
+  border:0;
+  background:transparent;
+  color:var(--ink);
+  min-width:44px;
+  min-height:44px;
+  padding:0 8px;
+  font-family:"Wakate Latin",sans-serif;
+  font-size:13px!important;
+  font-weight:700!important;
+  letter-spacing:.02em
+}
+
+.language-toggle[aria-pressed="true"] {
+  color:var(--green)
+}
+
+.nav .language-toggle:after {
+  background:var(--green);
+  transform:scaleX(1);
+  height:2px;
+  left:10px;
+  right:10px;
+  bottom:7px
+}
+
+.language-choices {
+  display:inline-flex;
+  align-items:center;
+  gap:0;
+  flex-wrap:nowrap
+}
+
+.language-choices button {
+  min-height:44px;
+  min-width:44px;
+  padding:0 8px
+}
+
+.language-choices button[aria-pressed="true"] {
+  text-decoration:underline;
+  text-underline-offset:6px;
+  font-weight:700
+}
+
+.admin-signin-copy {
+  max-width:36rem
+}
+
+.admin-signin-copy p {
+  line-height:1.7
+}
+
+.admin-signin-copy details {
+  margin-top:20px
+}
+
+@media(max-width:720px) {
+  .nav {
+    gap:12px
+  }
+  .nav .language-toggle {
+    flex-shrink:0;
+    min-width:36px;
+    padding:0 3px
+  }
+  .nav .language-toggle:after {
+    left:6px;
+    right:6px
+  }
+  .header .brand span {
+    font-size:23px
+  }
+  html[data-ui-language="en"] .nav {
+    gap:13px
+  }
+  html[data-ui-language="en"] .nav a,html[data-ui-language="en"] .nav button {
+    font-size:13px
+  }
+  html[data-ui-language="en"] .opening-bottom h1 {
+    font-size:22px;
+    line-height:1.4
+  }
+  html[data-ui-language="en"] .upcoming-copy>.english-note {
+    font-size:16px
+  }
+  html[data-ui-language="en"] .part-quick button {
+    font-size:13px
+  }
+  .detail-actions {
+    flex-wrap:wrap
+  }
+}
+
+.dialog-language {
+  margin-left:auto;
+  flex-shrink:0
+}
+
+.dialog-header .close-button {
+  margin-left:4px
+}
+
+html[data-ui-language="en"] .participate-links button[data-ui-translated]>span {
+  display:none
+}
+
+html[data-ui-language="en"] .translated-error>.ui-jp {
+  display:block!important;
+  font-size:13px!important;
+  font-weight:400!important;
+  margin-bottom:8px
+}
+
+html[data-ui-language="en"] .translated-error>.ui-en {
+  display:block!important
+}

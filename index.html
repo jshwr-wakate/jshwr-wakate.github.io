@@ -1,0 +1,336 @@
+<!doctype html>
+<html lang="ja" data-ui-language="ja">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="robots" content="index,follow">
+    <meta name="description" content="水文・水資源学会 若手会。若手研究者・技術者・学生による、現地見学と分野を越えた研究交流の記録。">
+    <meta name="theme-color" content="#ffffff">
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="ja_JP">
+    <meta property="og:title" content="水文・水資源学会 若手会">
+    <meta property="og:description" content="現場を歩き、分野を越えて学び合う。現地見学・オンライン勉強会・研究交流の記録。">
+    <meta property="og:image" content="assets/gallery/intake-landscape.webp">
+    <meta property="og:image:alt" content="岐阜現地見学会で訪れた水利施設と水辺">
+    <meta name="twitter:card" content="summary_large_image">
+    <title>水文・水資源学会 若手会｜現地見学と研究交流</title>
+    <link rel="icon" href="assets/favicon.png" type="image/png">
+    <link rel="preload" href="assets/fonts/zen-kaku-gothic-new-500-site.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="assets/fonts/fonts.css">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="pop.css">
+    <script src="content/activity-details.js" defer></script>
+    <script src="js/read-articles.js" defer></script>
+    <script src="content/activity_record_documents.js" defer></script>
+    <script src="content/members.js" defer></script>
+    <script src="js/icons.js" defer></script>
+    <script src="js/bilingual.js" defer></script>
+    <script src="services.js" defer></script>
+    <script src="js/common.js" defer></script>
+    <script src="js/app.js" defer></script>
+    <script src="js/about.js" defer></script>
+    <script src="js/material-catalog.js" defer></script>
+    <script src="js/materials.js" defer></script>
+    <script src="js/navigation.js" defer></script>
+    <link rel="stylesheet" href="materials.css">
+    <link rel="stylesheet" href="cms.css">
+    <link rel="stylesheet" href="participation.css">
+    <link rel="stylesheet" href="bilingual.css">
+  </head>
+  <body lang="ja">
+    <a href="#main" class="skip">本文へスキップ</a>
+    <div class="private">
+      <div class="wrap">
+        <b>WAKATE</b>
+        <span>水文・水資源をめぐる研究と交流</span>
+      </div>
+    </div>
+    <header class="header wrap">
+      <a class="brand" href="index.html"><img src="assets/wakate-logo.png" alt="" width="36" height="40"><span><small>水文・水資源学会</small> 若手会</span></a>
+      <nav class="nav" aria-label="メインメニュー">
+        <button id="about-button">若手会について</button>
+        <a href="#browse">活動・記事</a>
+        <a href="#gallery">写真</a>
+        <button id="qa-nav-button">Q&amp;A</button>
+        <button type="button" class="language-toggle" data-language-control data-language-toggle aria-pressed="false" aria-label="Switch to English" lang="en">EN</button>
+      </nav>
+      <button id="contact-nav-button" class="post-utility">若手会へ連絡 ↗</button>
+    </header>
+    <main class="wrap" id="main">
+      <section class="visual-opening" aria-labelledby="home-title">
+        <div class="photo-spread">
+          <a class="opening-main" href="#activity/gifu-2026" data-open="gifu-2026"><img src="assets/gallery/intake-landscape.webp" alt="岐阜の現地見学で訪れた水利施設と、静かな水面に映る空" fetchpriority="high"></a>
+          <button class="opening-people" id="community-members"><img src="assets/gallery/organizer-team.webp" alt="岐阜見学会をともにつくった9人のメンバー"><span data-ui-en="Meet our members">私たちのメンバー <i>↗</i></span></button>
+          <a class="opening-science" href="#activity/gifu-2026" data-open="gifu-2026"><img src="assets/weather.jpg" alt="展示を見学する参加者の後ろ姿。岐阜市科学館"><span data-ui-en="Learning in the field">現場で、学び合う。 <i>↗</i></span></a>
+        </div>
+        <div class="opening-bottom">
+          <a href="#activity/gifu-2026" data-open="gifu-2026"><small>2026.09.13 / 岐阜現地見学会</small><h1 data-ui-en="Water in the field: Gifu 2026" id="home-title">岐阜で、水をめぐる現場へ。 <span>↗</span></h1></a>
+          <button class="round-link" data-open="gifu-2026" aria-label="岐阜見学会のレポートを読む">→</button>
+        </div>
+      </section>
+      <section class="upcoming-section" aria-labelledby="upcoming-title">
+        <h2 id="upcoming-title">これからの活動</h2>
+        <a class="next-strip" href="#activity/online-2026" data-open="online-2026"><span class="next-label"><img src="assets/icons/meeting.png" alt=""> NEXT MEETING</span><time datetime="2026-11-27T17:00:00+09:00">11.27 <small>金 / 17:00–19:00</small></time><b data-ui-en="Online meeting">オンラインミーティング</b><span class="next-arrow">→</span></a>
+        <div id="upcoming-more" class="upcoming-more"></div>
+      </section>
+      <section class="journal" id="browse">
+        <div class="section-heading">
+          <div>
+            <h2>活動をひらく。</h2>
+          </div>
+          <div class="listing-actions">
+            <button id="article-add-button" class="text-button" hidden>運営管理 ↗</button>
+            <button class="save-nav" id="saved-button" aria-pressed="false">保存した活動 <span>↗</span></button>
+          </div>
+        </div>
+        <button class="welcome-entry" data-ui-en="First-time visitors" id="welcome-entry"><img src="assets/icons/cloud.png" alt=""><b>はじめての方へ</b><small>活動を知る・参加について相談する</small><span aria-hidden="true">→</span></button>
+        <div class="activity-highlights">
+          <a href="#activity/gifu-2026" data-open="gifu-2026"><div class="highlight-image"><img src="assets/report-main.jpg" alt="長良川の水位標と川辺の風景" loading="lazy"></div><small><img class="activity-mark" src="assets/brand/activities/field.png" alt="" aria-hidden="true">REPORT / 2026.09.13</small><h3 data-ui-en="Gifu field visit">岐阜現地見学会 <span>↗</span></h3></a>
+          <a href="#activity/online-2026" data-open="online-2026"><div class="highlight-image illustration-image"><img src="assets/brand/dialogue.png" alt="オンラインでの対話のイメージ" loading="lazy"></div><small><img class="activity-mark" src="assets/brand/activities/online.png" alt="" aria-hidden="true">MEETING / 2026.11.27</small><h3 data-ui-en="Meet online">オンラインで、はじめまして。 <span>↗</span></h3></a>
+          <a href="#activity/slack-guide" data-open="slack-guide"><div class="highlight-image illustration-image"><img src="assets/brand/research.png" alt="研究と対話をつなぐイメージ" loading="lazy"></div><small><img class="activity-mark" src="assets/icons/dialogue.png" alt="" aria-hidden="true">COMMUNITY</small><h3 data-ui-en="Keep talking on Slack">Slackで話を続けよう。 <span>↗</span></h3></a>
+        </div>
+        <details class="activity-browser" id="activity-browser">
+          <summary>過去の取り組み・活動一覧 <span>検索する ＋</span></summary>
+          <p class="archive-intro">若手会では、世代ごとのメンバーが活動をつなぎ、交流を重ねてきました。ここでは、その歩みの一部をご紹介します。</p>
+          <div class="browse-tools">
+            <form class="search" id="search-form" role="search">
+              <input id="search" type="search" placeholder="活動・場所・キーワードでさがす" aria-label="活動・場所・キーワードで検索" autocomplete="off">
+              <button type="submit" aria-label="検索"><svg viewbox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"></circle><path d="m16 16 5 5"></path></svg></button>
+            </form>
+            <label class="sort">表示順<select id="sort"><option value="recommended">おすすめ順</option><option value="new">新しい順</option><option value="old">古い順</option></select></label>
+          </div>
+          <nav class="category-nav" aria-label="活動の種類">
+            <div id="categories">
+              <button class="selected" data-filter="all" aria-pressed="true">すべて</button>
+              <button data-filter="field" aria-pressed="false">見学会</button>
+              <button data-filter="online" aria-pressed="false">オンライン勉強会</button>
+              <button data-filter="news" aria-pressed="false">お知らせ</button>
+              <button data-filter="archive" aria-pressed="false">過去の記録</button>
+            </div>
+          </nav>
+          <div class="browse-heading">
+            <h3 id="grid-title">活動とお知らせ</h3>
+            <div>
+              <span id="result-count" aria-live="polite"></span>
+              <button id="clear-filter" class="text-button" hidden>絞り込みをクリア ×</button>
+            </div>
+          </div>
+          <div id="activity-grid"></div>
+          <div class="empty" id="empty" hidden>
+            <h3>活動が見つかりませんでした</h3>
+            <p>キーワードや活動の種類を変えてお試しください。</p>
+            <button class="outline-button" id="reset-search">すべての活動を見る</button>
+          </div>
+          <button id="activities-more" hidden>すべての活動を見る</button>
+        </details>
+        <section id="published-articles" class="published-articles" hidden>
+          <div class="section-heading">
+            <h3>メンバーからの活動記事</h3>
+            <button class="text-button" id="all-member-articles">記事一覧をひらく →</button>
+          </div>
+          <div id="published-article-list" class="published-article-list"></div>
+        </section>
+      </section>
+      <section class="gallery-section" id="gallery">
+        <div class="section-heading">
+          <div>
+            <h2>現場の空気を、写真から。</h2>
+            <p>岐阜現地見学会 / 2026.09.13</p>
+          </div>
+          <button class="text-button" data-open="gifu-2026">見学会のレポートを読む →</button>
+        </div>
+        <div id="photo-grid" class="photo-grid"></div>
+        <div class="more-row">
+          <button class="outline-button" id="gallery-more">アルバムを見る <span>＋</span></button>
+          <span id="photo-count"></span>
+        </div>
+      </section>
+      <section class="participate" id="community">
+        <div class="participate-title">
+          <span class="eyebrow">JOIN THE CONVERSATION</span>
+          <h2 data-ui-en="Keep the conversation flowing.">研究の話を、<br>会合のあいだにも。</h2>
+          <button data-ui-en="Contact the group" id="contact-callout-button" class="contact-feature">若手会へ連絡 <span>↗</span></button>
+        </div>
+        <div class="participate-links">
+          <button data-ui-en="Questions &amp; discussion" id="qa-callout-button"><span><b>Q&amp;A・質問と対話</b></span><i>↗</i></button>
+          <button data-ui-en="Activity reports" id="article-callout-button"><span><b>活動記事を読む</b></span><i>↗</i></button>
+          <button data-ui-en="Join us on Slack" data-open="slack-guide"><span><b>Slackに参加する</b></span><i>↗</i></button>
+        </div>
+      </section>
+    </main>
+    <footer class="footer wrap">
+      <a class="brand" href="index.html"><img src="assets/wakate-logo.png" alt="" width="34" height="38"><span><small>水文・水資源学会</small> 若手会</span></a>
+      <div>
+        <button id="footer-welcome">はじめての方へ</button>
+        <button id="footer-about">若手会について</button>
+        <button id="members-button">メンバー</button>
+        <button id="footer-contact">若手会へ連絡</button>
+        <button id="footer-materials">素材ダウンロード ↓</button>
+        <button id="footer-members" hidden>メンバー</button>
+        <button id="organizer-request" data-ui-en="Join the organizing team">運営への参加申請</button>
+        <button id="admin-entry-button">管理者ログイン</button>
+        <a href="https://jshwr.org/" target="_blank" rel="noopener">水文・水資源学会 公式 ↗</a>
+      </div>
+      <p>水文・水資源学会 若手会</p>
+      <div class="language-choices" data-language-control role="group" aria-label="Display language">
+        <button type="button" data-set-language="ja" lang="ja" aria-pressed="true">日本語</button>
+        <span aria-hidden="true">/</span>
+        <button type="button" data-set-language="en" lang="en" aria-pressed="false">English</button>
+      </div>
+      <p class="bilingual-about" lang="en">Young researchers, engineers and students in hydrology and water resources.<br>Japan Society of Hydrology and Water Resources</p>
+      <p class="english-original-note" lang="en">English guidance is available for navigation and key actions. Member names, user-written content and some detailed instructions remain in their original language.</p>
+    </footer>
+    <dialog id="detail-dialog" aria-labelledby="detail-title">
+      <div class="dialog-header">
+        <button id="detail-back" class="back-button">← 閉じて戻る</button>
+        <span id="detail-type"></span>
+        <button id="detail-close" class="close-button" aria-label="詳細を閉じる">×</button>
+      </div>
+      <article id="detail-content"></article>
+    </dialog>
+    <dialog id="info-dialog" aria-labelledby="info-title">
+      <div class="dialog-header">
+        <h2 id="info-title"></h2>
+        <button id="info-close" class="close-button" aria-label="案内を閉じる">×</button>
+      </div>
+      <div id="info-content"></div>
+    </dialog>
+    <div id="toast" role="status"></div>
+    <!-- 活動報告の編集欄。新しい記事は、この template の先頭に追加します。 -->
+    <template id="activity-reports">
+      <article data-id="gifu-2026" data-category="field" data-label="見学会レポート" data-location="岐阜・周辺地域" data-cover="assets/agriculture.jpg">
+        <h2>岐阜で、水をめぐる現場を歩く。</h2>
+        <time datetime="2026-09-13"></time>
+        <p class="intro">現場で見て、専門を越えて話す。岐阜・周辺地域をめぐった一日を振り返ります。</p>
+        <p>2026年9月13日、岐阜・周辺地域で若手会の現地見学会を開催しました。当日は土木・農業・気象の3班に分かれ、マイクロバスを主な移動手段として現地へ向かいました。</p>
+        <p>木曽三川輪中ミュージアムや大垣市輪中館で地域の治水と暮らしを学び、犬山頭首工・小水力発電所・荒井堰では水を取り入れ、届け、活用する仕組みに触れました。岐阜市科学館、長良川の水位観測施設、長良川うかいミュージアムでは、観測と地域文化の視点を持ち寄りました。</p>
+        <p>見学後はじゅうろくプラザに集まり、写真とともに気づきを共有。普段の研究とは違う視点から水を考え、参加者同士で交流しました。</p>
+        <ul>
+          <li>13:00　岐阜駅周辺に集合</li>
+          <li>午後　3班に分かれて現地見学</li>
+          <li>17:00　じゅうろくプラザで共有・意見交換</li>
+        </ul>
+        <img src="assets/gallery/organizer-team.webp" alt="岐阜見学会をともにつくったメンバーの小集合写真">
+        <img src="assets/report-main.jpg" alt="長良川沿いの水位標と川辺の風景">
+        <img src="assets/gallery/flow-under-gate.webp" alt="橋梁や管理通路から見た水利施設の流れ。">
+        <img src="assets/weather.jpg" alt="岐阜市科学館の展示">
+        <img src="assets/gallery/intake-landscape.webp" alt="農業利水班が見学した河川の水利施設。">
+        <img src="assets/civil.jpg" alt="木曽三川輪中ミュージアムの河川映像と地形模型">
+        <img src="assets/gallery/gifu-city-view.webp" alt="高い視点から捉えた岐阜の街並みと周囲の山。">
+        <img src="assets/agriculture.jpg" alt="農業利水班が見学した水利施設と操作・点検設備">
+        <img src="assets/gallery/weir-and-water.webp" alt="水の流れと堰・水路の形を間近で見る。">
+        <img src="assets/gallery/raised-stone-wall.webp" alt="土木治水班が見学した屋外の石垣と周辺の風景。">
+        <img src="assets/gallery/inside-devices.webp" alt="カメラやスマートフォンなど、電子機器の内部を見比べる展示。">
+        <img src="assets/ukai-museum.webp" alt="長良川うかいミュージアム「鵜匠家の一年」の展示">
+        <img src="assets/gallery/waju-life-model.webp" alt="「輪中のくらし」を伝える展示模型。">
+        <img src="assets/gallery/nagara-riverside.webp" alt="長良川沿いの風景。川面と街、山の関係を眺めます。">
+        <img src="assets/gallery/kotsu-water-history.webp" alt="木津用水に関する説明板。地域に残る水利用の記録を読む。">
+        <img src="assets/gallery/waterworks-monument.webp" alt="水利施設の見学先に残る記念碑。">
+      </article>
+
+      <article data-id="online-2026-05-15" data-category="online" data-label="開催記録" data-location="オンライン" data-cover="assets/icons/presentation.png" data-completed="true">
+        <h2>オンライン勉強会①｜互いの研究を知る</h2>
+        <time datetime="2026-05-15"></time>
+        <p class="intro">2026年5月15日、専門や所属を越えて互いの研究を知るオンライン勉強会を開催しました。</p>
+        <p>共有スライドを用意し、自己紹介・研究室紹介や関心テーマを持ち寄る交流の場としました。</p>
+        <p>開催記録と紹介資料は、その後の活動や引継ぎに生かせるよう整理しています。6月の準備打合せを経て、9月の岐阜現地見学会へと活動が続きました。</p>
+        <ul>
+          <li>参加者の所属：京都大学・東北大学・岐阜大学・富山県立大学</li>
+        </ul>
+        <img src="assets/records/online-study-20260515.jpeg" alt="2026年5月15日のオンライン勉強会（開催時の画面記録）" data-en="Online study session on 15 May 2026 — screen captured during the meeting">
+      </article>
+
+      <article data-id="online-2026-05-21" data-category="online" data-label="開催記録" data-location="オンライン" data-cover="assets/icons/collaboration.png" data-completed="true">
+        <h2>オンライン勉強会②｜互いの研究を知る</h2>
+        <time datetime="2026-05-21"></time>
+        <p class="intro">2026年5月21日、専門や所属を越えて互いの研究を知るオンライン勉強会を開催しました。</p>
+        <p>共有スライドを用意し、自己紹介・研究室紹介や関心テーマを持ち寄る交流の場としました。</p>
+        <p>開催記録と紹介資料は、その後の活動や引継ぎに生かせるよう整理しています。6月の準備打合せを経て、9月の岐阜現地見学会へと活動が続きました。</p>
+        <ul>
+          <li>参加者の所属：京都大学・東北大学・岐阜大学・九州大学・NICT・千葉大学</li>
+        </ul>
+      </article>
+
+      <article data-id="online-2026" data-category="online" data-label="開催予定" data-location="オンライン">
+        <h2>まずは、話すところから。11月27日オンラインミーティング</h2>
+        <time datetime="2026-11-27"></time>
+        <p class="intro">2026年11月27日（金）17:00–19:00 JST。自己紹介と分野別の対話から、これからの活動を考えます。</p>
+        <p>一人5分を目安とする自己紹介と、土木・農学・気象の分野別ブレイクアウトを予定しています。研究や関心を共有しながら、次の勉強会につなげていきます。</p>
+        <p>2027年2月中下旬〜3月初旬に農学、5月に気象、8月に土木の分野別勉強会を予定しています。各回約2時間を予定し、具体的な日時は調整中です。</p>
+        <ul>
+          <li>日時：2026年11月27日（金）17:00–19:00 JST</li>
+          <li>形式：オンライン</li>
+          <li>参加方法：下の参加・関係資料から確認</li>
+        </ul>
+      </article>
+
+      <article data-id="study-2027" data-category="online" data-label="日程調整中" data-location="オンライン">
+        <h2>2027年の分野別オンライン勉強会</h2>
+        <time datetime="2027-02-01">2027.02–03 / 05 / 08 予定</time>
+        <p class="intro">農学は2027年2月中下旬〜3月初旬、気象は5月、土木は8月。各回約2時間の勉強会を予定しています。</p>
+        <p>専門の違う人にも研究の背景から伝え、質問し合える場をつくります。11月の顔合わせを起点に、3回のオンライン勉強会へとつなげていく計画です。</p>
+        <p>具体的な日時や内容は調整中です。下の欄から、A（農学）・B（気象）・C（土木）それぞれの日程調整を確認できます。11月27日の顔合わせとは別の開催回です。</p>
+        <ul>
+          <li>2027年2月中下旬〜3月初旬：農学</li>
+          <li>2027年5月：気象</li>
+          <li>2027年8月：土木</li>
+        </ul>
+      </article>
+
+      <article data-id="slack-guide" data-category="news" data-label="Slack案内" data-location="コミュニティ">
+        <h2>Slackへの参加案内</h2>
+        <time datetime="2026-11-01"></time>
+        <p class="intro">会合のあいだにも、気軽に話せる場所を。若手会のSlackについてご案内します。</p>
+        <p>運営メンバーだけでなく、大学や分野を越えて交流するための場です。勉強会のお知らせや研究・活動の話題を、日々のやり取りにつなげています。</p>
+        <p>Slackへの参加を希望される方は、若手会へご連絡ください。連絡後に招待リンクをお送りします。招待リンクはこのサイトには掲載していません。</p>
+        <ul>
+          <li>開催案内や活動の情報共有</li>
+          <li>研究の話題や気軽な相談</li>
+          <li>次の活動につながるアイデア</li>
+        </ul>
+      </article>
+
+      <article data-id="hakodate-2027" data-category="news" data-label="検討中" data-location="函館・道南（候補）">
+        <h2>函館・道南で、豪雨災害を考える。</h2>
+        <time datetime="">2027年8月31日案</time>
+        <p class="intro">気象・農学・土木の現場を巡る1日。</p>
+        <p>2027年8月31日案。定員30人・分野を混ぜた5班を想定しています。</p>
+        <p>見学候補は函館地方気象台、道南農業試験場、亀田川の治水施設です。</p>
+        <p>函館駅に8:15集合し、大型バスで3か所を共通見学。15:15からサン・リフレ函館で討議・共有する案です。</p>
+        <p>日程・訪問先・定員はまだ確定していません。参加費や旅費支援の有無は未定。受付状況は下の参加案内でご確認ください。</p>
+      </article>
+
+      <article data-id="archive-2024" data-category="archive" data-label="過去の活動" data-location="北海道・東京・つくば">
+        <h2>北海道・東京・つくばへ。2024年の活動を振り返る</h2>
+        <time datetime="2024-11-14"></time>
+        <p class="intro">フィールドトリップからアウトリーチ、気象の基礎まで、当時のメンバーが多様な場で交流を重ねた記録です。</p>
+        <p>2024年7月5〜6日、GEWEXの関連企画として北海道の石狩川流域でワークショップとフィールドトリップを開催。大雪ダム、宮島沼、河川防災ステーション、川の博物館を巡りました。</p>
+        <p>9月9日には日本科学未来館の展示を見学した後、芝浦工業大学豊洲キャンパスでアウトリーチを議論。11月14日にはつくば・Co-enで、気象の4テーマを通じて分野・世代を越えて学び合いました。</p>
+      </article>
+
+      <article data-id="archive-2023" data-category="archive" data-label="過去の活動" data-location="長崎・島原／諫早">
+        <h2>長崎・島原と諫早で、防災と利水を学ぶ</h2>
+        <time datetime="2023-09-02"></time>
+        <p class="intro">2023年9月2日、当時のメンバーが長崎で火山防災と干拓をめぐった見学会の記録です。</p>
+        <p>雲仙普賢岳の火砕流対策と諫早湾干拓を見学。施設の方の案内のもと、がまだすドーム、現地の防災施設、干拓地・潮受け堤防を巡りました。</p>
+        <p>防災と利水を同じ地域で学び、それぞれの専門に引き寄せて考える機会になりました。詳細は公式の活動報告からご覧いただけます。</p>
+      </article>
+
+      <article data-id="archive-2021" data-category="archive" data-label="過去の活動" data-location="京都・オンライン">
+        <h2>離れていても学び合う。オンライン研究交流</h2>
+        <time datetime="2021-12-31">2020–2021</time>
+        <p class="intro">当時のメンバーが、オンラインで地域を越えた交流と学びをつないだ記録です。</p>
+        <p>2020〜2021年にはオンラインで研究発表会や講演会を継続し、離れた地域の学生・若手技術者が学び合いました。</p>
+        <p>研究の基礎背景から議論する場に加え、博士論文発表会やキャリア交流へと活動を広げました。</p>
+      </article>
+
+      <article data-id="archive-2019" data-category="archive" data-label="過去の活動" data-location="千葉・印旛沼">
+        <h2>印旛沼で学ぶ、湖沼の治水と利水</h2>
+        <time datetime="2019-09-10"></time>
+        <p class="intro">2019年9月10日、当時のメンバーが印旛沼周辺の施設を訪ねた記録です。</p>
+        <p>大和田排水機場、佐倉ふるさと広場、印旛沼白山甚兵衛機場を訪ね、湖沼の治水・利水を学びました。</p>
+        <p>総会後には少人数の研究発表・討議も行い、参加者同士で研究を話す機会を設けました。</p>
+      </article>
+    </template>
+  </body>
+</html>
