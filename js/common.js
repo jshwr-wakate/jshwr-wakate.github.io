@@ -59,7 +59,7 @@ function attachEventResources(activity) {
   panel.id = 'event-resources';
   panel.append(element('h3', '', '参加・関係資料'));
   if (activity.id === 'study-2027') {
-    panel.append(serviceLink('参加者向けのZoomリンク・資料を確認', 'activity/' + activity.id, 'Zoom access and materials for participants'));
+    panel.append(serviceLink('会員向け資料の掲載状況を確認', 'activity/' + activity.id, 'Check for member resources'));
     const responses = element('details');
     const summary = element('summary', '', '日程調整の回答を確認');
     summary.dataset.uiEn = 'Review availability responses';

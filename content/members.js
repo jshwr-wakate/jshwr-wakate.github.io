@@ -166,7 +166,9 @@ const siteDisplay = {
       "research": {
         "label": "大学・研究室紹介",
         "url": "https://suimon.fpark.tmu.ac.jp/hp_menber.html"
-      }
+      },
+      "researchTopic": "カンボジアで、社会と水害の関わりを調べ、洪水のリスクを研究しています。",
+      "researchTopicEn": "Studies how floods and communities affect one another in Cambodia and what this means for flood risk."
     },
     {
       "id": "display-13",
@@ -194,7 +196,9 @@ const siteDisplay = {
       "research": {
         "label": "河川・流域工学研究室",
         "url": "https://sites.google.com/elms.hokudai.ac.jp/riverandwatershedlab/member"
-      }
+      },
+      "researchTopic": "北海道で積雪を観測し、雪どけ水がどのように川へ流れ出るかを研究しています。",
+      "researchTopicEn": "Measures snowpack in Hokkaido and studies how meltwater makes its way into rivers."
     },
     {
       "id": "display-15",
@@ -208,7 +212,9 @@ const siteDisplay = {
       "research": {
         "label": "河川・流域工学研究室",
         "url": "https://sites.google.com/elms.hokudai.ac.jp/riverandwatershedlab/member"
-      }
+      },
+      "researchTopic": "雨の降り方や川に流れ込む水量の予測に幅があるとき、ダムからどれだけ放流するかを研究しています。",
+      "researchTopicEn": "Studies how to manage dam releases when forecasts of rainfall and river flow are uncertain."
     }
   ],
   "annualCycle": [
