@@ -64,7 +64,7 @@ const SEED_ENGLISH=Object.freeze({
 'gifu-2026':['Water in the field: Gifu 2026','A field trip across civil engineering, agriculture and meteorology, followed by shared reflections.'],
 'online-2026-05-15':['Online study session 1 · 15 May 2026','Participants shared introductions, research and laboratory interests online. Records supported the activities that followed.'],
 'online-2026-05-21':['Online study session 2 · 21 May 2026','Participants from different institutions shared their research and interests. The records form part of the group’s continuing activity archive.'],
-'online-2026':['Meet online — 27 November','Introductions and cross-disciplinary discussion. 27 Nov 2026, 17:00–19:00 JST.'],
+'online-2026':['Online meeting report — 27 November','The group met online on 27 November 2026, 17:00–19:00 JST, for introductions and cross-disciplinary exchange.'],
 'study-2027':['Online study sessions 2027','Agriculture in February–March, meteorology in May and civil engineering in August. Dates to be confirmed.'],
 'slack-guide':['Stay connected on Slack','Continue research conversations between events. Contact the group to request an invitation link.'],
 'hakodate-2027':['Exploring heavy-rain hazards in Hakodate','Proposed for 31 Aug 2027: visits and discussion across three fields. The date, destinations and capacity are not yet confirmed.'],
