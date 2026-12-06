@@ -49,5 +49,51 @@ $('#gallery-more').addEventListener('click',()=>{showAllPhotos=true;renderPhotos
 
 info.addEventListener('close',()=>{if(currentActivity&&location.hash==='#activity/'+currentActivity.id&&!detail.open&&!(typeof cmsDialog!=='undefined'&&cmsDialog.open))detail.showModal();});
 
-function renderUpcomingActivities(){const root=$('#upcoming-more');if(!root)return;root.replaceChildren();const entries=ACTIVITIES.filter(a=>a.id!=='online-2026'&&(['study-2027','hakodate-2027'].includes(a.id)||a.cmsEvent||a.upcoming)&&!['開催済み','中止'].includes(a.label));for(const a of entries){const defaults={'study-2027':{title:'分野別オンライン勉強会 · 全3回',date:'2027年 2月中下旬〜3月初旬・5月・8月',status:'日程調整中',icon:'book'},'hakodate-2027':{title:'函館・道南での現地研究会',date:'2027年8月31日案',status:'検討中',icon:'harbor'}};const d=defaults[a.id]||{title:a.title,date:a.dateLabel||a.date||'日時未定',status:a.label||'準備中',icon:a.cmsIcon||'meeting'};const button=element('button','upcoming-item');button.type='button';const img=element('img');img.src=cmsIcon(a.cmsIcon||d.icon).src;img.alt='';const text=element('span','upcoming-copy'),meta=element('span','upcoming-meta');meta.append(element('small','upcoming-status',a.cmsId?a.label:d.status),element('small','',a.cmsId?(a.dateLabel||a.date||'日時未定'):d.date));text.append(meta,element('strong','',a.cmsId?a.title:d.title));if(!a.cmsId&&SEED_ENGLISH[a.id])text.append(uiEnglishParagraph(SEED_ENGLISH[a.id][0]));const arrow=element('span','upcoming-arrow','↗');arrow.setAttribute('aria-hidden','true');button.append(img,text,arrow);button.addEventListener('click',()=>openActivity(a.id));root.append(button);}}
+function isUpcomingActivity(activity, today) {
+  if (!(activity.upcoming || activity.cmsEvent) || activity.completed) return false;
+  if (['開催済み', '開催記録', '開催報告', '中止', '終了'].includes(activity.label)) return false;
+  // A series can specify its last planned month while keeping its first month for sorting.
+  const lastDay = activity.upcomingThrough || activity.date || '';
+  const period = lastDay.match(/^(\d{4}(?:-\d{2}(?:-\d{2})?)?)(?:T.*)?$/);
+  return !period || period[1] >= today.slice(0, period[1].length);
+}
+
+let upcomingRefreshTimer;
+function renderUpcomingActivities() {
+  const root = $('#upcoming-more');
+  if (!root) return;
+  const now = Date.now();
+  // Calendar days for the group's meetings use Japan Standard Time (UTC+09:00).
+  const today = new Date(now + 9 * 60 * 60 * 1000).toISOString().slice(0, 10);
+  const entries = ACTIVITIES.filter(activity => isUpcomingActivity(activity, today));
+  entries.sort((left, right) => (left.date || '9999').localeCompare(right.date || '9999'));
+  root.replaceChildren();
+  for (const activity of entries) {
+    const button = element('button', 'upcoming-item');
+    button.type = 'button';
+    const icon = activity.cmsIcon || ({online: 'book', field: 'map'}[activity.category]) ||
+      (activity.id === 'hakodate-2027' ? 'harbor' : 'meeting');
+    const image = element('img');
+    image.src = cmsIcon(icon).src;
+    image.alt = '';
+    const copy = element('span', 'upcoming-copy');
+    const meta = element('span', 'upcoming-meta');
+    meta.append(element('small', 'upcoming-status', activity.label), element('small', '', activity.dateLabel || activity.date || '日時未定'));
+    copy.append(meta, element('strong', '', activity.title));
+    if (!activity.cmsId && SEED_ENGLISH[activity.id]) copy.append(uiEnglishParagraph(SEED_ENGLISH[activity.id][0]));
+    const arrow = element('span', 'upcoming-arrow', '↗');
+    arrow.setAttribute('aria-hidden', 'true');
+    button.append(image, copy, arrow);
+    button.addEventListener('click', () => openActivity(activity.id));
+    root.append(button);
+  }
+  if (!entries.length) {
+    const empty = element('p', 'archive-intro', '次回の活動は、予定が決まり次第お知らせします。');
+    empty.dataset.uiEn = 'The next activity will be announced when plans are available.';
+    root.append(empty);
+  }
+  window.clearTimeout(upcomingRefreshTimer);
+  const nextDay = Date.parse(today + 'T00:00:00+09:00') + 24 * 60 * 60 * 1000;
+  upcomingRefreshTimer = window.setTimeout(renderUpcomingActivities, Math.max(1, nextDay - Date.now()));
+}
 window.addEventListener('DOMContentLoaded',renderUpcomingActivities);
