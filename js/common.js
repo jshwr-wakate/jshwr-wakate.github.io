@@ -54,23 +54,20 @@ function showCommunity(kind) {
 }
 
 function attachEventResources(activity) {
-  if (!['online-2026', 'study-2027', 'hakodate-2027'].includes(activity.id)) return;
+  if (!['study-2027', 'hakodate-2027'].includes(activity.id)) return;
   const panel = element('section', 'event-resources');
   panel.id = 'event-resources';
   panel.append(element('h3', '', '参加・関係資料'));
-  if (activity.id === 'online-2026') {
-    panel.append(serviceLink('参加受付を確認', 'respond/online-2026-signup', 'Open registration'));
-    const documentLink = element('a', 'event-resource-link', '活動記録・会合案内（PDF）');
-    documentLink.href = 'assets/docs/wakate-public-activities-20261102.pdf';
-    documentLink.target = '_blank';
-    documentLink.rel = 'noopener';
-    panel.append(documentLink, serviceLink('会合の参加リンクを見る', 'activity/online-2026', 'Meeting access'));
-  } else if (activity.id === 'study-2027') {
-    const sessions = [['study-a', '農学', 'Agriculture'], ['study-b', '気象', 'Meteorology'], ['study-c', '土木', 'Civil engineering']];
-    for (const [id, label, english] of sessions) {
-      panel.append(serviceLink(label + 'の日程調整', 'respond/' + id, english + ' scheduling'));
+  if (activity.id === 'study-2027') {
+    panel.append(serviceLink('参加者向けのZoomリンク・資料を確認', 'activity/' + activity.id, 'Zoom access and materials for participants'));
+    const responses = element('details');
+    const summary = element('summary', '', '日程調整の回答を確認');
+    summary.dataset.uiEn = 'Review availability responses';
+    responses.append(summary);
+    for (const [key, label] of [['study-a', 'A'], ['study-b', 'B'], ['study-c', 'C']]) {
+      responses.append(serviceLink(label + '班の回答', 'respond/' + key, 'Group ' + label + ' responses'));
     }
-    panel.append(serviceLink('受付・関係者向け資料を確認', 'activity/' + activity.id, 'Registration and resources'));
+    panel.append(responses);
   } else {
     panel.append(serviceLink('受付・関係者向け資料を確認', 'activity/' + activity.id, 'Registration and resources'));
   }

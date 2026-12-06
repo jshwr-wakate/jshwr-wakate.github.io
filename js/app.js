@@ -39,7 +39,9 @@ $('#detail-close').addEventListener('click',closeDetail);$('#detail-back').addEv
 const info=$('#info-dialog');function openInfo(title,html){$('#info-title').textContent=title;$('#info-content').innerHTML=html;if(!info.open)info.showModal();info.scrollTop=0;}
 $('#info-close').addEventListener('click',()=>info.close());info.addEventListener('click',e=>{if(e.target===info)info.close();});
 function showAbout(){openInfo('若手会について',`<div class="about-logo"><img src="assets/wakate-logo.png" alt="若手会の合流シンボル"><div><b>水文・水資源学会 若手会</b><small>分野を越えた研究交流の場</small></div></div><p class="english-note" lang="en">Young researchers, engineers and students exchange ideas across hydrology and water resources. Field visits, study sessions and everyday dialogue connect our different disciplines.</p><div class="about-story"><p>水文・水資源学に関わる若手研究者・技術者・学生が、分野や所属を越えて交流する会です。土木・農学・気象など、それぞれの研究背景や現場から見える課題を持ち寄り、学び合う機会をつくっています。</p><img src="assets/brand/fieldwork.png" alt="流域の地図と水位標を描いた現場観測のイメージ" width="330" height="220"></div><div class="about-points"><div><small>現地見学</small><h3>施設と観測の現場へ</h3><p>実際の施設や地域を訪れ、治水・利水・観測の取り組みを学びます。</p></div><div><small>研究交流</small><h3>背景から話し合う</h3><p>研究紹介や勉強会を通じ、専門の異なる相手と質問や視点を交わします。</p></div><div><small>日々の対話</small><h3>所属を越えて相談する</h3><p>大学や企業、地域の垣根を越えて、気軽に研究や活動の話ができる関係を育みます。</p></div></div><section class="annual-roadmap annual-cycle" aria-labelledby="annual-plan-title"><div class="annual-heading"><span>OUR YEAR</span><h3 id="annual-plan-title">若手会の1年</h3></div><ol><li><button data-cycle="online-2026"><span class="cycle-number">01</span><img src="assets/icons/dialogue.png" alt=""><b>顔合わせ</b></button></li><li><button data-cycle="study-2027"><span class="cycle-number">02</span><img src="assets/icons/book.png" alt=""><b>分野別の勉強会</b></button></li><li><button data-cycle="gifu-2026"><span class="cycle-number">03</span><img src="assets/icons/binoculars.png" alt=""><b>現地見学・交流</b></button></li><li><button data-cycle="articles"><span class="cycle-number">04</span><img src="assets/icons/presentation.png" alt=""><b>成果の共有</b></button></li><li><button data-cycle="contact"><span class="cycle-number">05</span><img src="assets/icons/pencil.png" alt=""><b>次の企画</b></button></li></ol><p class="cycle-return">次の出会いと学びへ、またつながっていく。 ↺</p></section><div class="materials-teaser"><div><h3>活動に使える、若手会の素材。</h3><p>ロゴ・30のアイコン・イラストと飾り。</p><button id="about-materials" class="primary-link">素材ダウンロードへ <span aria-hidden="true">↓</span></button></div><img src="assets/icons/camera.png" alt=""></div><p class="note-box">函館での現地活動は企画段階で、開催日時・訪問先は未確定です。参加受付はイベントの案内でご確認ください。</p>`);if(typeof renderAnnualCycle==='function')renderAnnualCycle();$('#about-materials')?.addEventListener('click',showMaterials);document.querySelectorAll("[data-cycle]").forEach(b=>b.addEventListener("click",()=>{info.close();if(b.dataset.cycle==="contact")openContact();else if(b.dataset.cycle==="articles")showArticleLibrary();else openActivity(b.dataset.cycle);}));document.querySelectorAll("[data-roadmap]").forEach(b=>b.addEventListener("click",()=>{info.close();openActivity(b.dataset.roadmap);}));}
-function showMembers(){openInfo('メンバー',`<p>所属も、専門も、さまざま。活動をともにつくるメンバーを紹介します。</p><p class="english-note" lang="en">Meet the people shaping our activities. Links lead to official institutions or verified research introductions; names are kept in their original form.</p><input class="member-search" id="member-search" type="search" placeholder="名前・所属でさがす" aria-label="メンバーを名前・所属で検索"><div class="member-grid" id="member-grid"></div><p id="member-count" aria-live="polite"></p>`);const render=q=>{const members=siteDisplay.members;const count=renderDisplayMembers($('#member-grid'),members,q);$('#member-count').textContent=`${count} / ${members.length} members`;};render('');$('#member-search').addEventListener('input',e=>render(e.target.value));const profileEntry=cmsButton('自分の登録情報を確認する →',showMyProfile,true);$('#info-content').prepend(profileEntry);}
+function showMembers(){
+  if (location.hash !== '#members') history.pushState({ memberList: true }, '', '#members');
+  openInfo('メンバー',`<p>所属も、専門も、さまざま。活動をともにつくるメンバーを紹介します。</p><p class="english-note" lang="en">Meet the people shaping our activities. Links lead to official institutions or verified research introductions; names are kept in their original form.</p><input class="member-search" id="member-search" type="search" placeholder="名前・所属でさがす" aria-label="メンバーを名前・所属で検索"><div class="member-grid" id="member-grid"></div><p id="member-count" aria-live="polite"></p>`);const render=q=>{const members=siteDisplay.members;const count=renderDisplayMembers($('#member-grid'),members,q);$('#member-count').textContent=`${count} / ${members.length} members`;};render('');$('#member-search').addEventListener('input',e=>render(e.target.value));const profileEntry=cmsButton('自分の登録情報を確認する →',showMyProfile,true);$('#info-content').prepend(profileEntry);}
 ['#about-button','#footer-about'].forEach(s=>$(s).addEventListener('click',showAbout));['#members-button','#community-members','#footer-members'].forEach(s=>$(s).addEventListener('click',showMembers));renderGrid();window.addEventListener('DOMContentLoaded',syncRoute,{once:true});
 
 $('#activities-more').addEventListener('click',()=>{showAllActivities=true;renderGrid();});
@@ -49,5 +51,77 @@ $('#gallery-more').addEventListener('click',()=>{showAllPhotos=true;renderPhotos
 
 info.addEventListener('close',()=>{if(currentActivity&&location.hash==='#activity/'+currentActivity.id&&!detail.open&&!(typeof cmsDialog!=='undefined'&&cmsDialog.open))detail.showModal();});
 
-function renderUpcomingActivities(){const root=$('#upcoming-more');if(!root)return;root.replaceChildren();const entries=ACTIVITIES.filter(a=>a.id!=='online-2026'&&(['study-2027','hakodate-2027'].includes(a.id)||a.cmsEvent||a.upcoming)&&!['開催済み','中止'].includes(a.label));for(const a of entries){const defaults={'study-2027':{title:'分野別オンライン勉強会 · 全3回',date:'2027年 2月中下旬〜3月初旬・5月・8月',status:'日程調整中',icon:'book'},'hakodate-2027':{title:'函館・道南での現地研究会',date:'2027年8月31日案',status:'検討中',icon:'harbor'}};const d=defaults[a.id]||{title:a.title,date:a.dateLabel||a.date||'日時未定',status:a.label||'準備中',icon:a.cmsIcon||'meeting'};const button=element('button','upcoming-item');button.type='button';const img=element('img');img.src=cmsIcon(a.cmsIcon||d.icon).src;img.alt='';const text=element('span','upcoming-copy'),meta=element('span','upcoming-meta');meta.append(element('small','upcoming-status',a.cmsId?a.label:d.status),element('small','',a.cmsId?(a.dateLabel||a.date||'日時未定'):d.date));text.append(meta,element('strong','',a.cmsId?a.title:d.title));if(!a.cmsId&&SEED_ENGLISH[a.id])text.append(uiEnglishParagraph(SEED_ENGLISH[a.id][0]));const arrow=element('span','upcoming-arrow','↗');arrow.setAttribute('aria-hidden','true');button.append(img,text,arrow);button.addEventListener('click',()=>openActivity(a.id));root.append(button);}}
+function isUpcomingActivity(activity, today) {
+  if (!(activity.upcoming || activity.cmsEvent) || activity.completed) return false;
+  if (['開催済み', '開催記録', '開催報告', '中止', '終了'].includes(activity.label)) return false;
+  // A series can specify its last planned month while keeping its first month for sorting.
+  const lastDay = activity.upcomingThrough || activity.date || '';
+  const period = lastDay.match(/^(\d{4}(?:-\d{2}(?:-\d{2})?)?)(?:T.*)?$/);
+  return !period || period[1] >= today.slice(0, period[1].length);
+}
+
+let upcomingRefreshTimer;
+function renderUpcomingActivities() {
+  const root = $('#upcoming-more');
+  if (!root) return;
+  const now = Date.now();
+  // Calendar days for the group's meetings use Japan Standard Time (UTC+09:00).
+  const today = new Date(now + 9 * 60 * 60 * 1000).toISOString().slice(0, 10);
+  const entries = [];
+  let nextRefresh = Date.parse(today + 'T00:00:00+09:00') + 24 * 60 * 60 * 1000;
+  for (const activity of ACTIVITIES.filter(item => isUpcomingActivity(item, today))) {
+    if (!activity.sessions?.length) {
+      entries.push({ activity, date: activity.date || '9999' });
+      continue;
+    }
+    const remaining = activity.sessions.filter(session => session.end > now)
+      .sort((a, b) => a.date.localeCompare(b.date));
+    for (const [index, session] of remaining.entries()) {
+      entries.push({ activity, date: session.date, session, nextInSeries: index === 0 });
+      nextRefresh = Math.min(nextRefresh, session.end);
+    }
+  }
+  entries.sort((left, right) => left.date.localeCompare(right.date));
+  root.replaceChildren();
+  for (const { activity, session, nextInSeries } of entries) {
+    const button = element('button', 'upcoming-item');
+    button.type = 'button';
+    const icon = activity.cmsIcon || ({online: 'book', field: 'map'}[activity.category]) ||
+      (activity.id === 'hakodate-2027' ? 'harbor' : 'meeting');
+    const image = element('img');
+    image.src = cmsIcon(icon).src;
+    image.alt = '';
+    const copy = element('span', 'upcoming-copy');
+    const meta = element('span', 'upcoming-meta');
+    const status = element('small', 'upcoming-status', nextInSeries ? '次回のオンライン勉強会' : activity.label);
+    const date = element('small', '', session?.dateLabel || activity.dateLabel || activity.date || '日時未定');
+    const title = element('strong', '', session?.title || activity.title);
+    meta.append(status, date);
+    copy.append(meta, title);
+    if (session) {
+      status.dataset.uiEn = nextInSeries ? 'Next online study session' : 'Confirmed online study session';
+      date.dataset.uiEn = session.dateEn;
+      title.dataset.uiEn = session.titleEn;
+      if (session.note) {
+        const note = element('small', '', session.note);
+        note.dataset.uiEn = session.noteEn;
+        copy.append(note);
+      }
+    } else if (!activity.cmsId && SEED_ENGLISH[activity.id]) {
+      copy.append(uiEnglishParagraph(SEED_ENGLISH[activity.id][0]));
+    }
+    const arrow = element('span', 'upcoming-arrow', '↗');
+    arrow.setAttribute('aria-hidden', 'true');
+    button.append(image, copy, arrow);
+    button.addEventListener('click', () => openActivity(activity.id));
+    root.append(button);
+  }
+  if (!entries.length) {
+    const empty = element('p', 'archive-intro', '次回の活動は、予定が決まり次第お知らせします。');
+    empty.dataset.uiEn = 'The next activity will be announced when plans are available.';
+    root.append(empty);
+  }
+  window.clearTimeout(upcomingRefreshTimer);
+  upcomingRefreshTimer = window.setTimeout(renderUpcomingActivities, Math.max(1, nextRefresh - Date.now()));
+}
 window.addEventListener('DOMContentLoaded',renderUpcomingActivities);

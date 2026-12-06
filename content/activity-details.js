@@ -60,17 +60,16 @@ const activityDetails = {
   },
   "online-2026": {
     "visual": "11.27",
-    "visualLabel": "NEXT MEETING",
+    "visualLabel": "MEETING RECORD",
     "visualText": "自己紹介と対話の2時間。",
     "red": true,
-    "calendar": "assets/young-water-20261127.ics",
-    "sourceNote": "参加URLと活動記録・会合案内は、下の欄から開けます。参加申込は受付状態をご確認ください。"
+    "sourceNote": "2026年11月27日の公開用議事録に基づく開催記録です。"
   },
   "study-2027": {
-    "visual": "02–03",
+    "visual": "03–08",
     "visualLabel": "STUDY SESSIONS",
-    "visualText": "農学から、5月の気象・8月の土木へ。",
-    "sourceNote": "開催時期・順序は現在の計画です。具体的な開催日・参加方法はまだ確定していません。"
+    "visualText": "3月は農学、5月は気象、8月は治水。",
+    "sourceNote": "開催時刻はすべて日本時間です。"
   },
   "slack-guide": {
     "visual": "Hello!",

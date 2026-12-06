@@ -1,0 +1,238 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>活動報告を追加する｜水文・水資源学会 若手会</title>
+  <style>
+    * { box-sizing: border-box }
+    body { margin: 0; background: #f4f8f7; color: #172c32; font: 1rem/1.65 system-ui,sans-serif }
+    main { max-width: 48rem; margin: auto; padding: 2rem 1rem 4rem }
+    a { color: #055e60 }
+    h1,h2 { line-height: 1.4 }
+    h1 { font-size: clamp(1.65rem,4vw,2.3rem); margin: 1rem 0 .4rem }
+    h2 { font-size: 1.2rem; margin: 0 0 .75rem }
+    form { display: grid; gap: 1rem; margin-top: 1.5rem }
+    section,details { background: white; border: 1px solid #cfddda; border-radius: .65rem; padding: 1rem 1.2rem }
+    summary { cursor: pointer; font-weight: 700 }
+    label { display: block; margin-top: .8rem; font-weight: 650 }
+    input,textarea,select { display: block; width: 100%; margin: .25rem 0 0; border: 1px solid #899c9d; border-radius: .35rem; padding: .6rem; color: inherit; background: white; font: inherit }
+    input[type=checkbox] { display: inline; width: auto; margin: 0 .4rem 0 0 }
+    input[type=file] { padding: .4rem }
+    .cols { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(13rem,100%),1fr)); gap: 0 1rem }
+    p,small { margin: .45rem 0 }
+    small { display: block; color: #40585a; font-size: .91rem }
+    fieldset { margin: .8rem 0; border: 1px solid #d5e1df; padding: .5rem .8rem .8rem; border-radius: .4rem }
+    legend { padding: 0 .25rem }
+    button,.save { font: inherit; font-weight: 650; cursor: pointer; border: 1px solid #086560; border-radius: .4rem; padding: .55rem .9rem; background: white; color: #065953 }
+    .primary,.save { color: white; background: #075e5a }
+    .actions { display: flex; align-items: center; flex-wrap: wrap; gap: .65rem }
+    .save { text-decoration: none }
+    [hidden] { display: none !important }
+    :focus-visible { outline: 3px solid #187caf; outline-offset: 2px }
+    #feedback:not(:empty) { margin: 1rem 0 .5rem; font-weight: 600 }
+  </style>
+</head>
+<body>
+<main>
+  <a href="index.html#manage">編集・運営担当の方へ戻る</a>
+  <h1>活動報告を追加する</h1>
+  <p>公開する文章を入力し、新しい記事を加えた <code>index.html</code> を作ります。入力内容はこのブラウザー内で処理します。</p>
+  <form id="editor">
+    <section>
+      <h2>記事の内容</h2>
+      <label>タイトル（必須）<input name="title" required maxlength="160"></label>
+      <div class="cols">
+        <label>活動の種類<select name="category"><option value="field">現地見学</option><option value="online">オンライン勉強会</option><option value="news">お知らせ</option><option value="archive">過去の活動</option></select></label>
+        <label>開催日（日付未定は空欄）<input name="date" type="date" min="1000-01-01" max="9999-12-31"></label>
+      </div>
+      <label>開催地・開催方法<input name="place" placeholder="例：オンライン" maxlength="120"></label>
+      <label>概要（必須）<textarea name="intro" required rows="2"></textarea></label>
+      <label>本文<textarea name="body" rows="6" placeholder="段落ごとに改行してください。"></textarea></label>
+      <label><input name="upcoming" type="checkbox">今後の予定として「これからの活動」に掲載する</label>
+    </section>
+    <details>
+      <summary>写真・公開資料・申込リンクを添える</summary>
+      <small>写真は公開先に別途アップロードします。下には公開HP内の保存先と、写真の説明を入力してください。</small>
+      <div id="photos"></div>
+      <button id="add-photo" type="button">写真の入力欄を追加</button>
+      <label>公開資料・申込先のリンク<input name="link" placeholder="https://… または assets/docs/report.pdf"></label>
+      <label>リンクに表示する文字<input name="linkLabel" placeholder="例：当日の資料（PDF）"></label>
+    </details>
+    <details id="source-options">
+      <summary>元のファイル・記事URLの設定</summary>
+      <label for="source">手元の index.html を使う</label>
+      <input id="source" type="file" accept=".html,text/html">
+      <small id="source-note">ファイルを選ばなければ、この公開HPの index.html を作成時に読み込みます。</small>
+      <label>記事URLの末尾（自動で付ける場合は空欄）<input name="articleId" pattern="[a-z0-9][a-z0-9\-]*" placeholder="例：2027-03-study"></label>
+      <small>半角英小文字・数字・ハイフンを使えます。公開後も同じIDで記事を共有できます。</small>
+    </details>
+    <section>
+      <h2>公開用ファイルを作成</h2>
+      <p>保存したファイルを開いて記事を確認し、写真・資料と一緒に公開先にアップロードしてください。GitHubでは公開用の <code>main</code> に反映すると掲載されます。</p>
+      <div class="actions"><button id="build" class="primary" type="submit">公開用ファイルを作る</button><a id="save" class="save" download="index.html" hidden>index.html を保存</a></div>
+      <p id="feedback" role="status" aria-live="polite"></p>
+    </section>
+  </form>
+</main>
+<template id="photo-fields">
+  <fieldset><legend>写真</legend>
+    <label>写真の保存先<input data-photo-path placeholder="assets/records/study-01.webp"></label>
+    <label>写真の説明<input data-photo-alt placeholder="写真に写っている場所や活動"></label>
+    <button type="button" data-remove>この写真欄を削除</button>
+  </fieldset>
+</template>
+<script>
+'use strict';
+const form = document.querySelector('#editor');
+const sourceInput = document.querySelector('#source');
+const feedback = document.querySelector('#feedback');
+const saveLink = document.querySelector('#save');
+const buildButton = document.querySelector('#build');
+const photoList = document.querySelector('#photos');
+let downloadURL;
+let revision = 0;
+
+function resetDownload() {
+  revision++;
+  if (downloadURL) URL.revokeObjectURL(downloadURL);
+  downloadURL = null;
+  saveLink.hidden = true;
+  saveLink.removeAttribute('href');
+  feedback.textContent = '';
+}
+
+form.addEventListener('input', resetDownload);
+sourceInput.addEventListener('change', resetDownload);
+document.querySelector('#add-photo').addEventListener('click', () => {
+  const row = document.querySelector('#photo-fields').content.cloneNode(true);
+  const path = row.querySelector('[data-photo-path]');
+  row.querySelector('[data-remove]').addEventListener('click', () => {
+    path.closest('fieldset').remove();
+    resetDownload();
+    document.querySelector('#add-photo').focus();
+  });
+  photoList.append(row);
+  path.focus();
+});
+
+function html(value) {
+  return value.replace(/[&<>"']/g, c => ({'&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;'}[c]));
+}
+
+function assetPath(path) {
+  return path.startsWith('assets/') && !/[\\%?#:\x00-\x1f\x7f]/.test(path) &&
+    path.split('/').every(part => part && part !== '.' && part !== '..');
+}
+
+function publicLink(value) {
+  if (assetPath(value) && /\.pdf$/i.test(value)) return value;
+  let url;
+  try { url = new URL(value); } catch { /* Show the same correction for all invalid links. */ }
+  if (url?.protocol === 'https:' && !url.username && !url.password && !/[\\\s\x00-\x1f\x7f]/.test(value)) return url.href;
+  throw Error('リンクは https:// から始まるURL、または assets/ 内の公開PDFの保存先を入力してください。');
+}
+
+function makePage(source, entry, today) {
+  const marker = '<template id="activity-reports">';
+  const start = source.indexOf(marker);
+  const insert = start + marker.length;
+  const end = source.indexOf('</template>', insert);
+  if (start < 0 || start !== source.lastIndexOf(marker) || end < 0)
+    throw Error('活動報告の編集欄が見つかりません。若手会HPの index.html を選んでください。');
+  const existing = document.createElement('template');
+  existing.innerHTML = source.slice(insert, end);
+  const ids = new Set([...existing.content.querySelectorAll('article[data-id]')].map(article => article.dataset.id));
+  const labels = { field: '見学会レポート', online: '開催記録', news: 'お知らせ', archive: '過去の活動' };
+  if (!Object.hasOwn(labels, entry.category) || !entry.title || !entry.intro)
+    throw Error('活動の種類、タイトル、概要を確認してください。');
+  if (entry.date && (!/^\d{4}-\d{2}-\d{2}$/.test(entry.date) || !Number.isFinite(Date.parse(entry.date)) || new Date(entry.date).toISOString().slice(0, 10) !== entry.date))
+    throw Error('開催日を確認してください。');
+  if (entry.upcoming && entry.date && entry.date < today)
+    throw Error('過去の日付を指定しています。「これからの活動」のチェックを外すか、開催日を直してください。');
+  const base = entry.category + '-' + (entry.date || today);
+  let id = entry.articleId || base;
+  if (!entry.articleId) {
+    for (let n = 2; ids.has(id); n++) id = base + '-' + n;
+  }
+  if (!/^[a-z0-9][a-z0-9-]*$/.test(id) || ids.has(id))
+    throw Error('その記事IDは使用中か、使えない文字を含みます。別のIDを入力するか、空欄にして自動で付けてください。');
+  const state = entry.upcoming ? ' data-upcoming="true"' : entry.category === 'online' ? ' data-completed="true"' : '';
+  const lines = [
+    '      <article data-id="' + id + '" data-category="' + entry.category + '" data-label="' +
+      (entry.upcoming ? '開催予定' : labels[entry.category]) + '" data-location="' + html(entry.place) + '"' + state + '>',
+    '        <h2>' + html(entry.title) + '</h2>',
+    '        <time datetime="' + entry.date + '">' + (entry.date ? '' : entry.upcoming ? '日程未定' : '日付未記載') + '</time>',
+    '        <p class="intro">' + html(entry.intro) + '</p>'
+  ];
+  for (const p of entry.body.split(/\r?\n/).map(x => x.trim()).filter(Boolean)) lines.push('        <p>' + html(p) + '</p>');
+  for (const { path, alt } of entry.photos) {
+    if (!path && !alt) continue;
+    if (!assetPath(path) || !/\.(webp|avif|jpe?g|png|gif)$/i.test(path) || !alt)
+      throw Error('各写真には assets/ 内の画像の保存先と説明を入力してください。');
+    lines.push('        <img src="' + html(path) + '" alt="' + html(alt) + '">');
+  }
+  if (entry.link || entry.linkLabel) {
+    if (!entry.link || !entry.linkLabel) throw Error('資料のリンク先と表示する文字を両方入力してください。');
+    lines.push('        <a href="' + html(publicLink(entry.link)) + '">' + html(entry.linkLabel) + '</a>');
+  }
+  lines.push('      </article>');
+  const nl = source.includes('\r\n') ? '\r\n' : '\n';
+  return { id, page: source.slice(0, insert) + nl + lines.join(nl) + nl + source.slice(insert) };
+}
+
+async function readSource() {
+  const file = sourceInput.files[0];
+  let bytes;
+  if (file) {
+    bytes = await file.arrayBuffer();
+  } else {
+    if (location.protocol === 'file:') throw Error('「元のファイル・記事URLの設定」で、同じ配布版の index.html を選んでください。');
+    try {
+      const response = await fetch('index.html', { cache: 'no-store', credentials: 'same-origin', mode: 'same-origin' });
+      if (!response.ok) throw Error();
+      bytes = await response.arrayBuffer();
+    } catch {
+      throw Error('公開中のファイルを読み込めません。「元のファイル・記事URLの設定」から手元の index.html を選んでください。');
+    }
+  }
+  try { return new TextDecoder('utf-8', { fatal: true, ignoreBOM: true }).decode(bytes); }
+  catch { throw Error('UTF-8で保存された index.html を選んでください。'); }
+}
+
+if (location.protocol === 'file:') {
+  document.querySelector('#source-options').open = true;
+  document.querySelector('#source-note').textContent = '展開した website フォルダーから、元になる index.html を選んでください。';
+}
+
+form.addEventListener('submit', async event => {
+  event.preventDefault();
+  resetDownload();
+  const started = revision;
+  buildButton.disabled = true;
+  feedback.textContent = '元のファイルを読み込んでいます。';
+  try {
+    const entry = {};
+    for (const key of ['title','category','date','place','intro','body','link','linkLabel','articleId']) entry[key] = form.elements.namedItem(key).value.trim();
+    entry.upcoming = form.elements.namedItem('upcoming').checked;
+    entry.photos = [...photoList.querySelectorAll('fieldset')].map(row => ({
+      path: row.querySelector('[data-photo-path]').value.trim(), alt: row.querySelector('[data-photo-alt]').value.trim()
+    }));
+    const today = new Intl.DateTimeFormat('sv-SE', { timeZone: 'Asia/Tokyo', year:'numeric', month:'2-digit', day:'2-digit' }).format(new Date());
+    const output = makePage(await readSource(), entry, today);
+    if (started !== revision) return;
+    downloadURL = URL.createObjectURL(new Blob([output.page], { type:'text/html;charset=utf-8' }));
+    saveLink.href = downloadURL;
+    saveLink.hidden = false;
+    feedback.textContent = '作成しました。記事URLの末尾は #activity/' + output.id + ' です。保存したら、元のHPと同じフォルダーで開いて確認してください。';
+    saveLink.focus();
+  } catch (error) {
+    if (started === revision) feedback.textContent = error.message;
+  } finally {
+    buildButton.disabled = false;
+  }
+});
+</script>
+</body>
+</html>

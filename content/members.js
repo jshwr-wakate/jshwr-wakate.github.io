@@ -181,6 +181,34 @@ const siteDisplay = {
         "label": "大学・研究室紹介",
         "url": "https://wind.gp.tohoku.ac.jp/member"
       }
+    },
+    {
+      "id": "display-14",
+      "name": "長谷川 禎史",
+      "primaryAffiliation": "北海道大学",
+      "secondaryAffiliation": "",
+      "institution": {
+        "label": "所属機関HP（北海道大学）",
+        "url": "https://www.hokudai.ac.jp/"
+      },
+      "research": {
+        "label": "河川・流域工学研究室",
+        "url": "https://sites.google.com/elms.hokudai.ac.jp/riverandwatershedlab/member"
+      }
+    },
+    {
+      "id": "display-15",
+      "name": "渡邉 英佑",
+      "primaryAffiliation": "北海道大学",
+      "secondaryAffiliation": "",
+      "institution": {
+        "label": "所属機関HP（北海道大学）",
+        "url": "https://www.hokudai.ac.jp/"
+      },
+      "research": {
+        "label": "河川・流域工学研究室",
+        "url": "https://sites.google.com/elms.hokudai.ac.jp/riverandwatershedlab/member"
+      }
     }
   ],
   "annualCycle": [
