@@ -1,0 +1,32 @@
+name: Import meeting files
+on:
+  push:
+    branches: [event-records-and-members]
+    paths: ['.github/workflows/import-meeting-files.yml']
+permissions: {}
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - name: Copy the verified public meeting files
+        shell: bash
+        run: |
+          set -euo pipefail
+          base='https://jshwr-wakate-2026.sakiyama-k-cfk.chatgpt.site'
+          photo='assets/records/2026-11-27-online-meeting.webp'
+          agenda='assets/docs/2026-11-27-agenda.pdf'
+          mkdir -p assets/records assets/docs
+          curl --fail --show-error --silent --location --retry 3 "$base/$photo" -o "$photo"
+          curl --fail --show-error --silent --location --retry 3 "$base/$agenda" -o "$agenda"
+          echo "5f3bfd5f2ff802f7853976132cfbeff16b3980693f15ffa6a4a19c8fef1f2fb6  $photo" | sha256sum -c -
+          echo "437b1bf07889de1dd77f6f8a9b30ead1c75d924c021c4ed31dc9b6bf1527fb6a  $agenda" | sha256sum -c -
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -- "$photo" "$agenda"
+          if ! git diff --cached --quiet; then
+            git commit -m "開催記録に集合写真とURLを除いた議事次第を追加"
+            git push origin HEAD:refs/heads/event-records-and-members
+          fi
