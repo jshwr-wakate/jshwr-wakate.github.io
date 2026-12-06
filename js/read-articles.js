@@ -20,6 +20,18 @@ function readActivity(article) {
     completed: completed === 'true',
     upcoming: article.dataset.upcoming === 'true',
     upcomingThrough: article.dataset.upcomingThrough || '',
+    sessions: [...article.querySelectorAll('li[data-session-end]')].flatMap(item => {
+      const title = item.querySelector('b');
+      const time = item.querySelector('time');
+      const note = item.querySelector('.session-note');
+      const end = Date.parse(item.dataset.sessionEnd);
+      if (!title || !time?.dateTime || !Number.isFinite(end)) return [];
+      return [{
+        title: title.textContent, titleEn: title.dataset.uiEn || title.textContent,
+        date: time.dateTime, dateLabel: time.textContent, dateEn: time.dataset.uiEn || time.textContent,
+        end, note: note?.textContent, noteEn: note?.dataset.uiEn || note?.textContent
+      }];
+    }),
     paragraphs: texts(':scope > p:not(.intro)'),
     points: texts(':scope > ul > li'),
     links: [...article.querySelectorAll('a[href]')].map(a => ({
