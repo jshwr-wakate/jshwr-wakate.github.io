@@ -19,6 +19,7 @@ function readActivity(article) {
     dateLabel: text('time'),
     completed: completed === 'true',
     upcoming: article.dataset.upcoming === 'true',
+    upcomingThrough: article.dataset.upcomingThrough || '',
     paragraphs: texts(':scope > p:not(.intro)'),
     points: texts(':scope > ul > li'),
     links: [...article.querySelectorAll('a[href]')].map(a => ({
