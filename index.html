@@ -79,7 +79,6 @@
             <h2>活動をひらく。</h2>
           </div>
           <div class="listing-actions">
-            <button id="article-add-button" class="text-button" hidden>運営管理 ↗</button>
             <button class="save-nav" id="saved-button" aria-pressed="false">保存した活動 <span>↗</span></button>
           </div>
         </div>
@@ -167,8 +166,8 @@
         <button id="footer-contact">若手会へ連絡</button>
         <button id="footer-materials">素材ダウンロード ↓</button>
         <button id="footer-members" hidden>メンバー</button>
-        <button id="organizer-request" data-ui-en="Join the organizing team">運営への参加申請</button>
-        <button id="admin-entry-button">管理者ログイン</button>
+        <button id="organizer-request" data-ui-en="Apply to help organize (member site)">運営に参加する（会員サイト）</button>
+        <button id="staff-tools-button" data-ui-en="For site editors and organizers">編集・運営担当の方へ</button>
         <a href="https://jshwr.org/" target="_blank" rel="noopener">水文・水資源学会 公式 ↗</a>
       </div>
       <p>水文・水資源学会 若手会</p>
@@ -196,6 +195,23 @@
       <div id="info-content"></div>
     </dialog>
     <div id="toast" role="status"></div>
+    <template id="staff-tools">
+      <section class="staff-section">
+        <h3 data-ui-en="Edit the public website">公開ホームページの更新</h3>
+        <p data-ui-en="Accept the GitHub invitation and sign in with the invited account. Editors can update activity reports and photos in the group’s repository.">担当者はGitHubの招待を承諾し、招待を受けたアカウントでログインしてください。活動報告の文章や写真は、若手会のリポジトリで更新できます。</p>
+        <div class="staff-links">
+          <a class="primary-link" href="https://github.com/jshwr-wakate/jshwr-wakate.github.io/edit/main/index.html" data-ui-en="Edit activity reports on GitHub">活動報告を編集する</a>
+          <a href="https://github.com/jshwr-wakate/jshwr-wakate.github.io" data-ui-en="Browse website files">写真・ファイル一覧</a>
+        </div>
+        <p data-ui-en="Editors have Write access. Repository administrators manage invitations and permissions in GitHub.">編集担当者の権限は「Write（書き込み）」です。担当者の招待と権限変更は、リポジトリ管理者がGitHubで行います。</p>
+        <a href="https://github.com/jshwr-wakate/jshwr-wakate.github.io/settings/access" data-ui-en="Manage repository access (administrators)">編集担当者のアクセス設定（管理者用）</a>
+      </section>
+      <section class="staff-section">
+        <h3 data-ui-en="Manage registrations and inquiries">参加受付・問い合わせの管理</h3>
+        <p data-ui-en="Sign in separately on the member site. Your approved role determines which records and actions you can access. Only the site owner can view all inquiries and financial records.">受付の担当者は会員サイトで別途サインインしてください。承認された役割に応じて、受付や運営に必要な情報を扱えます。問い合わせ全件や会計情報は会員サイトの所有者が扱います。</p>
+        <a class="primary-link" data-office-link data-ui-en="Open the member site’s organizer area">会員サイトの運営画面を開く</a>
+      </section>
+    </template>
     <!-- 活動報告の編集欄。新しい記事は、この template の先頭に追加します。 -->
     <template id="activity-reports">
       <article data-id="gifu-2026" data-category="field" data-label="見学会レポート" data-location="岐阜・周辺地域" data-cover="assets/agriculture.jpg">

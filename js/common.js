@@ -17,7 +17,9 @@ function cmsIcon(name) {
 }
 
 function serviceURL(hash) {
-  const configured = SERVICE_LINKS[hash] || (hash.startsWith('contact/') && SERVICE_LINKS.contact);
+  const formerKeys = { qa: 'qa-callout-button', posts: 'article-callout-button' };
+  const configured = SERVICE_LINKS[hash] || SERVICE_LINKS[formerKeys[hash]] ||
+    (hash.startsWith('contact/') && SERVICE_LINKS.contact);
   if (configured) {
     try {
       const url = new URL(configured);
@@ -47,18 +49,8 @@ function showMyProfile() {
 }
 
 function showCommunity(kind) {
-  const isQA = kind === 'qa';
-  const key = isQA ? 'qa-callout-button' : 'article-callout-button';
-  if (SERVICE_LINKS[key]) {window.location.assign(serviceURL(key));return;}
-  openInfo(isQA ? 'Q&A・質問と対話' : '投稿記事・返信', '');
-  const content = document.querySelector('#info-content');
-  const description = element('p', '', isQA
-    ? '若手会の会員サイトで「Q&A・質問と対話」を選ぶと、投稿を閲覧・返信できます。'
-    : '会員サイトの「活動記事を読む」から「投稿型の記事・返信を見る」を選んでください。');
-  description.dataset.uiEn = isQA
-    ? 'Choose Questions & discussion on the member site to read or reply.'
-    : 'Choose Activity reports on the member site, then open member posts and replies.';
-  content.append(description, serviceLink('会員サイトへ', isQA ? 'qa-callout-button' : 'article-callout-button', 'Open the member site'));
+  const key = kind === 'qa' ? 'qa' : 'posts';
+  window.location.assign(serviceURL(key));
 }
 
 function attachEventResources(activity) {

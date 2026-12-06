@@ -1540,6 +1540,35 @@ dialog::backdrop {
   margin-top:30px
 }
 
+.staff-section + .staff-section {
+  margin-top:26px;
+  border-top:1px solid var(--line);
+  padding-top:24px
+}
+
+.staff-section h3 {
+  margin:0;
+  font-size:20px
+}
+
+.staff-section p {
+  line-height:1.8;
+  margin:10px 0 14px
+}
+
+.staff-links {
+  display:flex;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:12px 20px
+}
+
+.staff-section a:not(.primary-link) {
+  color:var(--green);
+  text-decoration:underline;
+  text-underline-offset:3px
+}
+
 .about-logo {
   display:flex;
   align-items:center;

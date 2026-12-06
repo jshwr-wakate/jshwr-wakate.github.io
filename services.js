@@ -1,4 +1,4 @@
-// 現在の会員・受付サイト。サーバー側で認証、回答保存、管理を行います。
+// 会員・受付サイト。認証、役割の確認、回答の保存は移動先のサーバーで行います。
 const SERVICE_SITE = 'https://jshwr-wakate-2026.sakiyama-k-cfk.chatgpt.site/';
 
 // 将来、特定の窓口だけ移設するときに HTTPS の URL を記入します。
@@ -10,8 +10,8 @@ const SERVICE_LINKS = {
   'respond/study-a': '',
   'respond/study-b': '',
   'respond/study-c': '',
-  'qa-callout-button': '',
-  'article-callout-button': '',
+  qa: '',
+  posts: '',
   profile: '',
   join: '',
   manage: ''
