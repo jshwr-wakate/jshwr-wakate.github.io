@@ -66,10 +66,10 @@ const activityDetails = {
     "sourceNote": "2026年11月27日の公開用議事録に基づく開催記録です。"
   },
   "study-2027": {
-    "visual": "02–03",
+    "visual": "03–08",
     "visualLabel": "STUDY SESSIONS",
-    "visualText": "農学から、5月の気象・8月の土木へ。",
-    "sourceNote": "開催時期・順序は現在の計画です。具体的な開催日・参加方法はまだ確定していません。"
+    "visualText": "3月は農学、5月は気象、8月は治水。",
+    "sourceNote": "開催時刻はすべて日本時間です。"
   },
   "slack-guide": {
     "visual": "Hello!",
