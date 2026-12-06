@@ -26,16 +26,25 @@ document.getElementById('staff-tools-button').addEventListener('click', () => sh
 const staffRoute = /^manage(?:\/(?:participation|access))?$/;
 function openServiceRoute() {
   const hash = location.hash.slice(1);
+  if (hash === 'members') {
+    if (!info.open || !info.querySelector('#member-grid')) showMembers();
+    return;
+  }
   if (staffRoute.test(hash)) {
     showStaffTools(hash);
     return;
   }
-  if (info.open && info.querySelector('[data-office-link]')) info.close();
+  if (info.open && info.querySelector('[data-office-link], #member-grid')) info.close();
   if (/^(?:contact(?:\/(?:participation|slack|organizing|materials|general))?|join|profile|qa|posts|(?:respond|inquiry)\/[a-zA-Z0-9_-]{1,100})$/.test(hash)) {
     window.location.replace(serviceURL(hash));
   }
 }
 info.addEventListener('close', () => {
+  if (location.hash === '#members' && info.querySelector('#member-grid')) {
+    if (history.state?.memberList) history.back();
+    else history.replaceState(history.state, '', location.pathname + location.search);
+    return;
+  }
   if (staffRoute.test(location.hash.slice(1)) && info.querySelector('[data-office-link]')) {
     history.replaceState(history.state, '', location.pathname + location.search);
   }
