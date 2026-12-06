@@ -10,29 +10,15 @@ const activityDetails = {
         "icon": "meeting",
         "title": "6/23｜オンライン打合せ",
         "enTitle": "23 June · Online planning",
-        "body": "2026年6月23日にオンラインで打合せ。自己紹介・研究室紹介の資料を持ち寄り、班別の意見交換で行程と準備の分担を整理しました。",
-        "en": "An online meeting on 23 June 2026 brought together personal and laboratory introductions. Group discussions organized routes and preparation responsibilities."
-      },
-      {
-        "icon": "map",
-        "title": "開催前｜準備を持ち寄る",
-        "enTitle": "Before the visit · Preparing together",
-        "body": "打合せ後は共有資料へ記録を追記。担当ごとに行程案・案内・申込フォームを整え、施設の受入条件や移動時間を相互に確認しました。",
-        "en": "The meeting notes were added to shared materials. Organizers refined routes, event information and registration questions, checking facility conditions and travel times."
+        "body": "6月23日のオンライン打合せでは、自己紹介と研究室紹介の後、班ごとに見学コースについて意見を交わしました。",
+        "en": "At the online meeting on 23 June, members introduced themselves and their laboratories and discussed possible field-trip routes in groups."
       },
       {
         "icon": "camera",
         "title": "9/13｜見学・シェア会",
         "enTitle": "13 September · Visits and sharing",
-        "body": "3班で見学し、17時に写真と気づきを共有。他の2分野とのつながりを探す写真課題や、申込時に集めた研究・関心の紹介を交流につなげました。",
-        "en": "Three groups visited the sites and shared photos and observations at 17:00. A photo task and introductions collected during registration encouraged cross-disciplinary dialogue."
-      },
-      {
-        "icon": "report",
-        "title": "開催後｜記録を次の活動へ",
-        "enTitle": "Afterwards · Recording and continuing",
-        "body": "見学先や当日の写真、議論の記録を開催報告に整理。次の企画・運営への参加も呼びかけ、勉強会や次の現地活動につなげています。",
-        "en": "Site visits, photos and discussion notes were organized into an activity report. Participants were also invited to help organize future study sessions and field activities."
+        "body": "9月13日は3班に分かれて見学しました。17時の共有会では、別の分野とも関わりがありそうな場面を写した写真を持ち寄り、気づいたことを話し合いました。",
+        "en": "The three groups met at 17:00 after their visits. They shared photos of things they thought might also interest people in the other disciplines and discussed what they had noticed."
       }
     ],
     "sourceNote": "当日の写真と開催記録をもとに紹介しています。"
