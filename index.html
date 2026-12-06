@@ -70,7 +70,6 @@
       </section>
       <section class="upcoming-section" aria-labelledby="upcoming-title">
         <h2 id="upcoming-title">これからの活動</h2>
-        <a class="next-strip" href="#activity/online-2026" data-open="online-2026"><span class="next-label"><img src="assets/icons/meeting.png" alt=""> NEXT MEETING</span><time datetime="2026-11-27T17:00:00+09:00">11.27 <small>金 / 17:00–19:00</small></time><b data-ui-en="Online meeting">オンラインミーティング</b><span class="next-arrow">→</span></a>
         <div id="upcoming-more" class="upcoming-more"></div>
       </section>
       <section class="journal" id="browse">
@@ -85,7 +84,7 @@
         <button class="welcome-entry" data-ui-en="First-time visitors" id="welcome-entry"><img src="assets/icons/cloud.png" alt=""><b>はじめての方へ</b><small>活動を知る・参加について相談する</small><span aria-hidden="true">→</span></button>
         <div class="activity-highlights">
           <a href="#activity/gifu-2026" data-open="gifu-2026"><div class="highlight-image"><img src="assets/report-main.jpg" alt="長良川の水位標と川辺の風景" loading="lazy"></div><small><img class="activity-mark" src="assets/brand/activities/field.png" alt="" aria-hidden="true">REPORT / 2026.09.13</small><h3 data-ui-en="Gifu field visit">岐阜現地見学会 <span>↗</span></h3></a>
-          <a href="#activity/online-2026" data-open="online-2026"><div class="highlight-image illustration-image"><img src="assets/brand/dialogue.png" alt="オンラインでの対話のイメージ" loading="lazy"></div><small><img class="activity-mark" src="assets/brand/activities/online.png" alt="" aria-hidden="true">MEETING / 2026.11.27</small><h3 data-ui-en="Meet online">オンラインで、はじめまして。 <span>↗</span></h3></a>
+          <a href="#activity/online-2026" data-open="online-2026"><div class="highlight-image illustration-image"><img src="assets/brand/dialogue.png" alt="オンラインでの対話のイメージ" loading="lazy"></div><small><img class="activity-mark" src="assets/brand/activities/online.png" alt="" aria-hidden="true">開催記録 / 2026.11.27</small><h3 data-ui-en="November online meeting">オンラインで、はじめまして。 <span>↗</span></h3></a>
           <a href="#activity/slack-guide" data-open="slack-guide"><div class="highlight-image illustration-image"><img src="assets/brand/research.png" alt="研究と対話をつなぐイメージ" loading="lazy"></div><small><img class="activity-mark" src="assets/icons/dialogue.png" alt="" aria-hidden="true">COMMUNITY</small><h3 data-ui-en="Keep talking on Slack">Slackで話を続けよう。 <span>↗</span></h3></a>
         </div>
         <details class="activity-browser" id="activity-browser">
@@ -198,9 +197,10 @@
     <template id="staff-tools">
       <section class="staff-section">
         <h3 data-ui-en="Edit the public website">公開ホームページの更新</h3>
-        <p data-ui-en="Accept the GitHub invitation and sign in with the invited account. Editors can update activity reports and photos in the group’s repository.">担当者はGitHubの招待を承諾し、招待を受けたアカウントでログインしてください。活動報告の文章や写真は、若手会のリポジトリで更新できます。</p>
+        <p data-ui-en="Sign in with the GitHub account that accepted the invitation. Update public activity reports, photos and member profiles here. Edits in the member site’s organizer area do not automatically appear on this website.">招待を承認したGitHubアカウントでログインし、公開する活動報告・写真・メンバー紹介を更新してください。会員サイトの運営画面で編集した内容は、このホームページには自動で反映されません。</p>
         <div class="staff-links">
           <a class="primary-link" href="https://github.com/jshwr-wakate/jshwr-wakate.github.io/edit/main/index.html" data-ui-en="Edit activity reports on GitHub">活動報告を編集する</a>
+          <a href="https://github.com/jshwr-wakate/jshwr-wakate.github.io/edit/main/content/members.js" data-ui-en="Edit public member profiles">公開メンバー紹介を編集する</a>
           <a href="https://github.com/jshwr-wakate/jshwr-wakate.github.io" data-ui-en="Browse website files">写真・ファイル一覧</a>
         </div>
         <p data-ui-en="Editors have Write access. Repository administrators manage invitations and permissions in GitHub.">編集担当者の権限は「Write（書き込み）」です。担当者の招待と権限変更は、リポジトリ管理者がGitHubで行います。</p>
@@ -208,7 +208,7 @@
       </section>
       <section class="staff-section">
         <h3 data-ui-en="Manage registrations and inquiries">参加受付・問い合わせの管理</h3>
-        <p data-ui-en="Sign in separately on the member site. Your approved role determines which records and actions you can access. Only the site owner can view all inquiries and financial records.">受付の担当者は会員サイトで別途サインインしてください。承認された役割に応じて、受付や運営に必要な情報を扱えます。問い合わせ全件や会計情報は会員サイトの所有者が扱います。</p>
+        <p data-ui-en="Sign in on the member site and open Forms &amp; polls to manage registration and availability. Application records and response CSVs belong there. The site owner checks all private inquiries and financial records.">受付担当者は会員サイトにサインインし、「申込・日程調整」で受付状況と回答を確認してください。参加者の連絡先や回答CSVは会員サイトで扱います。問い合わせ全件と会計情報は、会員サイトの所有者が確認します。</p>
         <a class="primary-link" data-office-link data-ui-en="Open the member site’s organizer area">会員サイトの運営画面を開く</a>
       </section>
     </template>
@@ -267,22 +267,21 @@
         </ul>
       </article>
 
-      <article data-id="online-2026" data-category="online" data-label="開催予定" data-location="オンライン">
+      <article data-id="online-2026" data-category="online" data-label="開催記録" data-location="オンライン" data-cover="assets/brand/dialogue.png" data-completed="true">
         <h2>まずは、話すところから。11月27日オンラインミーティング</h2>
         <time datetime="2026-11-27"></time>
-        <p class="intro">2026年11月27日（金）17:00–19:00 JST。自己紹介と分野別の対話から、これからの活動を考えます。</p>
-        <p>一人5分を目安とする自己紹介と、土木・農学・気象の分野別ブレイクアウトを予定しています。研究や関心を共有しながら、次の勉強会につなげていきます。</p>
-        <p>2027年2月中下旬〜3月初旬に農学、5月に気象、8月に土木の分野別勉強会を予定しています。各回約2時間を予定し、具体的な日時は調整中です。</p>
+        <p class="intro">2026年11月27日（金）、若手会のオンラインミーティングを開催しました。</p>
+        <p>自己紹介と、土木・農学・気象の分野別の交流をテーマとした会合です。活動記録・会合案内のPDFは下の資料欄からご覧いただけます。</p>
         <ul>
           <li>日時：2026年11月27日（金）17:00–19:00 JST</li>
           <li>形式：オンライン</li>
-          <li>参加方法：下の参加・関係資料から確認</li>
         </ul>
+        <a href="#activity/study-2027">2027年の分野別オンライン勉強会の予定</a>
       </article>
 
-      <article data-id="study-2027" data-category="online" data-label="日程調整中" data-location="オンライン">
+      <article data-id="study-2027" data-upcoming="true" data-upcoming-through="2027-08" data-category="online" data-label="日程調整中" data-location="オンライン">
         <h2>2027年の分野別オンライン勉強会</h2>
-        <time datetime="2027-02-01">2027.02–03 / 05 / 08 予定</time>
+        <time datetime="2027-02">2027年2月中下旬〜3月初旬・5月・8月（予定）</time>
         <p class="intro">農学は2027年2月中下旬〜3月初旬、気象は5月、土木は8月。各回約2時間の勉強会を予定しています。</p>
         <p>専門の違う人にも研究の背景から伝え、質問し合える場をつくります。11月の顔合わせを起点に、3回のオンライン勉強会へとつなげていく計画です。</p>
         <p>具体的な日時や内容は調整中です。下の欄から、A（農学）・B（気象）・C（土木）それぞれの日程調整を確認できます。11月27日の顔合わせとは別の開催回です。</p>
@@ -306,9 +305,9 @@
         </ul>
       </article>
 
-      <article data-id="hakodate-2027" data-category="news" data-label="検討中" data-location="函館・道南（候補）">
+      <article data-id="hakodate-2027" data-upcoming="true" data-category="news" data-label="検討中" data-location="函館・道南（候補）">
         <h2>函館・道南で、豪雨災害を考える。</h2>
-        <time datetime="">2027年8月31日案</time>
+        <time datetime="2027-08-31">2027年8月31日案</time>
         <p class="intro">気象・農学・土木の現場を巡る1日。</p>
         <p>2027年8月31日案。定員30人・分野を混ぜた5班を想定しています。</p>
         <p>見学候補は函館地方気象台、道南農業試験場、亀田川の治水施設です。</p>
