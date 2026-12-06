@@ -13,7 +13,6 @@ const UI_ENGLISH=Object.freeze({
 'オンラインミーティング':'Online meeting','開催予定':'Scheduled','開催済み':'Completed','企画中':'Proposed','検討中':'Proposed','日程調整中':'Dates to be confirmed',
 '開催レポート':'Field report','受付中':'Open for responses','受付終了':'Responses closed','未受付':'Not yet open','受付前':'Not yet open','下書き':'Draft','締切を過ぎました':'Deadline passed',
 '参加・関係資料':'Participation & resources','申込・日程調整を確認':'Registration & availability','参加について相談する':'Ask about participating','承認状況を確認する':'Check site access',
-'ChatGPTでサインイン':'Sign in with ChatGPT','運営者用ログイン':'Organizer sign-in','管理者ログイン':'Organizer sign-in','運営管理':'Manage site',
 '若手会への問い合わせ':'Contact the group','問い合わせ履歴・受信箱':'Inquiry history & inbox','自分の問い合わせ履歴':'Your inquiries','新しい問い合わせ':'New inquiry',
 '件名':'Subject','お問い合わせ内容':'Your message','非公開で送信':'Send privately','もう一度読み込む':'Try again','回答を保存':'Save reply','返信を保存':'Save reply',
 '操作マニュアル':'Organizer manual','操作マニュアル PDF':'Manual · PDF','操作マニュアル PPTX':'Manual · PowerPoint','目次から、必要な手順へ。運営管理者として承認されたアカウントで利用できます。':'Find the steps you need in the contents. Available to approved organizer admins.','入力情報の扱い':'How we use your information','破棄して戻る':'Discard & go back','破棄して移動':'Discard & continue','入力に戻る':'Keep editing','破棄して閉じる':'Discard & close','変更を破棄する':'Discard changes','キャンセル':'Cancel','確認して続ける':'Confirm & continue',
