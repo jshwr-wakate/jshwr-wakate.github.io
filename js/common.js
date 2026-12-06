@@ -54,19 +54,11 @@ function showCommunity(kind) {
 }
 
 function attachEventResources(activity) {
-  if (!['online-2026', 'study-2027', 'hakodate-2027'].includes(activity.id)) return;
+  if (!['study-2027', 'hakodate-2027'].includes(activity.id)) return;
   const panel = element('section', 'event-resources');
   panel.id = 'event-resources';
-  const heading = element('h3', '', activity.completed ? '当日の資料' : '参加・関係資料');
-  if (activity.completed) heading.dataset.uiEn = 'Meeting documents';
-  panel.append(heading);
-  if (activity.id === 'online-2026') {
-    const documentLink = element('a', 'event-resource-link', '活動記録・会合案内（PDF）');
-    documentLink.href = 'assets/docs/wakate-public-activities-20261102.pdf';
-    documentLink.target = '_blank';
-    documentLink.rel = 'noopener';
-    panel.append(documentLink);
-  } else if (activity.id === 'study-2027') {
+  panel.append(element('h3', '', '参加・関係資料'));
+  if (activity.id === 'study-2027') {
     const sessions = [['study-a', '農学', 'Agriculture'], ['study-b', '気象', 'Meteorology'], ['study-c', '土木', 'Civil engineering']];
     for (const [id, label, english] of sessions) {
       panel.append(serviceLink(label + 'の日程調整', 'respond/' + id, english + ' scheduling'));
