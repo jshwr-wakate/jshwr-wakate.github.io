@@ -67,10 +67,23 @@ function renderUpcomingActivities() {
   const now = Date.now();
   // Calendar days for the group's meetings use Japan Standard Time (UTC+09:00).
   const today = new Date(now + 9 * 60 * 60 * 1000).toISOString().slice(0, 10);
-  const entries = ACTIVITIES.filter(activity => isUpcomingActivity(activity, today));
-  entries.sort((left, right) => (left.date || '9999').localeCompare(right.date || '9999'));
+  const entries = [];
+  let nextRefresh = Date.parse(today + 'T00:00:00+09:00') + 24 * 60 * 60 * 1000;
+  for (const activity of ACTIVITIES.filter(item => isUpcomingActivity(item, today))) {
+    if (!activity.sessions?.length) {
+      entries.push({ activity, date: activity.date || '9999' });
+      continue;
+    }
+    const remaining = activity.sessions.filter(session => session.end > now)
+      .sort((a, b) => a.date.localeCompare(b.date));
+    for (const [index, session] of remaining.entries()) {
+      entries.push({ activity, date: session.date, session, nextInSeries: index === 0 });
+      nextRefresh = Math.min(nextRefresh, session.end);
+    }
+  }
+  entries.sort((left, right) => left.date.localeCompare(right.date));
   root.replaceChildren();
-  for (const activity of entries) {
+  for (const { activity, session, nextInSeries } of entries) {
     const button = element('button', 'upcoming-item');
     button.type = 'button';
     const icon = activity.cmsIcon || ({online: 'book', field: 'map'}[activity.category]) ||
@@ -80,9 +93,23 @@ function renderUpcomingActivities() {
     image.alt = '';
     const copy = element('span', 'upcoming-copy');
     const meta = element('span', 'upcoming-meta');
-    meta.append(element('small', 'upcoming-status', activity.label), element('small', '', activity.dateLabel || activity.date || '日時未定'));
-    copy.append(meta, element('strong', '', activity.title));
-    if (!activity.cmsId && SEED_ENGLISH[activity.id]) copy.append(uiEnglishParagraph(SEED_ENGLISH[activity.id][0]));
+    const status = element('small', 'upcoming-status', nextInSeries ? '次回のオンライン勉強会' : activity.label);
+    const date = element('small', '', session?.dateLabel || activity.dateLabel || activity.date || '日時未定');
+    const title = element('strong', '', session?.title || activity.title);
+    meta.append(status, date);
+    copy.append(meta, title);
+    if (session) {
+      status.dataset.uiEn = nextInSeries ? 'Next online study session' : 'Confirmed online study session';
+      date.dataset.uiEn = session.dateEn;
+      title.dataset.uiEn = session.titleEn;
+      if (session.note) {
+        const note = element('small', '', session.note);
+        note.dataset.uiEn = session.noteEn;
+        copy.append(note);
+      }
+    } else if (!activity.cmsId && SEED_ENGLISH[activity.id]) {
+      copy.append(uiEnglishParagraph(SEED_ENGLISH[activity.id][0]));
+    }
     const arrow = element('span', 'upcoming-arrow', '↗');
     arrow.setAttribute('aria-hidden', 'true');
     button.append(image, copy, arrow);
@@ -95,7 +122,6 @@ function renderUpcomingActivities() {
     root.append(empty);
   }
   window.clearTimeout(upcomingRefreshTimer);
-  const nextDay = Date.parse(today + 'T00:00:00+09:00') + 24 * 60 * 60 * 1000;
-  upcomingRefreshTimer = window.setTimeout(renderUpcomingActivities, Math.max(1, nextDay - Date.now()));
+  upcomingRefreshTimer = window.setTimeout(renderUpcomingActivities, Math.max(1, nextRefresh - Date.now()));
 }
 window.addEventListener('DOMContentLoaded',renderUpcomingActivities);
