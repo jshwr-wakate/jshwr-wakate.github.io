@@ -18,7 +18,7 @@
     <link rel="preload" href="assets/fonts/zen-kaku-gothic-new-500-site.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="assets/fonts/fonts.css">
     <link rel="stylesheet" href="styles.css">
-    <link rel="stylesheet" href="pop.css?v=20261208-palette">
+    <link rel="stylesheet" href="pop.css?v=20261208-r6">
     <script src="content/activity-details.js" defer></script>
     <script src="js/read-articles.js?v=20261208-icons" defer></script>
     <script src="content/activity_record_documents.js" defer></script>
@@ -28,10 +28,10 @@
     <script src="services.js" defer></script>
     <script src="js/common.js" defer></script>
     <script src="js/app.js?v=20261208-icons" defer></script>
-    <script src="js/about.js" defer></script>
+    <script src="js/about.js?v=20261208-r5" defer></script>
     <script src="js/material-catalog.js" defer></script>
     <script src="js/materials.js" defer></script>
-    <script src="js/navigation.js" defer></script>
+    <script src="js/navigation.js?v=20261208-r6" defer></script>
     <link rel="stylesheet" href="materials.css">
     <link rel="stylesheet" href="cms.css">
     <link rel="stylesheet" href="participation.css">
@@ -149,7 +149,7 @@
           <button data-ui-en="Contact the group" id="contact-callout-button" class="contact-feature">若手会へ連絡 <span>↗</span></button>
         </div>
         <div class="participate-links">
-          <button data-ui-en="Questions &amp; discussion (member site)" id="qa-callout-button"><span><b>Q&amp;A・質問と対話（会員サイト）</b></span><i>↗</i></button>
+          <button id="qa-callout-button"><span><b data-ui-en="Members-only Q&amp;A">Q&amp;A・質問と対話（メンバー限定）</b><small data-ui-en="Invited members sign in with a passkey to ask and reply.">招待されたメンバーが、パスキーでログインして質問・回答できます。</small></span><i aria-hidden="true">↗</i></button>
           <button data-ui-en="Activity reports" id="article-callout-button"><span><b>活動記事を読む</b></span><i>↗</i></button>
           <button data-ui-en="Join us on Slack" data-open="slack-guide"><span><b>Slackに参加する</b></span><i>↗</i></button>
         </div>
@@ -164,8 +164,8 @@
         <button id="footer-contact">若手会へ連絡</button>
         <button id="footer-materials">素材ダウンロード ↓</button>
         <button id="footer-members" hidden>メンバー</button>
-        <button id="organizer-request" data-ui-en="Apply to help organize (member site)">運営に参加する（会員サイト）</button>
-        <button id="staff-tools-button" data-ui-en="For site editors and organizers">編集・運営担当の方へ</button>
+        <button id="organizer-request" data-ui-en="Ask about helping organize">運営への参加相談</button>
+        <button id="staff-tools-button" data-ui-en="Manage site">運営管理</button>
         <a href="https://jshwr.org/" target="_blank" rel="noopener">水文・水資源学会 公式 ↗</a>
       </div>
       <p>水文・水資源学会 若手会</p>
@@ -195,21 +195,22 @@
     <div id="toast" role="status"></div>
     <template id="staff-tools">
       <section class="staff-section">
-        <h3 data-ui-en="Manage the group website">若手会の運営管理</h3>
-        <a class="primary-link" href="#join" data-ui-en="Organizer sign-in and invitations">運営ログイン・メンバーの招待</a>
+        <h3 data-ui-en="Write and update activities">記事・イベントの投稿と編集</h3>
+        <p data-ui-en="Registered organizers can save a draft, preview it, and publish it from Articles &amp; events. Update the same entry after an event to add the report and photos.">登録済みの運営メンバーは「記事・イベント」から、下書き保存・プレビュー・掲載ができます。開催後も同じ記事に報告と写真を追加します。</p>
+        <a class="primary-link" data-office-link data-ui-en="Open site management">運営管理を開く</a>
+        <p><a href="#join" data-ui-en="Passkey sign-in and member invitations">パスキーでのログイン・メンバーの招待</a></p>
         <p data-ui-en="New organizers register a passkey from their personal invitation. The dashboard has downloadable PDF and PowerPoint manuals.">初回は個別の招待リンクからパスキーを登録してください。ログイン後、ダッシュボードの「操作マニュアル」からPDFとPowerPointを保存できます。</p>
-        <h3 data-ui-en="Publish HTML using GitHub">HTMLファイルでの更新（GitHub担当者）</h3>
+        <details>
+        <summary data-ui-en="Additional tools for GitHub administrators">GitHub担当者向けの補助ツール</summary>
+        <p data-ui-en="These tools are for the four GitHub administrators. Routine article updates use site management above.">担当4名がサイトのHTMLやコードを扱うときの補助機能です。通常の記事更新は、上の「運営管理」から行います。</p>
         <div class="staff-links">
-          <a class="primary-link" href="activity-editor.html" data-ui-en="Create an updated HTML file">更新用のHTMLファイルを作る</a>
-          <a href="https://github.com/jshwr-wakate/jshwr-wakate.github.io/edit/main/index.html" data-ui-en="Edit existing activity reports on GitHub">既存の活動報告を編集する</a>
+          <a href="activity-editor.html" data-ui-en="Export HTML for a GitHub update">HTML書き出し（GitHub更新用）</a>
+          <a href="https://github.com/jshwr-wakate/jshwr-wakate.github.io/edit/main/index.html" data-ui-en="Edit the HTML source on GitHub">HTMLソースを編集する</a>
           <a href="https://github.com/jshwr-wakate/jshwr-wakate.github.io/edit/main/content/members.js" data-ui-en="Edit public member profiles">公開メンバー紹介を編集する</a>
           <a href="https://github.com/jshwr-wakate/jshwr-wakate.github.io" data-ui-en="Browse website files">写真・ファイル一覧</a>
         </div>
         <a href="https://github.com/jshwr-wakate/jshwr-wakate.github.io/settings/access" data-ui-en="Manage repository access (administrators)">編集担当者のアクセス設定（管理者用）</a>
-      </section>
-      <section class="staff-section">
-        <h3 data-ui-en="Manage registrations and inquiries">参加受付・問い合わせの管理</h3>
-        <a class="primary-link" data-office-link data-ui-en="Open the member site’s organizer area">会員サイトの運営画面を開く</a>
+        </details>
       </section>
     </template>
     <!-- 活動報告の編集欄。新しい記事は、この template の先頭に追加します。 -->
