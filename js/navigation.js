@@ -81,7 +81,9 @@ function applyPublishedActivity(entry) {
     if (!src) return [];
     const prior = original?.photos?.find(photo => photo.src === src);
     return [{src, alt:image.caption || entry.title, place:prior?.place || entry.location || '',
-      gallery:prior?.gallery ?? (entry.category === 'field' && !image.activityId)}];
+      gallery:!image.activityId && (Array.isArray(entry.galleryImageIds)
+        ? entry.galleryImageIds.includes(image.id)
+        : (prior?.gallery ?? entry.category === 'field'))}];
   });
   const activity = {
     ...original, id, cmsId:entry.id, baseEvent:!!entry.baseActivityId,
