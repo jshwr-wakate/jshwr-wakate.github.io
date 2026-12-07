@@ -1115,9 +1115,6 @@
 .cms-published-card .logo-thumbnail {
   position: relative;
 }
-.activity-highlights a[data-category="field"] .highlight-image { background: #e8f5f5; }
-.activity-highlights a[data-category="online"] .highlight-image { background: #edf2fc; }
-.activity-highlights a[data-category="news"] .highlight-image { background: #fceff1; }
 .activity-highlights a[data-category] .highlight-image.logo-thumbnail > img,
 .cms-published-card .logo-thumbnail > img {
   position: absolute;
@@ -1128,4 +1125,36 @@
   padding: clamp(.65rem, 1.55vw, 1.35rem);
   object-fit: contain;
   transform: none;
+}
+
+/* The same category artwork is reused when editors add a new activity. */
+.activity-highlights a[data-category="field"] .highlight-image {
+  background-color: #e6f5ed;
+  background-image: repeating-radial-gradient(ellipse at 4% 120%, transparent 0 18px, #91c8ac55 19px 20px, transparent 21px 29px);
+}
+.activity-highlights a[data-category="online"] .highlight-image {
+  background-color: #ebf1fd;
+  background-image: radial-gradient(#89a4cc66 1.3px, transparent 1.4px);
+  background-size: 15px 15px;
+}
+.activity-highlights a[data-category="news"] .highlight-image {
+  background:
+    radial-gradient(circle at 5% 115%, transparent 0 27%, #edb8c977 27.4% 27.8%, transparent 28.2%),
+    radial-gradient(circle at 93% -12%, transparent 0 33%, #edb8c977 33.4% 33.8%, transparent 34.2%), #fff0f3;
+}
+.activity-highlights a[data-category] .highlight-image.logo-thumbnail > img {
+  inset: 12% 10%;
+  width: 80%;
+  height: 76%;
+  padding: 0;
+}
+.upcoming-item[data-symbol="rice"] { background: #edf8ef; border-color: #c7ddcf; }
+.upcoming-item[data-symbol="rain"] { background: #ecf5fd; border-color: #c7d9e9; }
+.upcoming-item[data-symbol="dam"] { background: #edf7f7; border-color: #c1dcdb; }
+.upcoming-item[data-symbol="bus"] { background: #fff3e8; border-color: #ead4bf; }
+.upcoming-item[data-symbol]:hover { border-color: #245cc4; }
+
+@media (max-width: 440px) {
+  .header.wrap { height: auto; }
+  .header .nav { flex-wrap: wrap; justify-content: flex-start; gap: 0 10px; }
 }
