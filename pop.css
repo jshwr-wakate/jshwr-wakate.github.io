@@ -1,18 +1,21 @@
 /* v7 visual skin: photo-led architecture retained. Original water/confluence motifs. */
 :root {
-  --green:#2162da;
-  --red:#d93046;
-  --pop-blue:#2468e8;
-  --pop-coral:#f33d51;
-  --pop-cyan:#e4f5ff;
-  --pop-pink:#ffedf0;
-  --ink:#232b34;
-  --line:#e2e7ef
+  --ink: #292627;
+  --muted: #5e595b;
+  --line: #dedbda;
+  --pale: #f6f5f4;
+  --surface: #faf9f8;
+  --red: #c82f3f;
+  --red-hover: #a72032;
+  --red-wash: #fff4f3;
+  --focus: #a91d33;
+  /* The original content modules use this token for interactive text and fills. */
+  --green: var(--red);
 }
 
 .private {
-  background:#eef5ff;
-  color:#3d536e
+  background:var(--surface);
+  color:var(--muted)
 }
 
 .private b {
@@ -37,7 +40,7 @@
 }
 
 .post-utility:hover {
-  background:#bd2539
+  background:var(--red-hover)
 }
 
 .nav a,.nav button {
@@ -51,7 +54,7 @@
   bottom:5px;
   left:0;
   right:0;
-  background:var(--pop-coral);
+  background:var(--red);
   transform:scaleX(0);
   transform-origin:left;
   transition:transform .2s
@@ -83,14 +86,14 @@
   width:22px;
   height:22px;
   border-radius:50%;
-  background:var(--pop-blue);
+  background:var(--red);
   color:white;
   margin-top:-2px;
   font-size:13px
 }
 
 .opening-science i {
-  background:var(--pop-coral)
+  background:var(--red)
 }
 
 .opening-bottom {
@@ -119,7 +122,7 @@
 .round-link {
   width:56px;
   height:56px;
-  background:var(--pop-coral);
+  background:var(--red);
   color:#fff;
   border:0
 }
@@ -132,7 +135,7 @@
   position:relative;
   overflow:hidden;
   border:0;
-  background:var(--pop-blue);
+  background:var(--red);
   color:white;
   border-radius:18px;
   padding:22px 28px;
@@ -160,7 +163,7 @@
   height:44px;
   border-radius:50%;
   background:#fff;
-  color:var(--pop-blue);
+  color:var(--red);
   font-size:25px
 }
 
@@ -191,12 +194,12 @@
 }
 
 .highlight-image.illustration-image {
-  background:var(--pop-cyan);
+  background:var(--pale);
   position:relative
 }
 
 .activity-highlights>a:nth-child(3) .highlight-image {
-  background:var(--pop-pink)
+  background:var(--red-wash)
 }
 
 .highlight-image.illustration-image:after {
@@ -220,7 +223,7 @@
   border-radius:50%;
   display:grid;
   place-items:center;
-  background:var(--pop-blue);
+  background:var(--red);
   color:white;
   width:25px;
   height:25px;
@@ -230,11 +233,11 @@
 }
 
 .activity-highlights>a:nth-child(3) h3 span {
-  background:var(--pop-coral)
+  background:var(--red)
 }
 
 .activity-highlights small {
-  color:var(--green);
+  color:var(--muted);
   font-weight:500
 }
 
@@ -243,7 +246,7 @@
 }
 
 .activity-browser>summary span {
-  color:#59687b
+  color:var(--muted)
 }
 
 .activity-browser>summary:hover {
@@ -273,19 +276,19 @@
 }
 
 .outline-button {
-  border-color:var(--pop-blue);
+  border-color:var(--red);
   color:var(--green);
   font-weight:500
 }
 
 .outline-button:hover {
-  background:#eef5ff
+  background:var(--surface)
 }
 
 .participate {
   position:relative;
   border:0;
-  background:#f0f6ff;
+  background:var(--pale);
   border-radius:24px;
   padding:40px 36px;
   margin-bottom:32px
@@ -319,11 +322,11 @@
 }
 
 .contact-feature:hover {
-  background:#bd2539
+  background:var(--red-hover)
 }
 
 .participate-links button {
-  border-color:#c8d8f2
+  border-color:var(--line)
 }
 
 .participate-links i {
@@ -337,11 +340,11 @@
 }
 
 .access-note {
-  color:#52627a
+  color:var(--muted)
 }
 
 .footer {
-  border-top-color:#dbe5f4
+  border-top-color:var(--line)
 }
 
 .detail-actions .primary-link,.primary-link,.red-button {
@@ -499,18 +502,18 @@
   }
 }
 
-/* One repeated motif, one expressive coral field — no detached decorative icons. */
+/* Community links and the main contact action. */
 .opening-bottom h1:after,.gallery-section .section-heading h2:after {
   display:none
 }
 
 .participate {
-  background:#ff6978;
-  color:#232b34
+  background:var(--pale);
+  color:var(--ink)
 }
 
 .participate .eyebrow {
-  color:#232b34
+  color:var(--ink)
 }
 
 .participate-links {
@@ -521,7 +524,7 @@
 }
 
 .participate-links button {
-  border-color:#e6e9ee
+  border-color:var(--line)
 }
 
 .participate-links button:last-child {
@@ -529,24 +532,24 @@
 }
 
 .participate-links i {
-  background:#e7f3ff
+  background:var(--pale)
 }
 
 .participate .contact-feature {
-  background:white;
-  color:#232b34
+  background:var(--red);
+  color:white
 }
 
 .participate .contact-feature:hover {
-  background:#f2f6fc
+  background:var(--red-hover)
 }
 
 .participate .contact-feature span {
-  color:var(--green)
+  color:inherit
 }
 
 .participate .access-note {
-  color:#392a32
+  color:var(--muted)
 }
 
 .participate-title:after {
@@ -571,7 +574,7 @@
 }
 
 .participate button:focus-visible {
-  outline-color:#232b34;
+  outline-color:var(--ink);
   outline-width:3px;
   outline-offset:4px
 }
@@ -616,13 +619,13 @@
   min-height:44px;
   margin-top:5px;
   font-size:14px;
-  color:#2058b9;
+  color:var(--red-hover);
   text-decoration:underline;
   text-underline-offset:4px
 }
 
 .member-profile:hover {
-  color:#b4263c
+  color:var(--red-hover)
 }
 
 .gifu-members-figure {
@@ -722,13 +725,13 @@
 
 .logo-gallery>a {
   border-radius:14px;
-  background:#f7f9fc;
+  background:var(--surface);
   border-color:transparent;
   transition:background .2s
 }
 
 .logo-gallery>a:hover {
-  background:#edf4fc
+  background:var(--red-wash)
 }
 
 .logo-gallery>a:first-child {
@@ -745,7 +748,7 @@
 }
 
 .logo-gallery>a:focus-visible {
-  outline:3px solid #2058b9;
+  outline:3px solid var(--red-hover);
   outline-offset:3px
 }
 
@@ -808,10 +811,10 @@
   min-height:120px;
   margin:0;
   padding:16px;
-  border:1px solid #b8d8e5;
+  border:1px solid var(--line);
   border-radius:16px;
-  background:#edfaff;
-  color:#232b34;
+  background:white;
+  color:var(--ink);
   font:inherit;
   text-align:left;
   box-shadow:none;
@@ -819,8 +822,8 @@
 }
 
 .related-list>.related-card:nth-child(2) {
-  background:#fff1f3;
-  border-color:#f0c7cf
+  background:var(--surface);
+  border-color:var(--line)
 }
 
 .related-card>img {
@@ -839,7 +842,7 @@
 
 .related-card small {
   font-size:12px;
-  color:#425665
+  color:var(--muted)
 }
 
 .related-card b {
@@ -852,20 +855,20 @@
 .related-arrow {
   display:grid;
   place-items:center;
-  background:#20b8e7;
+  background:var(--pale);
   border-radius:50%;
   width:28px;
   height:28px;
-  color:#232b34
+  color:var(--ink)
 }
 
 .related-card:hover {
-  outline:2px solid #245cc4;
+  outline:2px solid var(--focus);
   outline-offset:2px
 }
 
 .related-card:focus-visible {
-  outline:3px solid #232b34;
+  outline:3px solid var(--ink);
   outline-offset:3px
 }
 
@@ -945,19 +948,19 @@
   gap:14px;
   align-items:center;
   padding:17px 19px;
-  border:1px solid #c1dae7;
+  border:1px solid var(--line);
   border-radius:15px;
   width:100%;
-  background:#eaf9ff;
+  background:white;
   text-align:left;
-  color:#232b34;
+  color:var(--ink);
   font:inherit;
   cursor:pointer
 }
 
 .upcoming-item:nth-child(even) {
-  background:#fff1f3;
-  border-color:#eed0d7
+  background:var(--surface);
+  border-color:var(--line)
 }
 
 .upcoming-item>img {
@@ -981,11 +984,11 @@
 .upcoming-meta small {
   font-size:12px;
   line-height:1.5;
-  color:#425665
+  color:var(--muted)
 }
 
 .upcoming-meta .upcoming-status {
-  color:#174e95;
+  color:var(--red-hover);
   font-weight:500
 }
 
@@ -997,16 +1000,16 @@
 
 .upcoming-arrow {
   font-size:24px;
-  color:#2054b0
+  color:var(--red)
 }
 
 .upcoming-item:hover {
-  border-color:#245cc4;
-  box-shadow:0 2px 0 #c4deed
+  border-color:var(--focus);
+  box-shadow:0 2px 0 var(--line)
 }
 
 .upcoming-item:focus-visible {
-  outline:3px solid #232b34;
+  outline:3px solid var(--ink);
   outline-offset:3px
 }
 
@@ -1050,7 +1053,7 @@
   width: 100%;
   aspect-ratio: 12 / 5;
   overflow: hidden;
-  background: #f1f8f9;
+  background: var(--pale);
 }
 .cms-published-card .logo-thumbnail { border-radius: 10px; }
 .logo-thumbnail > img,
@@ -1077,7 +1080,7 @@
 .activity-card .card-image.logo-thumbnail {
   aspect-ratio: 1;
   border-radius: .55rem;
-  background: #f1f8f9;
+  background: var(--pale);
 }
 .activity-card .logo-thumbnail > img { padding: .65rem; }
 .report-cards .card-meta { margin: 0; }
@@ -1129,18 +1132,18 @@
 
 /* The same category artwork is reused when editors add a new activity. */
 .activity-highlights a[data-category="field"] .highlight-image {
-  background-color: #e6f5ed;
-  background-image: repeating-radial-gradient(ellipse at 4% 120%, transparent 0 18px, #91c8ac55 19px 20px, transparent 21px 29px);
+  background-color: #f5f4f1;
+  background-image: repeating-radial-gradient(ellipse at 4% 120%, transparent 0 18px, #d8d3c788 19px 20px, transparent 21px 29px);
 }
 .activity-highlights a[data-category="online"] .highlight-image {
-  background-color: #ebf1fd;
-  background-image: radial-gradient(#89a4cc66 1.3px, transparent 1.4px);
+  background-color: #f3f3f4;
+  background-image: radial-gradient(#c4c4c999 1.3px, transparent 1.4px);
   background-size: 15px 15px;
 }
 .activity-highlights a[data-category="news"] .highlight-image {
   background:
-    radial-gradient(circle at 5% 115%, transparent 0 27%, #edb8c977 27.4% 27.8%, transparent 28.2%),
-    radial-gradient(circle at 93% -12%, transparent 0 33%, #edb8c977 33.4% 33.8%, transparent 34.2%), #fff0f3;
+    radial-gradient(circle at 5% 115%, transparent 0 27%, #e1cdc988 27.4% 27.8%, transparent 28.2%),
+    radial-gradient(circle at 93% -12%, transparent 0 33%, #e1cdc988 33.4% 33.8%, transparent 34.2%), #fcf5f4;
 }
 .activity-highlights a[data-category] .highlight-image.logo-thumbnail > img {
   inset: 12% 10%;
@@ -1148,11 +1151,69 @@
   height: 76%;
   padding: 0;
 }
-.upcoming-item[data-symbol="rice"] { background: #edf8ef; border-color: #c7ddcf; }
-.upcoming-item[data-symbol="rain"] { background: #ecf5fd; border-color: #c7d9e9; }
-.upcoming-item[data-symbol="dam"] { background: #edf7f7; border-color: #c1dcdb; }
-.upcoming-item[data-symbol="bus"] { background: #fff3e8; border-color: #ead4bf; }
-.upcoming-item[data-symbol]:hover { border-color: #245cc4; }
+/* Draw decorative link arrows independently of the fonts installed on a device. */
+.upcoming-arrow, .activity-highlights h3 span {
+  display: grid;
+  place-items: center;
+  font-size: 0;
+}
+.upcoming-arrow::before, .activity-highlights h3 span::before {
+  content: "";
+  grid-area: 1 / 1;
+  width: .72rem;
+  height: .1rem;
+  background: currentColor;
+  transform: rotate(-45deg);
+}
+.upcoming-arrow::after, .activity-highlights h3 span::after {
+  content: "";
+  grid-area: 1 / 1;
+  width: .42rem;
+  height: .42rem;
+  border-top: .1rem solid;
+  border-right: .1rem solid;
+  transform: translate(.12rem, -.12rem);
+}
+
+/* Titles and dates carry the information; the marks distinguish the four topics. */
+.upcoming-item[data-symbol] {
+  background: white;
+  border-color: var(--line);
+}
+.upcoming-item[data-symbol]:hover {
+  background: var(--surface);
+  border-color: var(--red);
+}
+.upcoming-item[data-symbol]:focus-visible,
+.related-card:focus-visible,
+.journal .welcome-entry:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 3px;
+}
+
+.journal .welcome-entry {
+  background: var(--pale);
+  border: 1px solid var(--line);
+  color: var(--ink);
+}
+.journal .welcome-entry > span { background: var(--red); }
+.journal .welcome-entry:hover { background: var(--red-wash); }
+
+dialog .welcome-intro, dialog .materials-heading, dialog .materials-teaser,
+dialog .material-access-note, dialog .welcome-facts > details:nth-child(n),
+dialog .plan-chips > div:nth-child(n), dialog .plan-flow li, dialog .input-information-note {
+  background: var(--pale);
+  border-color: var(--line);
+}
+dialog .welcome-intro small, dialog .welcome-steps span,
+dialog .material-formats a { color: var(--red-hover); }
+dialog .welcome-steps button, dialog .plan-visits article:nth-child(n) {
+  background: white;
+  border-color: var(--line);
+}
+dialog .welcome-steps button:hover, dialog .material-formats a:hover {
+  background: var(--red-wash);
+}
 
 @media (max-width: 440px) {
   .header.wrap { height: auto; }
