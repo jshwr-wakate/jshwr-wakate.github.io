@@ -38,7 +38,7 @@ function readActivity(article) {
     paragraphs: texts(':scope > p:not(.intro)'),
     points: texts(':scope > ul > li'),
     links: [...article.querySelectorAll('a[href]')].filter(a => !a.hasAttribute('data-registration') || article.dataset.upcoming === 'true').map(a => ({
-      href: a.getAttribute('href'), label: a.textContent.trim()
+      href: a.getAttribute('href'), label: a.textContent.trim(), registration: a.hasAttribute('data-registration')
     }))
   };
 }
