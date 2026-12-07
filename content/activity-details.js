@@ -60,8 +60,7 @@ const activityDetails = {
   "slack-guide": {
     "visual": "Hello!",
     "visualLabel": "STAY CONNECTED",
-    "visualText": "近況も、質問も、次のアイデアも。",
-    "sourceNote": "このサイトからSlackへの自動登録や招待送信は行いません。"
+    "visualText": "近況も、質問も、次のアイデアも。"
   },
   "hakodate-2027": {
     "sourceNote": "日程・訪問先は未確定です。参加費・旅費支援は未定、受付状況は下の参加案内でご確認ください。",
