@@ -9,18 +9,18 @@
 <form id="contact"><label for="kind" data-en="Topic">お問い合わせの種類</label><select id="kind" name="type"><option value="general" data-en="General inquiry">一般のお問い合わせ</option><option value="participation" data-en="Activities and participation">活動・参加のご相談</option><option value="slack" data-en="Joining Slack">Slackへの参加</option><option value="materials" data-en="Published resources">掲載資料について</option><option value="organizing" data-en="Getting involved in organizing">運営への参加相談</option></select>
 <label for="message" data-en="Your message (required)">お問い合わせ内容（必須）</label><textarea id="message" name="message" required minlength="2" maxlength="3600"></textarea>
 <label for="name" data-en="Name (optional)">お名前（任意）</label><input id="name" name="name" maxlength="100" autocomplete="name">
-<label for="email" data-en="Email address for a reply (optional)">返信用メールアドレス（任意）</label><input id="email" type="email" name="email" maxlength="254" autocomplete="email" aria-describedby="privacy"><small id="privacy" data-en="If you would like a reply, please include an email address. The group’s authorized organizers can read your message and reply address.">返信をご希望の場合はアドレスをご記入ください。お問い合わせの本文と返信先は、若手会の運営担当者が確認します。</small>
+<label for="email" data-en="Email address for a reply (optional)">返信用メールアドレス（任意）</label><input id="email" type="email" name="email" maxlength="254" autocomplete="email" aria-describedby="privacy"><small id="privacy" data-en="If you would like a reply, please include an email address. The group’s authorized organizers can read your message and reply address.">返信をご希望の場合はアドレスをご記入ください。お問い合わせの本文と返信先は、承認された若手会の運営メンバーが確認します。</small>
 <div class="trap" aria-hidden="true"><label for="website">Website</label><input id="website" name="website" tabindex="-1" autocomplete="off"></div>
-<div><button type="submit" data-en="Send message">問い合わせを送る</button></div><p id="feedback" role="status"></p><a id="alternate" hidden data-en="Open the group's contact form on the reception site">若手会の受付サイトでフォームを開く ↗</a>
+<div><button type="submit" data-en="Send message">問い合わせを送る</button></div><p id="feedback" role="status"></p>
 </form><section id="done" hidden tabindex="-1"><h2 data-en="Message received">お問い合わせを受け付けました</h2><p id="receipt"></p><a href="./" data-en="Back to the group website">若手会のホームへ戻る</a></section></main>
 <script src="services.js"></script>
 <script>
 'use strict';
-const form=document.querySelector('#contact'),kind=form.elements.type,feedback=document.querySelector('#feedback'),alternate=document.querySelector('#alternate');
+const form=document.querySelector('#contact'),kind=form.elements.type,feedback=document.querySelector('#feedback');
 const service=SERVICE_SITE;
-// Other hosts can use the same account-free form on its supported origin.
-if(service && !['https://jshwr-wakate.github.io',new URL(service).origin].includes(location.origin)){
- const hosted=new URL('contact.html',service);hosted.search=location.search;location.replace(hosted.href);
+// Keep shared form links on the official public website.
+if(location.origin !== 'https://jshwr-wakate.github.io'){
+ const hosted=new URL('https://jshwr-wakate.github.io/contact.html');hosted.search=location.search;location.replace(hosted.href);
 }
 const type=new URL(location.href).searchParams.get('type');
 if([...kind.options].some(o=>o.value===type)) kind.value=type;
@@ -41,7 +41,7 @@ form.addEventListener('submit',async event=>{
  const data=Object.fromEntries(new FormData(form));
  data.requestId=key||=crypto.randomUUID();
  sending=true;const fields=[...form.elements];for(const field of fields)field.disabled=true;
- feedback.textContent=en?'Sending…':'送信しています…';alternate.hidden=true;
+ feedback.textContent=en?'Sending…':'送信しています…';
  try{
   const response=await fetch(new URL('api/public-inquiries',service||location.href),{method:'POST',credentials:'omit',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)});
   const result=await response.json();
@@ -49,7 +49,6 @@ form.addEventListener('submit',async event=>{
   receipt=result.receipt;language(en);form.hidden=true;const done=document.querySelector('#done');done.hidden=false;done.focus();
  }catch(error){
   feedback.textContent=error instanceof TypeError||error instanceof SyntaxError?(en?'Delivery could not be confirmed. Your message is still here.':'送信を確認できませんでした。入力内容を残したまま、もう一度お試しください。'):error.message;
-  if(service){alternate.href=new URL('contact.html?type='+encodeURIComponent(kind.value),service).href;alternate.hidden=false;}
  }finally{sending=false;for(const field of fields)field.disabled=false;}
 });
 </script></body></html>
