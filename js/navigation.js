@@ -81,7 +81,9 @@ function applyPublishedActivity(entry) {
     if (!src) return [];
     const prior = original?.photos?.find(photo => photo.src === src);
     return [{src, alt:image.caption || entry.title, place:prior?.place || entry.location || '',
-      gallery:prior?.gallery ?? (entry.category === 'field' && !image.activityId)}];
+      gallery:!image.activityId && (Array.isArray(entry.galleryImageIds)
+        ? entry.galleryImageIds.includes(image.id)
+        : (prior?.gallery ?? entry.category === 'field'))}];
   });
   const activity = {
     ...original, id, cmsId:entry.id, baseEvent:!!entry.baseActivityId,
@@ -89,7 +91,7 @@ function applyPublishedActivity(entry) {
     intro:entry.summary || '', paragraphs:(entry.body || '').split(/\n\s*\n/).filter(Boolean), points:[],
     links:(original?.links || []).filter(link => !link.registration || active),
     date:entry.date || '', dateLabel:entry.dateLabel || entry.date || '', location:entry.location || '',
-    category:entry.category || 'news', cmsIcon:entry.icon || null, label:isEvent ? stateLabels[entry.eventState] || 'イベント' : '活動記事',
+    category:entry.category || 'news', label:isEvent ? stateLabels[entry.eventState] || 'イベント' : '活動記事',
     completed:entry.eventState === 'completed', upcoming:active, photos, event:entry.event,
     upcomingThrough:entry.event?.endAt?.slice(0,10) || original?.upcomingThrough || '',
     cover:publishedMedia(entry.coverImage?.url) || photos[0]?.src || 'assets/wakate-logo.png',
@@ -97,7 +99,7 @@ function applyPublishedActivity(entry) {
   };
   if (Array.isArray(entry.recordSections)) activity.recordSections = entry.recordSections;
   if (Array.isArray(entry.publicDocuments)) activity.publicDocuments = entry.publicDocuments.map(doc => ({
-    ...doc, href:typeof doc.href === 'string' && doc.href.startsWith('/assets/') ? doc.href.slice(1) : (typeof doc.href === 'string' && doc.href.startsWith('/api/cms/public/documents/') ? new URL(doc.href,SERVICE_SITE).href : doc.href)
+    ...doc, href:typeof doc.href === 'string' && doc.href.startsWith('/assets/') ? doc.href.slice(1) : doc.href
   }));
   if (position < 0) ACTIVITIES.unshift(activity);
   else ACTIVITIES[position] = activity;
@@ -107,8 +109,8 @@ function applyPublishedActivity(entry) {
     title.removeAttribute('data-ui-en');
     title.replaceChildren(document.createTextNode(activity.title + ' '), element('span','','↗'));
     const meta=card.querySelector('small'); meta.removeAttribute('data-ui-en');
-    meta.textContent=dateLabel(activity);
-    setHighlightSymbol(card, activity);
+    meta.replaceChildren(element('img','activity-mark'),document.createTextNode(dateLabel(activity)));
+    meta.firstChild.src=activityLogo(activity);meta.firstChild.alt='';
   }
   if (id === 'gifu-2026') {
     const title=document.getElementById('home-title'); title.removeAttribute('data-ui-en');
