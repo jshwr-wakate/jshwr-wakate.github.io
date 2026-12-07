@@ -6,16 +6,16 @@ for (const id of ['qa-nav-button', 'qa-callout-button']) {
 }
 document.getElementById('article-callout-button').addEventListener('click', showArticleLibrary);
 function showStaffTools(route = 'manage') {
-  openInfo('編集・運営担当の方へ', '');
-  appendEnglish(document.getElementById('info-title'), 'For site editors and organizers');
+  openInfo('運営管理', '');
+  appendEnglish(document.getElementById('info-title'), 'Manage site');
   const panel = document.getElementById('staff-tools').content.cloneNode(true);
   const office = panel.querySelector('[data-office-link]');
   office.href = serviceURL(route);
   if (route === 'manage/access') {
-    office.textContent = '会員サイトの権限管理を開く';
+    office.textContent = '運営メンバーの管理を開く';
     office.dataset.uiEn = 'Open member-site access management';
   } else if (route === 'manage/participation') {
-    office.textContent = '会員サイトの参加受付管理を開く';
+    office.textContent = '申込・日程調整の管理を開く';
     office.dataset.uiEn = 'Open registration management';
   }
   document.getElementById('info-content').append(panel);
@@ -52,7 +52,7 @@ info.addEventListener('close', () => {
 window.addEventListener('hashchange', openServiceRoute);
 openServiceRoute();
 
-document.getElementById('organizer-request').addEventListener('click', () => window.location.assign(serviceURL('join')));
+document.getElementById('organizer-request').addEventListener('click', () => openContact('organizing'));
 
 // The official site overlays explicitly published records on the portable HTML edition.
 async function publishedData(path) {
@@ -99,7 +99,7 @@ function applyPublishedActivity(entry) {
   };
   if (Array.isArray(entry.recordSections)) activity.recordSections = entry.recordSections;
   if (Array.isArray(entry.publicDocuments)) activity.publicDocuments = entry.publicDocuments.map(doc => ({
-    ...doc, href:typeof doc.href === 'string' && doc.href.startsWith('/assets/') ? doc.href.slice(1) : (typeof doc.href === 'string' && doc.href.startsWith('/api/cms/public/documents/') ? new URL(doc.href,SERVICE_SITE).href : doc.href)
+    ...doc, href:typeof doc.href === 'string' && doc.href.startsWith('/assets/') ? doc.href.slice(1) : doc.href
   }));
   if (position < 0) ACTIVITIES.unshift(activity);
   else ACTIVITIES[position] = activity;
