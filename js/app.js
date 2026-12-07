@@ -5,11 +5,26 @@ let filter='all',query='',savedOnly=false,currentActivity=null,currentPhoto=0,ro
 const bookmark='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M6 3h12v18l-6-4-6 4Z"/></svg>';
 let toastTimer;function toast(message){$('#toast').textContent=message;$('#toast').classList.add('visible');clearTimeout(toastTimer);toastTimer=setTimeout(()=>$('#toast').classList.remove('visible'),2200);}
 function dateLabel(a){return a.dateLabel||a.date.replaceAll('-','.');}
-const ACTIVITY_THUMBNAIL = 'assets/wakate-logo.png';
+const activitySymbols = {
+  field: 'assets/icons/map.png',
+  online: 'assets/icons/computer.png',
+  news: 'assets/icons/dialogue.png',
+  archive: 'assets/icons/book.png'
+};
 function activityLogo(activity) {
-  if (activity.cmsIcon && typeof cmsIcon === 'function') return cmsIcon(activity.cmsIcon).src;
-  if (['field', 'online'].includes(activity.category)) return `assets/brand/activities/${activity.category}.png`;
-  return ACTIVITY_THUMBNAIL;
+  const selected = activity.cmsIcon && activity.cmsIcon !== 'mother'
+    && WAKATE_ICON_OPTIONS.find(icon => icon.id === activity.cmsIcon);
+  return selected?.src || activitySymbols[activity.category] || 'assets/wakate-logo.png';
+}
+function setHighlightSymbol(card, activity) {
+  const image = card.querySelector('.highlight-image img');
+  if (!image) return;
+  card.dataset.category = activity.category;
+  image.src = activityLogo(activity);
+}
+for (const card of document.querySelectorAll('.activity-highlights a[data-open]')) {
+  const activity = ACTIVITIES.find(item => item.id === card.dataset.open);
+  if (activity) setHighlightSymbol(card, activity);
 }
 function activityMark(activity) {
   return `<img class="detail-activity-mark" src="${esc(activityLogo(activity))}" alt="" aria-hidden="true">`;
@@ -19,7 +34,7 @@ function saveActivity(id){if(saved.has(id))saved.delete(id);else saved.add(id);t
 function renderGrid(){let list=ACTIVITIES.filter(a=>(filter==='all'||a.category===filter||(filter==='archive'&&a.completed))&&(!savedOnly||saved.has(a.id))&&(!query||[a.title,a.location,a.label,a.intro,...a.paragraphs].join(' ').toLowerCase().includes(query.toLowerCase())));const sort=$('#sort').value;if(sort==='new')list.sort((a,b)=>(b.date||'').localeCompare(a.date||''));if(sort==='old')list.sort((a,b)=>(a.date||'').localeCompare(b.date||''));$('#grid-title').textContent=savedOnly?'この端末に保存した活動':query?`「${query}」の検索結果`:CATEGORIES[filter];$('#grid-title').classList.toggle('visually-hidden',filter==='all'&&!query&&!savedOnly);$('#result-count').textContent=`${list.length}件${savedOnly?' ／ このブラウザのみ':''}`;$('#empty').hidden=!!list.length;$('#clear-filter').hidden=filter==='all'&&!query&&!savedOnly;$('#activities-more').hidden=true;
 const saveButton=a=>`<button class="card-save" data-save="${a.id}" aria-label="${esc(a.title)}を${saved.has(a.id)?'保存から削除':'保存'}" aria-pressed="${saved.has(a.id)}">${bookmark}</button>`;
 const row=a=>`<article class="activity-row"><a class="row-link" href="#activity/${a.id}" data-activity="${a.id}"><div class="row-date"><img class="activity-row-symbol" src="${esc(activityLogo(a))}" alt=""><strong>${esc(dateLabel(a))}</strong><span class="row-status">${esc(a.label)}</span></div><div class="row-copy"><h3>${esc(a.title)}</h3>${seedEnglish(a)}<p>${esc(a.intro)}</p></div><span class="row-arrow" aria-hidden="true">→</span></a>${saveButton(a)}</article>`;
-const card=a=>`<article class="activity-card"><a class="card-link" href="#activity/${a.id}" data-activity="${a.id}"><div class="card-image logo-thumbnail"><img src="${ACTIVITY_THUMBNAIL}" alt="" loading="lazy"></div><div><p class="card-meta">${esc(a.label)}${a.photos?.length ? ` · ${a.photos.length}枚の写真` : ''}</p><h3>${esc(a.title)}</h3>${seedEnglish(a)}<p class="card-date">${esc(dateLabel(a))} · ${esc(a.location)}</p><p class="card-excerpt">${esc(a.intro)}</p></div></a>${saveButton(a)}</article>`;
+const card=a=>`<article class="activity-card"><a class="card-link" href="#activity/${a.id}" data-activity="${a.id}"><div class="card-image logo-thumbnail"><img src="${esc(activityLogo(a))}" alt="" loading="lazy"></div><div><p class="card-meta">${esc(a.label)}${a.photos?.length ? ` · ${a.photos.length}枚の写真` : ''}</p><h3>${esc(a.title)}</h3>${seedEnglish(a)}<p class="card-date">${esc(dateLabel(a))} · ${esc(a.location)}</p><p class="card-excerpt">${esc(a.intro)}</p></div></a>${saveButton(a)}</article>`;
 const groups=[['予定・お知らせ',list.filter(a=>(a.category==='online'&&!a.completed)||a.category==='news'),false],['現地見学のレポート',list.filter(a=>a.category==='field'),true],['これまでの活動記録',list.filter(a=>a.category==='archive'||(a.completed&&a.category==='online')),false]];
 $('#activity-grid').innerHTML=groups.filter(g=>g[1].length).map(([label,items,photo])=>`<section class="listing-group"><h4>${label}</h4><div class="${photo?'report-cards':'activity-list'}">${items.map(photo?card:row).join('')}</div></section>`).join('');$('#activity-grid').querySelectorAll('[data-activity]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();openActivity(a.dataset.activity);}));$('#activity-grid').querySelectorAll('[data-save]').forEach(b=>b.addEventListener('click',()=>saveActivity(b.dataset.save)));$('#saved-button').setAttribute('aria-pressed',savedOnly);document.querySelectorAll('[data-filter]').forEach(b=>{const active=b.dataset.filter===filter&&!savedOnly;b.classList.toggle('selected',active);b.setAttribute('aria-pressed',active);});}
 function clearFilters(){showAllActivities=false;filter='all';query='';savedOnly=false;$('#search').value='';renderGrid();}
