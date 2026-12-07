@@ -1041,3 +1041,18 @@
     margin-right:4px
   }
 }
+
+/* Article links use marks. The gallery and the lead story show the photographs. */
+.activity-highlights .highlight-image.logo-thumbnail,
+.activity-card .card-image.logo-thumbnail {
+  display: grid;
+  place-items: center;
+  background: #f1f8f9;
+}
+.activity-highlights .highlight-image.logo-thumbnail img,
+.activity-card .card-image.logo-thumbnail img {
+  width: 84%;
+  height: 82%;
+  max-height: 10rem;
+  object-fit: contain;
+}
