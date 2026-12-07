@@ -2,7 +2,7 @@
 const SERVICE_SITE = 'https://jshwr-wakate-2026.sakiyama-k-cfk.chatgpt.site/';
 
 // 将来、特定の窓口だけ移設するときに HTTPS の URL を記入します。
-// 空欄なら上記サイトの既存の受付を利用します。キーは増やせます。
+// 空欄なら一般のお問い合わせは contact.html、それ以外は会員・受付サイトを利用します。
 const SERVICE_LINKS = {
   contact: '',
   'contact/participation': '',
