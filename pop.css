@@ -1152,12 +1152,12 @@
   padding: 0;
 }
 /* Draw decorative link arrows independently of the fonts installed on a device. */
-.upcoming-arrow, .activity-highlights h3 span {
+.upcoming-arrow, .activity-highlights h3 > span:last-child {
   display: grid;
   place-items: center;
   font-size: 0;
 }
-.upcoming-arrow::before, .activity-highlights h3 span::before {
+.upcoming-arrow::before, .activity-highlights h3 > span:last-child::before {
   content: "";
   grid-area: 1 / 1;
   width: .72rem;
@@ -1165,7 +1165,7 @@
   background: currentColor;
   transform: rotate(-45deg);
 }
-.upcoming-arrow::after, .activity-highlights h3 span::after {
+.upcoming-arrow::after, .activity-highlights h3 > span:last-child::after {
   content: "";
   grid-area: 1 / 1;
   width: .42rem;
