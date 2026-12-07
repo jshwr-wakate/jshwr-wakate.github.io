@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex">
-  <title>活動報告を追加する｜水文・水資源学会 若手会</title>
+  <title>開催案内・活動報告を編集｜水文・水資源学会 若手会</title>
   <style>
     * { box-sizing: border-box }
     body { margin: 0; background: #f4f8f7; color: #172c32; font: 1rem/1.65 system-ui,sans-serif }
@@ -37,11 +37,11 @@
 <body>
 <main>
   <a href="index.html#manage">編集・運営担当の方へ戻る</a>
-  <h1>活動報告を追加する</h1>
-  <p>公開する文章を入力し、新しい記事を加えた <code>index.html</code> を作ります。入力内容はこのブラウザー内で処理します。</p>
+  <h1>開催案内・活動報告を編集</h1>
+  <p>開催前に案内を作り、終了後は同じ記事を選んで報告と写真を追記できます。記事と写真一覧は、同じ <code>index.html</code> から表示されます。</p>
   <form id="editor">
     <section>
-      <h2>記事の内容</h2>
+      <h2>編集する活動</h2><label for="existing">記事を選ぶ</label><select id="existing"><option value="">新しい記事を作成</option></select>
       <label>タイトル（必須）<input name="title" required maxlength="160"></label>
       <div class="cols">
         <label>活動の種類<select name="category"><option value="field">現地見学</option><option value="online">オンライン勉強会</option><option value="news">お知らせ</option><option value="archive">過去の活動</option></select></label>
@@ -50,15 +50,16 @@
       <label>開催地・開催方法<input name="place" placeholder="例：オンライン" maxlength="120"></label>
       <label>概要（必須）<textarea name="intro" required rows="2"></textarea></label>
       <label>本文<textarea name="body" rows="6" placeholder="段落ごとに改行してください。"></textarea></label>
-      <label><input name="upcoming" type="checkbox">今後の予定として「これからの活動」に掲載する</label>
+      <label><input name="upcoming" type="checkbox">開催前の案内として「これからの活動」に掲載する（開催後はチェックを外す）</label>
     </section>
     <details>
       <summary>写真・公開資料・申込リンクを添える</summary>
       <small>写真は公開先に別途アップロードします。下には公開HP内の保存先と、写真の説明を入力してください。</small>
       <div id="photos"></div>
       <button id="add-photo" type="button">写真の入力欄を追加</button>
-      <label>公開資料・申込先のリンク<input name="link" placeholder="https://… または assets/docs/report.pdf"></label>
-      <label>リンクに表示する文字<input name="linkLabel" placeholder="例：当日の資料（PDF）"></label>
+      <label>公開資料のリンク<input name="link" placeholder="https://… または assets/docs/report.pdf"></label>
+      <label>イベントの申込フォーム（任意）<input name="registration" type="url" placeholder="https://…"></label>
+      <label>資料リンクに表示する文字<input name="linkLabel" placeholder="例：当日の資料（PDF）"></label>
     </details>
     <details id="source-options">
       <summary>元のファイル・記事URLの設定</summary>
@@ -70,7 +71,7 @@
     </details>
     <section>
       <h2>公開用ファイルを作成</h2>
-      <p>保存したファイルを開いて記事を確認し、写真・資料と一緒に公開先にアップロードしてください。GitHubでは公開用の <code>main</code> に反映すると掲載されます。</p>
+      <p>保存したファイルを開いて記事を確認し、写真・資料と一緒に公開先にアップロードしてください。4名で作業するときは、変更したファイルをGitHubの作業用ブランチに追加し、プルリクエストの差分を確認してから公開してください。</p>
       <div class="actions"><button id="build" class="primary" type="submit">公開用ファイルを作る</button><a id="save" class="save" download="index.html" hidden>index.html を保存</a></div>
       <p id="feedback" role="status" aria-live="polite"></p>
     </section>
@@ -80,159 +81,169 @@
   <fieldset><legend>写真</legend>
     <label>写真の保存先<input data-photo-path placeholder="assets/records/study-01.webp"></label>
     <label>写真の説明<input data-photo-alt placeholder="写真に写っている場所や活動"></label>
+    <label>撮影場所（任意）<input data-photo-place placeholder="例：岐阜市科学館"></label>
+    <label><input data-photo-gallery type="checkbox">写真一覧にも掲載する</label>
     <button type="button" data-remove>この写真欄を削除</button>
   </fieldset>
 </template>
 <script>
 'use strict';
-const form = document.querySelector('#editor');
-const sourceInput = document.querySelector('#source');
-const feedback = document.querySelector('#feedback');
-const saveLink = document.querySelector('#save');
-const buildButton = document.querySelector('#build');
-const photoList = document.querySelector('#photos');
-let downloadURL;
-let revision = 0;
-
-function resetDownload() {
-  revision++;
-  if (downloadURL) URL.revokeObjectURL(downloadURL);
-  downloadURL = null;
-  saveLink.hidden = true;
-  saveLink.removeAttribute('href');
-  feedback.textContent = '';
+const form=document.querySelector('#editor'), picker=document.querySelector('#existing'), sourceInput=document.querySelector('#source');
+const feedback=document.querySelector('#feedback'), saveLink=document.querySelector('#save');
+const photoList=document.querySelector('#photos'), field=name=>form.elements.namedItem(name);
+const labels={field:'見学会レポート',online:'開催記録',news:'お知らせ',archive:'過去の活動'};
+let loaded=[], selected=null, sourceVersion=0, revision=0, downloadURL;
+function invalidate(){
+ revision++; feedback.textContent='';
+ if(downloadURL)URL.revokeObjectURL(downloadURL);
+ downloadURL=null;saveLink.hidden=true;saveLink.removeAttribute('href');
 }
-
-form.addEventListener('input', resetDownload);
-sourceInput.addEventListener('change', resetDownload);
-document.querySelector('#add-photo').addEventListener('click', () => {
-  const row = document.querySelector('#photo-fields').content.cloneNode(true);
-  const path = row.querySelector('[data-photo-path]');
-  row.querySelector('[data-remove]').addEventListener('click', () => {
-    path.closest('fieldset').remove();
-    resetDownload();
-    document.querySelector('#add-photo').focus();
-  });
-  photoList.append(row);
-  path.focus();
-});
-
-function html(value) {
-  return value.replace(/[&<>"']/g, c => ({'&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;'}[c]));
+form.addEventListener('input',invalidate);
+function safeAsset(path){return path.startsWith('assets/')&&!/[\\%?#:\x00-\x1f\x7f]/.test(path)&&path.split('/').every(v=>v&&v!=='.'&&v!=='..');}
+function safeLink(value){
+ if(safeAsset(value)&&/\.pdf$/i.test(value))return value;
+ let url;try{url=new URL(value)}catch{}
+ if(url?.protocol==='https:'&&!url.username&&!url.password&&!/[\\\s\x00-\x1f\x7f]/.test(value))return url.href;
+ throw Error('リンクは https:// から始まるURLか、assets/ 内の公開PDFを指定してください。');
 }
-
-function assetPath(path) {
-  return path.startsWith('assets/') && !/[\\%?#:\x00-\x1f\x7f]/.test(path) &&
-    path.split('/').every(part => part && part !== '.' && part !== '..');
+function addPhoto(photo){
+ const row=document.querySelector('#photo-fields').content.firstElementChild.cloneNode(true);
+ row.querySelector('[data-photo-path]').value=photo?.getAttribute('src')||'';
+ row.querySelector('[data-photo-alt]').value=photo?.alt||'';
+ row.querySelector('[data-photo-place]').value=photo?.dataset.place||'';
+ row.querySelector('[data-photo-gallery]').checked=photo?(photo.dataset.gallery??selected?.node.dataset.gallery)==='true':true;
+ row.querySelector('[data-remove]').onclick=()=>{row.remove();invalidate();};
+ photoList.append(row);return row;
 }
-
-function publicLink(value) {
-  if (assetPath(value) && /\.pdf$/i.test(value)) return value;
-  let url;
-  try { url = new URL(value); } catch { /* Show the same correction for all invalid links. */ }
-  if (url?.protocol === 'https:' && !url.username && !url.password && !/[\\\s\x00-\x1f\x7f]/.test(value)) return url.href;
-  throw Error('リンクは https:// から始まるURL、または assets/ 内の公開PDFの保存先を入力してください。');
+document.querySelector('#add-photo').onclick=()=>addPhoto().querySelector('input').focus();
+function readPage(source){
+ const marker='<template id="activity-reports">', start=source.indexOf(marker)+marker.length, end=source.indexOf('</template>',start);
+ if(start<marker.length||source.lastIndexOf(marker)!==start-marker.length||end<0)throw Error('若手会の index.html を選んでください。');
+ const content=source.slice(start,end), articles=[];
+ for(const match of content.matchAll(/<article\b[^>]*>[\s\S]*?<\/article\s*>/gi)){
+  const holder=document.createElement('template');holder.innerHTML=match[0];
+  const node=holder.content.firstElementChild;
+  if(!node?.dataset.id||articles.some(a=>a.node.dataset.id===node.dataset.id))throw Error('記事IDを確認してください。');
+  articles.push({node,raw:match[0],at:start+match.index});
+ }
+ return {articles,start};
 }
-
-function makePage(source, entry, today) {
-  const marker = '<template id="activity-reports">';
-  const start = source.indexOf(marker);
-  const insert = start + marker.length;
-  const end = source.indexOf('</template>', insert);
-  if (start < 0 || start !== source.lastIndexOf(marker) || end < 0)
-    throw Error('活動報告の編集欄が見つかりません。若手会HPの index.html を選んでください。');
-  const existing = document.createElement('template');
-  existing.innerHTML = source.slice(insert, end);
-  const ids = new Set([...existing.content.querySelectorAll('article[data-id]')].map(article => article.dataset.id));
-  const labels = { field: '見学会レポート', online: '開催記録', news: 'お知らせ', archive: '過去の活動' };
-  if (!Object.hasOwn(labels, entry.category) || !entry.title || !entry.intro)
-    throw Error('活動の種類、タイトル、概要を確認してください。');
-  if (entry.date && (!/^\d{4}-\d{2}-\d{2}$/.test(entry.date) || !Number.isFinite(Date.parse(entry.date)) || new Date(entry.date).toISOString().slice(0, 10) !== entry.date))
-    throw Error('開催日を確認してください。');
-  if (entry.upcoming && entry.date && entry.date < today)
-    throw Error('過去の日付を指定しています。「これからの活動」のチェックを外すか、開催日を直してください。');
-  const base = entry.category + '-' + (entry.date || today);
-  let id = entry.articleId || base;
-  if (!entry.articleId) {
-    for (let n = 2; ids.has(id); n++) id = base + '-' + n;
-  }
-  if (!/^[a-z0-9][a-z0-9-]*$/.test(id) || ids.has(id))
-    throw Error('その記事IDは使用中か、使えない文字を含みます。別のIDを入力するか、空欄にして自動で付けてください。');
-  const state = entry.upcoming ? ' data-upcoming="true"' : entry.category === 'online' ? ' data-completed="true"' : '';
-  const lines = [
-    '      <article data-id="' + id + '" data-category="' + entry.category + '" data-label="' +
-      (entry.upcoming ? '開催予定' : labels[entry.category]) + '" data-location="' + html(entry.place) + '"' + state + '>',
-    '        <h2>' + html(entry.title) + '</h2>',
-    '        <time datetime="' + entry.date + '">' + (entry.date ? '' : entry.upcoming ? '日程未定' : '日付未記載') + '</time>',
-    '        <p class="intro">' + html(entry.intro) + '</p>'
-  ];
-  for (const p of entry.body.split(/\r?\n/).map(x => x.trim()).filter(Boolean)) lines.push('        <p>' + html(p) + '</p>');
-  for (const { path, alt } of entry.photos) {
-    if (!path && !alt) continue;
-    if (!assetPath(path) || !/\.(webp|avif|jpe?g|png|gif)$/i.test(path) || !alt)
-      throw Error('各写真には assets/ 内の画像の保存先と説明を入力してください。');
-    lines.push('        <img src="' + html(path) + '" alt="' + html(alt) + '">');
-  }
-  if (entry.link || entry.linkLabel) {
-    if (!entry.link || !entry.linkLabel) throw Error('資料のリンク先と表示する文字を両方入力してください。');
-    lines.push('        <a href="' + html(publicLink(entry.link)) + '">' + html(entry.linkLabel) + '</a>');
-  }
-  lines.push('      </article>');
-  const nl = source.includes('\r\n') ? '\r\n' : '\n';
-  return { id, page: source.slice(0, insert) + nl + lines.join(nl) + nl + source.slice(insert) };
+async function readSource(){
+ const file=sourceInput.files[0];
+ if(file)return new TextDecoder('utf-8',{fatal:true,ignoreBOM:true}).decode(await file.arrayBuffer());
+ if(location.protocol==='file:')throw Error('「元のファイル・記事URLの設定」で、展開した website/index.html を選んでください。');
+ const response=await fetch('index.html',{cache:'no-store',credentials:'same-origin'});
+ if(!response.ok)throw Error('元の index.html を読み込めませんでした。手元のファイルを選んでください。');
+ return new TextDecoder('utf-8',{fatal:true,ignoreBOM:true}).decode(await response.arrayBuffer());
 }
-
-async function readSource() {
-  const file = sourceInput.files[0];
-  let bytes;
-  if (file) {
-    bytes = await file.arrayBuffer();
-  } else {
-    if (location.protocol === 'file:') throw Error('「元のファイル・記事URLの設定」で、同じ配布版の index.html を選んでください。');
-    try {
-      const response = await fetch('index.html', { cache: 'no-store', credentials: 'same-origin', mode: 'same-origin' });
-      if (!response.ok) throw Error();
-      bytes = await response.arrayBuffer();
-    } catch {
-      throw Error('公開中のファイルを読み込めません。「元のファイル・記事URLの設定」から手元の index.html を選んでください。');
-    }
-  }
-  try { return new TextDecoder('utf-8', { fatal: true, ignoreBOM: true }).decode(bytes); }
-  catch { throw Error('UTF-8で保存された index.html を選んでください。'); }
+function selectArticle(){
+ invalidate();selected=loaded.find(a=>a.node.dataset.id===picker.value)||null;
+ const a=selected?.node;
+ field('title').value=a?.querySelector('h2')?.textContent||'';
+ field('category').value=a?.dataset.category||'field';
+ const date=a?.querySelector(':scope > time')?.dateTime||'';
+ field('date').value=/^\d{4}-\d{2}-\d{2}$/.test(date)?date:'';
+ field('place').value=a?.dataset.location||'';
+ field('intro').value=a?.querySelector('.intro')?.textContent||'';
+ field('body').value=a?[...a.querySelectorAll(':scope > p:not(.intro)')].map(n=>n.textContent).join('\n'):'';
+ field('upcoming').checked=a?.dataset.upcoming==='true';
+ field('articleId').value=a?.dataset.id||''; field('articleId').readOnly=!!a;
+ const link=a?.querySelector(':scope > a:not([data-registration])');
+ field('link').value=link?.getAttribute('href')||'';field('linkLabel').value=link?.textContent||'';
+ field('registration').value=a?.querySelector(':scope > a[data-registration]')?.getAttribute('href')||'';
+ photoList.replaceChildren();a?.querySelectorAll(':scope > img').forEach(addPhoto);
 }
-
-if (location.protocol === 'file:') {
-  document.querySelector('#source-options').open = true;
-  document.querySelector('#source-note').textContent = '展開した website フォルダーから、元になる index.html を選んでください。';
+async function listArticles(){
+ const version=++sourceVersion;picker.disabled=true;invalidate();
+ try{
+  const page=readPage(await readSource());if(version!==sourceVersion)return;
+  loaded=page.articles;picker.replaceChildren(new Option('新しい記事を作成',''),...loaded.map(({node:a})=>new Option(a.querySelector('h2').textContent,a.dataset.id)));
+  selectArticle();
+ }catch(e){if(version!==sourceVersion)return;loaded=[];picker.replaceChildren(new Option('新しい記事を作成',''));selectArticle();feedback.textContent=e.message;document.querySelector('#source-options').open=true;}
+ finally{if(version===sourceVersion)picker.disabled=false;}
 }
+picker.onchange=selectArticle;sourceInput.onchange=listArticles;
+function plain(tag,text){const el=document.createElement(tag);el.textContent=text;return el;}
+function collect(){
+ const d={};
+ for(const n of ['title','category','date','place','intro','body','link','linkLabel','registration','articleId'])d[n]=field(n).value.trim();
+ d.upcoming=field('upcoming').checked;
+ d.photos=[...photoList.children].map(row=>({src:row.querySelector('[data-photo-path]').value.trim(),alt:row.querySelector('[data-photo-alt]').value.trim(),place:row.querySelector('[data-photo-place]').value.trim(),gallery:row.querySelector('[data-photo-gallery]').checked})).filter(p=>p.src||p.alt||p.place);
+ if(d.photos.some(p=>!safeAsset(p.src)||!/\.(webp|avif|jpe?g|png|gif)$/i.test(p.src)||!p.alt))throw Error('写真に assets/ 内の画像パスと写真の説明を入力してください。');
+ if(Boolean(d.link)!==Boolean(d.linkLabel))throw Error('資料のリンク先と表示名を両方入力してください。');
+ if(d.link)d.link=safeLink(d.link);if(d.registration){d.registration=safeLink(d.registration);if(!d.registration.startsWith('https:'))throw Error('申込先には https:// で始まるフォームのURLを指定してください。');}
+ return d;
+}
+function buildArticle(base,entry,id){
+ const a=base?.cloneNode(true)||document.createElement('article');
+ const oldUpcoming=base?.dataset.upcoming==='true', oldCategory=base?.dataset.category, oldDate=base?.querySelector(':scope > time')?.dateTime||'';
+ a.dataset.id=id;a.dataset.category=entry.category;a.dataset.location=entry.place;
+ if(!base||oldUpcoming!==entry.upcoming||oldCategory!==entry.category){
+  a.dataset.label=entry.upcoming?'開催予定':labels[entry.category];
+  if(entry.upcoming){a.dataset.upcoming='true';delete a.dataset.completed;}else{delete a.dataset.upcoming;delete a.dataset.upcomingThrough;a.dataset.completed='true';}
+ }
+ if(oldDate!==entry.date)delete a.dataset.upcomingThrough;
+ const revise=(selector,tag,text)=>{
+  let n=a.querySelector(selector);if(!n){n=document.createElement(tag);if(selector==='.intro')n.className='intro';a.append(n);}
+  if(n.textContent!==text){n.textContent=text;if(base)a.dataset.revised='true';}return n;
+ };
+ revise('h2','h2',entry.title);
+ let time=a.querySelector(':scope > time');
+ if(!time){time=plain('time','');a.append(time);}
+ if(!base||entry.date!==oldDate){time.dateTime=entry.date;time.textContent=entry.date?'':entry.upcoming?'日程未定':'日付未記載';}
+ const intro=revise('.intro','p',entry.intro);
+ const paragraphs=[...a.querySelectorAll(':scope > p:not(.intro)')];
+ const lines=entry.body.split(/\r?\n/).map(x=>x.trim()).filter(Boolean);
+ if(lines.join('\n')!==paragraphs.map(n=>n.textContent.trim()).join('\n')){
+  paragraphs.forEach(n=>n.remove());intro.after(...lines.map(line=>plain('p',line)));if(base)a.dataset.revised='true';
+ }
+ if(base&&(oldUpcoming!==entry.upcoming||oldDate!==entry.date||oldCategory!==entry.category||base.dataset.location!==entry.place))a.dataset.revised='true';
+ const photographs=[...a.querySelectorAll(':scope > img')];
+ photographs.forEach(img=>img.remove());
+ for(const p of entry.photos){
+  const original=photographs.find(img=>img.getAttribute('src')===p.src);
+  const img=original?.cloneNode(true)||document.createElement('img');
+  if(original&&img.alt!==p.alt)delete img.dataset.en;
+  img.setAttribute('src',p.src);img.alt=p.alt;
+  if(p.place)img.dataset.place=p.place;else delete img.dataset.place;
+  img.dataset.gallery=String(p.gallery);a.append(img);
+ }
+ const updateLink=(selector,href,label,registration=false)=>{
+  let link=a.querySelector(selector);
+  if(!href){link?.remove();return;}
+  if(!link){link=plain('a',label);a.append(link);}
+  link.setAttribute('href',href);link.textContent=label;if(registration)link.dataset.registration='true';
+ };
+ updateLink(':scope > a:not([data-registration])',entry.link,entry.linkLabel);
+ updateLink(':scope > a[data-registration]',entry.registration,'参加を申し込む',true);
+ return a;
+}
+form.onsubmit=async e=>{
+ e.preventDefault();invalidate();const current=revision,chosen=selected;
+ const button=document.querySelector('#build');button.disabled=true;
+ try{
+  const entry=collect();const source=await readSource(),page=readPage(source);
+  if(current!==revision)return;
+  const target=chosen&&page.articles.find(a=>a.node.dataset.id===chosen.node.dataset.id);
+  if(chosen&&target?.raw!==chosen.raw)throw Error('この活動は別の担当者が変更しました。入力を控えてから最新版を読み直してください。');
+  const today=new Intl.DateTimeFormat('sv-SE',{timeZone:'Asia/Tokyo',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());
+  if(entry.upcoming&&entry.date&&entry.date<today&&(!target||target.node.querySelector('li[data-session-end]')===null))throw Error('開催前の記事には今後の日付を指定してください。');
+  const used=new Set(page.articles.map(a=>a.node.dataset.id)),base=entry.category+'-'+(entry.date||today);let id=entry.articleId||base;
+  if(!entry.articleId)for(let n=2;used.has(id);n++)id=base+'-'+n;
+  if(!/^[a-z0-9][a-z0-9-]*$/.test(id)||(!chosen&&used.has(id))||(chosen&&id!==chosen.node.dataset.id))throw Error('重複しない記事IDを指定してください。');
+  const article=buildArticle(target?.node,entry,id);
+  const mark=target?.at??page.start, nl=source.includes('\r\n')?'\r\n':'\n';
+  const children=[...article.children];
+  article.replaceChildren();
+  for(const child of children)article.append(document.createTextNode(nl+'        '),child);
+  article.append(document.createTextNode(nl+'      '));
+  const result=source.slice(0,mark)+(target?'':nl+'      ')+article.outerHTML+source.slice(mark+(target?.raw.length||0));
+  downloadURL=URL.createObjectURL(new Blob([result],{type:'text/html;charset=utf-8'}));saveLink.href=downloadURL;saveLink.hidden=false;
+  feedback.textContent='更新用ファイルを作成しました。記事URLは #activity/'+id+' です。';saveLink.focus();
+ }catch(err){if(current===revision)feedback.textContent=err.message;}finally{button.disabled=false;}
+};
+listArticles();
 
-form.addEventListener('submit', async event => {
-  event.preventDefault();
-  resetDownload();
-  const started = revision;
-  buildButton.disabled = true;
-  feedback.textContent = '元のファイルを読み込んでいます。';
-  try {
-    const entry = {};
-    for (const key of ['title','category','date','place','intro','body','link','linkLabel','articleId']) entry[key] = form.elements.namedItem(key).value.trim();
-    entry.upcoming = form.elements.namedItem('upcoming').checked;
-    entry.photos = [...photoList.querySelectorAll('fieldset')].map(row => ({
-      path: row.querySelector('[data-photo-path]').value.trim(), alt: row.querySelector('[data-photo-alt]').value.trim()
-    }));
-    const today = new Intl.DateTimeFormat('sv-SE', { timeZone: 'Asia/Tokyo', year:'numeric', month:'2-digit', day:'2-digit' }).format(new Date());
-    const output = makePage(await readSource(), entry, today);
-    if (started !== revision) return;
-    downloadURL = URL.createObjectURL(new Blob([output.page], { type:'text/html;charset=utf-8' }));
-    saveLink.href = downloadURL;
-    saveLink.hidden = false;
-    feedback.textContent = '作成しました。記事URLの末尾は #activity/' + output.id + ' です。保存したら、元のHPと同じフォルダーで開いて確認してください。';
-    saveLink.focus();
-  } catch (error) {
-    if (started === revision) feedback.textContent = error.message;
-  } finally {
-    buildButton.disabled = false;
-  }
-});
 </script>
 </body>
 </html>
