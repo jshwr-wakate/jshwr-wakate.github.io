@@ -26,6 +26,11 @@ function serviceURL(hash) {
       if (url.protocol === 'https:') return url.href;
     } catch { /* Keep using the existing service if a replacement URL is incomplete. */ }
   }
+  if (hash === 'contact' || hash.startsWith('contact/')) {
+    const url = new URL('contact.html', window.location.href);
+    url.searchParams.set('type', hash.split('/')[1] || 'general');
+    return url.href;
+  }
   const url = new URL(SERVICE_SITE);
   url.hash = hash;
   return url.href;
@@ -58,10 +63,11 @@ function attachEventResources(activity) {
   const panel = element('section', 'event-resources');
   panel.id = 'event-resources';
   panel.append(element('h3', '', '参加・関係資料'));
+  panel.append(serviceLink('参加受付を見る（登録不要・受付サイト）', 'registration/' + activity.id, 'View registration (no account required, registration site)'));
   if (activity.id === 'study-2027') {
-    panel.append(serviceLink('会員向け資料の掲載状況を確認', 'activity/' + activity.id, 'Check for member resources'));
+    panel.append(serviceLink('関係資料を見る（会員サイト）', 'activity/' + activity.id, 'Resources (member site)'));
     const responses = element('details');
-    const summary = element('summary', '', '日程調整の回答を確認');
+    const summary = element('summary', '', '日程調整の回答を確認（受付サイト）');
     summary.dataset.uiEn = 'Review availability responses';
     responses.append(summary);
     for (const [key, label] of [['study-a', 'A'], ['study-b', 'B'], ['study-c', 'C']]) {
@@ -69,7 +75,7 @@ function attachEventResources(activity) {
     }
     panel.append(responses);
   } else {
-    panel.append(serviceLink('受付・関係者向け資料を確認', 'activity/' + activity.id, 'Registration and resources'));
+    panel.append(serviceLink('関係資料を見る（会員サイト）', 'activity/' + activity.id, 'Resources (member site)'));
   }
   document.querySelector('.detail-copy').append(panel);
 }
