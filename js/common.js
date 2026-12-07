@@ -38,7 +38,7 @@ function serviceURL(hash) {
     return url.href;
   }
   if (hash === 'join') return new URL('team-login.html', SERVICE_SITE).href;
-  const url = new URL(SERVICE_SITE);
+  const url = new URL('office/', SERVICE_SITE);
   url.hash = hash;
   return url.href;
 }

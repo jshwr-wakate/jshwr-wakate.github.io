@@ -15,7 +15,7 @@ fieldset{border:1px solid #ccdbde;border-radius:.4rem;margin:1rem 0;padding:.6re
 <p><a href="contact.html?type=participation" data-en="Ask the group about participation">参加について問い合わせる</a></p>
 </main><script src="services.js"></script><script>
 'use strict';
-const publicHome='https://jshwr-wakate.github.io';
+const usesCookie=new URL(SERVICE_SITE).origin===location.origin && location.origin!=='https://jshwr-wakate.github.io';
 const url=new URL(location.href),validId=value=>/^[-a-zA-Z0-9_]{1,100}$/.test(value||'');
 const eventId=validId(url.searchParams.get('event'))?url.searchParams.get('event'):'study-2027';
 const formId=validId(url.searchParams.get('form'))?url.searchParams.get('form'):null;
@@ -44,22 +44,22 @@ function action(ja,en,fn){
 }
 async function request(path,{method='GET',body,session}={}){
   const headers={Accept:'application/json'};
-  if(session){headers['X-Wakate-Session']=session.sessionToken;if(method!=='GET')headers['X-CSRF-Token']=session.csrfToken;}
+  if(session){if(session.sessionToken)headers['X-Wakate-Session']=session.sessionToken;if(method!=='GET')headers['X-CSRF-Token']=session.csrfToken;}
   if(body!==undefined)headers['Content-Type']='application/json';
   let result,data;
-  try{result=await fetch(new URL('api/public-participation/'+path,SERVICE_SITE),{method,headers,credentials:'omit',cache:'no-store',referrerPolicy:'no-referrer',body:body===undefined?undefined:JSON.stringify(body)});data=await result.json();}
+  try{result=await fetch(new URL('api/public-participation/'+path,SERVICE_SITE),{method,headers,credentials:new URL(SERVICE_SITE).origin===location.origin?'same-origin':'omit',cache:'no-store',referrerPolicy:'no-referrer',body:body===undefined?undefined:JSON.stringify(body)});data=await result.json();}
   catch{throw Error(english?'Delivery could not be confirmed. Please check your saved response before retrying.':'通信結果を確認できませんでした。送信後の場合は、再送前に保存状況を確認してください。');}
   if(!result.ok)throw Object.assign(Error(data.error||(english?'Please try again.':'もう一度お試しください。')),{status:result.status});
   return data;
 }
 function savedSession(){
   let stored;try{stored=JSON.parse(readStored(sessionKey))}catch{}
-  return [stored,memorySession].find(s=>/^[a-f0-9]{64}$/.test(s?.sessionToken||'')&&/^[a-f0-9]{64}$/.test(s.csrfToken)&&s.expiresAt>Date.now()+1000);
+  return [stored,memorySession].find(s=>(usesCookie||/^[a-f0-9]{64}$/.test(s?.sessionToken||''))&&/^[a-f0-9]{64}$/.test(s?.csrfToken||'')&&s.expiresAt>Date.now()+1000);
 }
 async function getSession(){
   if(savedSession())return savedSession();
   if(!sessionRequest){
-    const create=async()=>{if(savedSession())return savedSession();const s=await request('session',{method:'POST'});memorySession=s;setStored(sessionKey,JSON.stringify(s));return s;};
+    const create=async()=>{if(savedSession())return savedSession();const s=await request('session',{method:usesCookie?'GET':'POST'});memorySession=s;setStored(sessionKey,JSON.stringify(s));return s;};
     sessionRequest=(navigator.locks?navigator.locks.request(sessionKey,create):create()).finally(()=>{sessionRequest=null;});
   }
   return sessionRequest;
@@ -168,6 +168,5 @@ async function load(){
   for(const item of data.items){const target=link(item.definition.title,item.definition.title,{event:eventId,form:item.id});target.className='choice';target.append(bilingual('small',item.accepting?'　受付中':'　受付終了',item.accepting?' · Open':' · Closed'));content.append(target);}
   const back=bilingual('a','活動の案内を見る','View the event announcement');back.href='./#activity/'+eventId;content.append(back);message('','');
 }
-if(location.origin!==publicHome){const dest=new URL('registration.html',publicHome);dest.search=url.search;location.replace(dest.href);}
-else load().catch(err=>{alertText(status,err);content.replaceChildren(action('受付情報を再読み込み','Reload registration',()=>load()));});
+load().catch(err=>{alertText(status,err);content.replaceChildren(action('受付情報を再読み込み','Reload registration',()=>load()));});
 </script></body></html>
