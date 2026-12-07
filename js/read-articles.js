@@ -6,6 +6,8 @@ function readActivity(article) {
   const photos = [...article.querySelectorAll('img')].map(image => ({
     src: image.getAttribute('src'),
     alt: image.alt,
+    place: image.dataset.place || '',
+    gallery: (image.dataset.gallery ?? article.dataset.gallery) === 'true',
     ...(image.dataset.en ? { altEn: image.dataset.en } : {})
   }));
   const title = text('h2');
@@ -17,6 +19,7 @@ function readActivity(article) {
     cover: cover || photos[0]?.src || (category === 'field' ? 'assets/brand/fieldwork.png' : undefined),
     date: article.querySelector('time')?.dateTime || '',
     dateLabel: text('time'),
+    revised: article.dataset.revised === 'true',
     completed: completed === 'true',
     upcoming: article.dataset.upcoming === 'true',
     upcomingThrough: article.dataset.upcomingThrough || '',
@@ -34,7 +37,7 @@ function readActivity(article) {
     }),
     paragraphs: texts(':scope > p:not(.intro)'),
     points: texts(':scope > ul > li'),
-    links: [...article.querySelectorAll('a[href]')].map(a => ({
+    links: [...article.querySelectorAll('a[href]')].filter(a => !a.hasAttribute('data-registration') || article.dataset.upcoming === 'true').map(a => ({
       href: a.getAttribute('href'), label: a.textContent.trim()
     }))
   };
