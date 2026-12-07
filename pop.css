@@ -1042,7 +1042,7 @@
   }
 }
 
-/* Activity covers share the group symbol. The title and date stay in the article. */
+/* Reusable category symbols for field visits, online sessions, community and archives. */
 .activity-highlights .highlight-image.logo-thumbnail,
 .cms-published-card .logo-thumbnail {
   display: grid;
@@ -1108,4 +1108,24 @@
   .published-articles .cms-published-grid {
     grid-template-columns: minmax(0, 1fr);
   }
+}
+
+
+.activity-highlights a[data-category] .highlight-image.logo-thumbnail,
+.cms-published-card .logo-thumbnail {
+  position: relative;
+}
+.activity-highlights a[data-category="field"] .highlight-image { background: #e8f5f5; }
+.activity-highlights a[data-category="online"] .highlight-image { background: #edf2fc; }
+.activity-highlights a[data-category="news"] .highlight-image { background: #fceff1; }
+.activity-highlights a[data-category] .highlight-image.logo-thumbnail > img,
+.cms-published-card .logo-thumbnail > img {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  padding: clamp(.65rem, 1.55vw, 1.35rem);
+  object-fit: contain;
+  transform: none;
 }
