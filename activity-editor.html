@@ -7,31 +7,35 @@
   <title>開催案内・活動報告を編集｜水文・水資源学会 若手会</title>
   <style>
     * { box-sizing: border-box }
-    body { margin: 0; background: #f4f8f7; color: #172c32; font: 1rem/1.65 system-ui,sans-serif }
+    body { margin: 0; background: #faf9f8; color: #292627; font: 1rem/1.65 system-ui,sans-serif }
     main { max-width: 48rem; margin: auto; padding: 2rem 1rem 4rem }
-    a { color: #055e60 }
+    a { color: #9b2334 }
     h1,h2 { line-height: 1.4 }
     h1 { font-size: clamp(1.65rem,4vw,2.3rem); margin: 1rem 0 .4rem }
     h2 { font-size: 1.2rem; margin: 0 0 .75rem }
     form { display: grid; gap: 1rem; margin-top: 1.5rem }
-    section,details { background: white; border: 1px solid #cfddda; border-radius: .65rem; padding: 1rem 1.2rem }
+    section,details { background: white; border: 1px solid #dedbda; border-radius: .65rem; padding: 1rem 1.2rem }
     summary { cursor: pointer; font-weight: 700 }
     label { display: block; margin-top: .8rem; font-weight: 650 }
-    input,textarea,select { display: block; width: 100%; margin: .25rem 0 0; border: 1px solid #899c9d; border-radius: .35rem; padding: .6rem; color: inherit; background: white; font: inherit }
+    input,textarea,select { display: block; width: 100%; margin: .25rem 0 0; border: 1px solid #8a8284; border-radius: .35rem; padding: .6rem; color: inherit; background: white; font: inherit }
     input[type=checkbox] { display: inline; width: auto; margin: 0 .4rem 0 0 }
     input[type=file] { padding: .4rem }
     .cols { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(13rem,100%),1fr)); gap: 0 1rem }
     p,small { margin: .45rem 0 }
-    small { display: block; color: #40585a; font-size: .91rem }
-    fieldset { margin: .8rem 0; border: 1px solid #d5e1df; padding: .5rem .8rem .8rem; border-radius: .4rem }
+    small { display: block; color: #5e595b; font-size: .91rem }
+    fieldset { margin: .8rem 0; border: 1px solid #dedbda; padding: .5rem .8rem .8rem; border-radius: .4rem }
     legend { padding: 0 .25rem }
-    button,.save { font: inherit; font-weight: 650; cursor: pointer; border: 1px solid #086560; border-radius: .4rem; padding: .55rem .9rem; background: white; color: #065953 }
-    .primary,.save { color: white; background: #075e5a }
+    button,.save { font: inherit; font-weight: 650; cursor: pointer; border: 1px solid #8a8284; border-radius: .4rem; padding: .55rem .9rem; background: white; color: #292627 }
+    .primary,.save { color: white; background: #c82f3f; border-color: #c82f3f }
     .actions { display: flex; align-items: center; flex-wrap: wrap; gap: .65rem }
     .save { text-decoration: none }
     [hidden] { display: none !important }
-    :focus-visible { outline: 3px solid #187caf; outline-offset: 2px }
+    :focus-visible { outline: 3px solid #a91d33; outline-offset: 2px }
     #feedback:not(:empty) { margin: 1rem 0 .5rem; font-weight: 600 }
+    button:not(.primary):not(:disabled):hover { background: #f5f3f2 }
+    .primary:not(:disabled):hover,.save:hover { background: #a72032; border-color: #a72032 }
+    button:disabled { opacity: .65 }
+    input[type=checkbox] { accent-color: #c82f3f }
   </style>
 </head>
 <body>
