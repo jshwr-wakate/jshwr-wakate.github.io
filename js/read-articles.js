@@ -16,6 +16,7 @@ function readActivity(article) {
     visualLabel: label, visual: title, visualText: location,
     ...activityDetails[id],
     id, category, label, location, title, intro, photos,
+    symbol: article.dataset.icon,
     cover: cover || photos[0]?.src || (category === 'field' ? 'assets/brand/fieldwork.png' : undefined),
     date: article.querySelector('time')?.dateTime || '',
     dateLabel: text('time'),
