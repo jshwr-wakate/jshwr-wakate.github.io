@@ -18,10 +18,6 @@
 'use strict';
 const form=document.querySelector('#contact'),kind=form.elements.type,feedback=document.querySelector('#feedback');
 const service=SERVICE_SITE;
-// Keep shared form links on the official public website.
-if(location.origin !== 'https://jshwr-wakate.github.io'){
- const hosted=new URL('https://jshwr-wakate.github.io/contact.html');hosted.search=location.search;location.replace(hosted.href);
-}
 const type=new URL(location.href).searchParams.get('type');
 if([...kind.options].some(o=>o.value===type)) kind.value=type;
 let en=false, key='', sending=false, receipt='';
