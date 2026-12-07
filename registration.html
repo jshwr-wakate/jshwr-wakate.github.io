@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer"><title>イベント参加受付｜水文・水資源学会 若手会</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f9fa;color:#17343c;font:1rem/1.7 system-ui,sans-serif}main{max-width:46rem;margin:auto;padding:2rem 1rem 4rem}nav,.actions{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.65rem}
+a{color:#075c67}h1{font-size:clamp(1.6rem,4vw,2.25rem);line-height:1.3}h2,h3{line-height:1.5}h2{font-size:1.28rem;margin:.3rem 0 .8rem}h3{font-size:1.03rem}p{margin:.5rem 0 1rem}form,section,details{margin:1rem 0;background:white;border:1px solid #cbdbdf;border-radius:.75rem;padding:clamp(.95rem,3vw,1.5rem)}
+label,legend{font-weight:600}label{display:block;margin:.8rem 0}input,select,textarea{display:block;width:100%;border:1px solid #82999e;border-radius:.35rem;padding:.65rem;font:inherit;background:white;color:inherit}textarea{min-height:6rem}
+button,.choice{font:inherit;font-weight:600;border:1px solid #176873;border-radius:.45rem;padding:.55rem .95rem;background:white;color:#075c67;cursor:pointer}.primary{background:#08656a;color:white}.choice{display:block;margin:.65rem 0}.actions{justify-content:flex-start}button:disabled{opacity:.6}
+fieldset{border:1px solid #ccdbde;border-radius:.4rem;margin:1rem 0;padding:.6rem .8rem}fieldset label{display:inline-flex;gap:.25rem;align-items:center;margin:.3rem .8rem .3rem 0}input[type=radio]{width:auto}summary{cursor:pointer;font-weight:650}code{display:block;overflow-wrap:anywhere;user-select:all}small{color:#49656b}#status:not(:empty),.error:not(:empty){padding:.7rem 0}*:focus-visible{outline:3px solid #297eab;outline-offset:2px}[hidden]{display:none!important}
+</style></head>
+<body><main><nav><a href="./" data-en="Back to the group website">若手会のホームへ戻る</a><button type="button" id="language">English</button></nav>
+<h1 data-en="Event registration">イベント参加受付</h1>
+<p data-en="You can register or respond to a date poll without an account.">アカウントを作らずに、参加申込や日程調整の回答ができます。</p>
+<div id="content"></div><p id="status" role="status" aria-live="polite"></p>
+<p><a href="contact.html?type=participation" data-en="Ask the group about participation">参加について問い合わせる</a></p>
+</main><script src="services.js"></script><script>
+'use strict';
+const publicHome='https://jshwr-wakate.github.io';
+const url=new URL(location.href),validId=value=>/^[-a-zA-Z0-9_]{1,100}$/.test(value||'');
+const eventId=validId(url.searchParams.get('event'))?url.searchParams.get('event'):'study-2027';
+const formId=validId(url.searchParams.get('form'))?url.searchParams.get('form'):null;
+const content=document.getElementById('content'),status=document.getElementById('status');
+const sessionKey='wakate-public-registration-session-v1';
+let english=false,memorySession=null,sessionRequest=null;
+const readStored=key=>{try{return localStorage.getItem(key)}catch{return null}};
+const setStored=(key,value)=>{try{localStorage.setItem(key,value)}catch{}};
+function word(node,ja,en){node.dataset.ja=ja;node.dataset.en=en;node.textContent=english?en:ja;return node;}
+function el(tag,text){const node=document.createElement(tag);if(text!==undefined)node.textContent=text;return node;}
+const bilingual=(tag,ja,en)=>word(el(tag),ja,en);
+function language(en){
+  english=en;document.documentElement.lang=en?'en':'ja';
+  for(const node of document.querySelectorAll('[data-en]')){node.dataset.ja??=node.textContent;node.textContent=en?node.dataset.en:node.dataset.ja;}
+  document.getElementById('language').textContent=en?'日本語':'English';
+}
+language(readStored('wakate-display-language')==='en');
+document.getElementById('language').onclick=()=>{language(!english);setStored('wakate-display-language',english?'en':'ja');};
+function link(ja,en,params){const node=el('a');node.append(bilingual('span',ja,en));node.href='registration.html?'+new URLSearchParams(params);return node;}
+function alertText(node,error){delete node.dataset.ja;delete node.dataset.en;node.textContent=error.message;}
+function message(ja,en){word(status,ja,en);}
+function action(ja,en,fn){
+  const btn=bilingual('button',ja,en);btn.type='button';
+  btn.addEventListener('click',async()=>{if(btn.disabled)return;btn.disabled=true;try{await fn()}catch(e){alertText(status,e)}finally{btn.disabled=false}});
+  return btn;
+}
+async function request(path,{method='GET',body,session}={}){
+  const headers={Accept:'application/json'};
+  if(session){headers['X-Wakate-Session']=session.sessionToken;if(method!=='GET')headers['X-CSRF-Token']=session.csrfToken;}
+  if(body!==undefined)headers['Content-Type']='application/json';
+  let result,data;
+  try{result=await fetch(new URL('api/public-participation/'+path,SERVICE_SITE),{method,headers,credentials:'omit',cache:'no-store',referrerPolicy:'no-referrer',body:body===undefined?undefined:JSON.stringify(body)});data=await result.json();}
+  catch{throw Error(english?'Delivery could not be confirmed. Please check your saved response before retrying.':'通信結果を確認できませんでした。送信後の場合は、再送前に保存状況を確認してください。');}
+  if(!result.ok)throw Object.assign(Error(data.error||(english?'Please try again.':'もう一度お試しください。')),{status:result.status});
+  return data;
+}
+function savedSession(){
+  let stored;try{stored=JSON.parse(readStored(sessionKey))}catch{}
+  return [stored,memorySession].find(s=>/^[a-f0-9]{64}$/.test(s?.sessionToken||'')&&/^[a-f0-9]{64}$/.test(s.csrfToken)&&s.expiresAt>Date.now()+1000);
+}
+async function getSession(){
+  if(savedSession())return savedSession();
+  if(!sessionRequest){
+    const create=async()=>{if(savedSession())return savedSession();const s=await request('session',{method:'POST'});memorySession=s;setStored(sessionKey,JSON.stringify(s));return s;};
+    sessionRequest=(navigator.locks?navigator.locks.request(sessionKey,create):create()).finally(()=>{sessionRequest=null;});
+  }
+  return sessionRequest;
+}
+async function personal(path,options={}){
+  const session=await getSession();
+  try{return await request(path,{...options,session})}catch(e){
+    if(e.status===401){memorySession=null;setStored(sessionKey,'');if(!options.method)return request(path,{session:await getSession()});}
+    throw e;
+  }
+}
+function textField(group,ja,en,type='text',value='',limit=500){
+  const label=el('label'),name=bilingual('span',ja,en),input=el(type==='textarea'?'textarea':'input');
+  if(type!=='textarea')input.type=type;
+  input.value=value;input.maxLength=limit;label.append(name,input);group.append(label);return input;
+}
+const labels={yes:['○ 参加できる','○ Available'],maybe:['△ 調整できる','△ Maybe'],no:['× 難しい','× Unavailable']};
+function dateText(s){return String(s||'').slice(0,16).replace('T',' ');}
+function showReceipt(parent,data){
+  if(!data.response)return;
+  const section=el('section'),withdrawn=data.response.status==='withdrawn';
+  section.append(withdrawn?bilingual('h2','取り消し済み','Withdrawn'):bilingual('h2','回答を受け付けました','Response received'),bilingual('strong','受付番号','Receipt ID'),el('code',data.response.receiptId));
+  if(data.recoveryCode){section.append(bilingual('p','別の端末で開くときのため、受付番号と次の再編集用コードを保管してください。','Keep the receipt ID and this recovery code to access your response on another device.'),el('code',data.recoveryCode));}
+  else section.append(action('再編集用コードを発行する','Get a new recovery code',async()=>{
+    const next=await personal('items/'+data.item.id+'/recovery-code',{method:'POST',body:{revision:data.response.revision}});renderItem(next);
+  }));
+  parent.append(section);
+}
+function recovery(parent,item){
+  const box=el('details'),form=el('form');box.append(bilingual('summary','受付番号とコードで以前の回答を開く','Open a previous response with a recovery code'));
+  const receipt=textField(form,'受付番号','Receipt ID'),code=textField(form,'再編集用コード','Recovery code','password');
+  receipt.required=code.required=true;code.autocomplete='off';const button=bilingual('button','回答を開く','Open my response');button.type='submit';form.append(button);
+  form.onsubmit=async e=>{e.preventDefault();if(button.disabled)return;button.disabled=true;try{const next=await personal('items/'+item.id+'/recover',{method:'POST',body:{receiptId:receipt.value.trim(),recoveryCode:code.value.trim()}});renderItem(next);}catch(error){alertText(status,error)}finally{button.disabled=false}};
+  box.append(form);parent.append(box);
+}
+function renderItem(data){
+  const {item,response}=data,def=item.definition,locked=!item.accepting,answers=response?.answers||{};
+  content.replaceChildren(link('この活動の受付一覧','All forms for this event',{event:item.eventId}));message('','');showReceipt(content,data);
+  const form=el('form');form.append(el('h2',def.title));
+  if(def.description)form.append(el('p',def.description));
+  if(item.deadlineAt)form.append(bilingual('p','回答締切 '+dateText(item.deadlineAt)+'（日本時間）','Deadline '+dateText(item.deadlineAt)+' JST'));
+  if(locked)form.append(bilingual('p','このフォームの受付は終了しています。','This form is closed.'));
+  const fields=new Map(),polls=new Map();let pollName,comment;
+  if(item.kind==='poll'){
+    pollName=textField(form,'お名前（運営担当のみ閲覧）','Name (organizers only)','text',response?.displayName||'',80);pollName.required=true;pollName.disabled=locked;
+    for(const c of def.candidates){
+      const row=el('fieldset');row.disabled=locked;row.append(el('legend',dateText(c.startAt)+' – '+dateText(c.endAt).slice(-5)+' JST'));
+      const options=[];
+      for(const [key,[ja,en]] of Object.entries(labels)){
+        const label=el('label'),radio=el('input');radio.type='radio';radio.name='poll-'+c.id;radio.value=key;radio.required=true;radio.checked=answers[c.id]===key;
+        label.append(radio,bilingual('span',ja,en));row.append(label);options.push(radio);
+      }
+      polls.set(c.id,options);form.append(row);
+    }
+    comment=textField(form,'運営への連絡（任意）','Comment for organizers (optional)','textarea',response?.comment||'',500);comment.disabled=locked;
+  }else{
+    for(const f of def.fields){
+      const label=el('label'),input=el(f.type==='choice'?'select':f.type==='longtext'?'textarea':'input');
+      label.append(el('span',f.label),bilingual('small',f.required?'（必須）':'（任意）',f.required?' (required)':' (optional)'));
+      if(f.type==='choice'){const first=bilingual('option','選択してください','Choose an option');first.value='';input.append(first);for(const o of f.options){const option=el('option',o.label);option.value=o.id;input.append(option);}}
+      else{if(input.tagName==='INPUT')input.type=f.type==='email'?'email':'text';input.maxLength=f.type==='email'?254:f.type==='longtext'?3000:500;}
+      input.value=answers[f.id]||'';label.append(input);form.append(label);fields.set(f.id,{label,input});
+    }
+    const visibility=()=>{for(const f of def.fields){const part=fields.get(f.id),cond=f.visibleWhen,source=cond&&fields.get(cond.fieldId);const visible=!cond||(source&&!source.label.hidden&&cond.values.includes(source.input.value));part.label.hidden=!visible;part.input.disabled=locked||!visible;part.input.required=!!f.required&&visible;}};
+    form.addEventListener('change',visibility);visibility();
+  }
+  if(data.aggregate){
+    const box=el('details');box.append(bilingual('summary','日程候補ごとの回答人数','Availability counts'));
+    for(const c of def.candidates||[]){const n=data.aggregate.candidates[c.id];if(n)box.append(el('p',dateText(c.startAt)+' JST　○ '+n.yes+'　△ '+n.maybe+'　× '+n.no));}
+    form.append(box);
+  }
+  if(!locked){
+    let requestId=crypto.randomUUID();form.addEventListener('input',()=>{requestId=crypto.randomUUID()});
+    const submit=response&&response.status!=='withdrawn'?bilingual('button','回答を更新する','Update my response'):bilingual('button','回答を送信する','Submit my response');submit.type='submit';submit.className='primary';form.append(submit);
+    const feedback=el('div');feedback.className='error';feedback.setAttribute('role','status');form.append(feedback);
+    form.onsubmit=async e=>{
+      e.preventDefault();if(submit.disabled)return;
+      const input=Object.create(null);
+      for(const [id,o] of fields)if(!o.label.hidden)input[id]=o.input.value;
+      for(const [id,options] of polls)input[id]=options.find(o=>o.checked)?.value;
+      const payload={revision:response?.revision||0,itemRevision:item.revision,answers:input,requestId};
+      if(pollName){payload.displayName=pollName.value;payload.comment=comment.value;}
+      const active=[...form.elements].filter(n=>!n.disabled);active.forEach(n=>n.disabled=true);feedback.replaceChildren(bilingual('span','送信しています…','Sending…'));
+      try{renderItem(await personal('items/'+item.id+'/response',{method:'PUT',body:payload}));}
+      catch(err){feedback.replaceChildren(el('p',err.message),action('入力を残して保存状況を確認','Check the saved response',async()=>{
+        const saved=await personal('items/'+item.id+'/response');if(saved.response&&saved.response.revision>(response?.revision||0))renderItem(saved);else feedback.replaceChildren(bilingual('p','新しい保存は確認できません。入力内容を確認して再度送信できます。','No new saved response was found. Check your input before retrying.'));
+      }));}
+      finally{active.forEach(n=>n.disabled=false);}
+    };
+  }
+  content.append(form);
+  if(response&&response.status!=='withdrawn'&&!locked){
+    const box=el('details');box.append(bilingual('summary','この回答を取り消す','Withdraw this response'),action('取り消しを確定する','Confirm withdrawal',async()=>{renderItem(await personal('items/'+item.id+'/withdraw',{method:'POST',body:{revision:response.revision,itemRevision:item.revision}}));}));content.append(box);
+  }
+  if(!response)recovery(content,item);
+}
+async function load(){
+  message('受付情報を読み込んでいます…','Loading…');
+  if(formId){
+    try{await request('items/'+formId);}catch(error){if(error.status!==404)throw error;message('このフォームは現在公開されていません。','This form is currently unavailable.');content.replaceChildren(link('このイベントの受付を見る','View event registration',{event:eventId}));return;}
+    renderItem(await personal('items/'+formId+'/response'));return;
+  }
+  const data=await request('events/'+eventId);
+  content.replaceChildren();
+  if(!data.items.length){const box=el('section');box.append(bilingual('h2','現在、受付中のフォームはありません','There are no open forms for this event.'));content.append(box);}
+  for(const item of data.items){const target=link(item.definition.title,item.definition.title,{event:eventId,form:item.id});target.className='choice';target.append(bilingual('small',item.accepting?'　受付中':'　受付終了',item.accepting?' · Open':' · Closed'));content.append(target);}
+  const back=bilingual('a','活動の案内を見る','View the event announcement');back.href='./#activity/'+eventId;content.append(back);message('','');
+}
+if(location.origin!==publicHome){const dest=new URL('registration.html',publicHome);dest.search=url.search;location.replace(dest.href);}
+else load().catch(err=>{alertText(status,err);content.replaceChildren(action('受付情報を再読み込み','Reload registration',()=>load()));});
+</script></body></html>

@@ -71,7 +71,14 @@
     </details>
     <section>
       <h2>公開用ファイルを作成</h2>
-      <p>保存したファイルを開いて記事を確認し、写真・資料と一緒に公開先にアップロードしてください。4名で作業するときは、変更したファイルをGitHubの作業用ブランチに追加し、プルリクエストの差分を確認してから公開してください。</p>
+      <p>「公開用ファイルを作る」を押し、「index.html を保存」を選びます。この時点では手元にファイルができ、公開は次の手順で行います。</p>
+      <details><summary>GitHubで公式HPに反映する手順</summary>
+        <ol>
+          <li><a href="https://github.com/jshwr-wakate/jshwr-wakate.github.io">若手会の公開リポジトリ</a>を開き、最新の main から作業用のブランチを作ります。</li>
+          <li>そのブランチの一番上の階層で「Add file（ファイルを追加）」→「Upload files（ファイルをアップロード）」を選び、保存した index.html を置きます。新しい写真・PDFは、入力したパスと同じフォルダに追加します。</li>
+          <li>「Compare &amp; pull request」から変更を開き、「Files changed」で担当記事と追加資料を確認して main にマージします。GitHub Pages の公開後、記事を開いて確認します。</li>
+        </ol>
+      </details>
       <div class="actions"><button id="build" class="primary" type="submit">公開用ファイルを作る</button><a id="save" class="save" download="index.html" hidden>index.html を保存</a></div>
       <p id="feedback" role="status" aria-live="polite"></p>
     </section>

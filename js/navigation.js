@@ -35,7 +35,7 @@ function openServiceRoute() {
     return;
   }
   if (info.open && info.querySelector('[data-office-link], #member-grid')) info.close();
-  if (/^(?:contact(?:\/(?:participation|slack|organizing|materials|general))?|join|profile|qa|posts|(?:respond|inquiry)\/[a-zA-Z0-9_-]{1,100})$/.test(hash)) {
+  if (/^(?:contact(?:\/(?:participation|slack|organizing|materials|general))?|join|profile|qa|posts|(?:registration|respond|inquiry)\/[a-zA-Z0-9_-]{1,100})$/.test(hash)) {
     window.location.replace(serviceURL(hash));
   }
 }
@@ -53,3 +53,85 @@ window.addEventListener('hashchange', openServiceRoute);
 openServiceRoute();
 
 document.getElementById('organizer-request').addEventListener('click', () => window.location.assign(serviceURL('join')));
+
+// The official site overlays explicitly published records on the portable HTML edition.
+async function publishedData(path) {
+  const response = await fetch(new URL(path, SERVICE_SITE), {
+    credentials: 'omit', cache: 'no-store', referrerPolicy: 'no-referrer',
+    signal: AbortSignal.timeout(12000)
+  });
+  if (!response.ok) throw Error('公開情報を読み込めませんでした。');
+  return response.json();
+}
+function publishedMedia(path) {
+  if (typeof path !== 'string') return '';
+  if (/^\/?assets\/[\w./-]+$/.test(path) && !path.includes('..')) return path.replace(/^\//, '');
+  return /^\/api\/cms\/public\/media\/[\w-]+$/.test(path) ? new URL(path, SERVICE_SITE).href : '';
+}
+function applyPublishedActivity(entry) {
+  const id = entry.baseActivityId || entry.id;
+  if (!/^[a-z0-9][a-z0-9-]{0,99}$/.test(id) || typeof entry.title !== 'string') return;
+  const position = ACTIVITIES.findIndex(activity => activity.id === id);
+  const original = ACTIVITIES[position];
+  const isEvent = entry.kind === 'event';
+  const active = isEvent && !['completed','cancelled'].includes(entry.eventState);
+  const stateLabels = {planned:'企画中',confirmed:'開催予定',completed:'開催報告',cancelled:'中止'};
+  const photos = (entry.images || []).flatMap(image => {
+    const src = publishedMedia(image.url);
+    if (!src) return [];
+    const prior = original?.photos?.find(photo => photo.src === src);
+    return [{src, alt:image.caption || entry.title, place:prior?.place || entry.location || '',
+      gallery:prior?.gallery ?? (entry.category === 'field' && !image.activityId)}];
+  });
+  const activity = {
+    ...original, id, cmsId:entry.id, baseEvent:!!entry.baseActivityId,
+    cmsEvent:isEvent, cmsIcon:entry.icon, revised:true, title:entry.title,
+    intro:entry.summary || '', paragraphs:(entry.body || '').split(/\n\s*\n/).filter(Boolean), points:[],
+    links:(original?.links || []).filter(link => !link.registration || active),
+    date:entry.date || '', dateLabel:entry.dateLabel || entry.date || '', location:entry.location || '',
+    category:entry.category || 'news', label:isEvent ? stateLabels[entry.eventState] || 'イベント' : '活動記事',
+    completed:entry.eventState === 'completed', upcoming:active, photos, event:entry.event,
+    upcomingThrough:entry.event?.endAt?.slice(0,10) || original?.upcomingThrough || '',
+    cover:publishedMedia(entry.coverImage?.url) || photos[0]?.src || 'assets/wakate-logo.png',
+    visualLabel:'水文・水資源学会 若手会', visual:entry.title, visualText:entry.location || ''
+  };
+  if (Array.isArray(entry.recordSections)) activity.recordSections = entry.recordSections;
+  if (Array.isArray(entry.publicDocuments)) activity.publicDocuments = entry.publicDocuments.map(doc => ({
+    ...doc, href:typeof doc.href === 'string' && doc.href.startsWith('/assets/') ? doc.href.slice(1) : doc.href
+  }));
+  if (position < 0) ACTIVITIES.unshift(activity);
+  else ACTIVITIES[position] = activity;
+  for (const card of document.querySelectorAll('.activity-highlights a[data-open]')) {
+    if (card.dataset.open !== id) continue;
+    const title = card.querySelector('h3');
+    title.removeAttribute('data-ui-en');
+    title.replaceChildren(document.createTextNode(activity.title + ' '), element('span','','↗'));
+    const meta=card.querySelector('small'); meta.removeAttribute('data-ui-en');
+    meta.replaceChildren(element('img','activity-mark'),document.createTextNode(dateLabel(activity)));
+    meta.firstChild.src=activityLogo(activity);meta.firstChild.alt='';
+  }
+  if (id === 'gifu-2026') {
+    const title=document.getElementById('home-title'); title.removeAttribute('data-ui-en');
+    title.replaceChildren(document.createTextNode(activity.title+' '),element('span','','↗'));
+    document.querySelector('.opening-bottom small').textContent=dateLabel(activity);
+  }
+}
+function updatePublishedContent(data) {
+  if (data.scope !== 'published' || !Array.isArray(data.entries) || !data.entries.length) return;
+  for (const entry of data.entries.slice().reverse()) applyPublishedActivity(entry);
+  renderGrid();renderPhotos();renderUpcomingActivities();
+  if (location.hash.startsWith('#activity/')) syncRoute();
+}
+function updatePublishedProfiles(data) {
+  if (data.scope !== 'published_display' || data.source !== 'published' ||
+      !Array.isArray(data.members) || !Array.isArray(data.annualCycle)) return;
+  siteDisplay.members=data.members;
+  siteDisplay.annualCycle=data.annualCycle;
+  const input=document.getElementById('member-search');
+  if (input) input.dispatchEvent(new Event('input'));
+  if (document.querySelector('.annual-cycle ol')) renderAnnualCycle();
+}
+if (/^https?:$/.test(location.protocol) && typeof fetch==='function') {
+  publishedData('api/cms/public/content').then(updatePublishedContent).catch(()=>{});
+  publishedData('api/site-info').then(updatePublishedProfiles).catch(()=>{});
+}

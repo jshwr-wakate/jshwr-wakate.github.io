@@ -1042,17 +1042,73 @@
   }
 }
 
-/* Article links use marks. The gallery and the lead story show the photographs. */
+/* The outlined SVGs include space to the right. Center their visible artwork in each card. */
 .activity-highlights .highlight-image.logo-thumbnail,
-.activity-card .card-image.logo-thumbnail {
-  display: grid;
-  place-items: center;
+.activity-card .card-image.logo-thumbnail,
+.cms-published-card .logo-thumbnail {
+  position: relative;
+  align-self: center;
+  width: 100%;
+  aspect-ratio: 12 / 5;
+  overflow: hidden;
   background: #f1f8f9;
 }
-.activity-highlights .highlight-image.logo-thumbnail img,
-.activity-card .card-image.logo-thumbnail img {
-  width: 84%;
-  height: 82%;
-  max-height: 10rem;
+.cms-published-card .logo-thumbnail {
+  border-radius: 10px;
+}
+.detail-kicker .detail-activity-logo.logo-thumbnail {
+  position: relative;
+  width: min(100%, 16rem);
+  max-width: 100%;
+  max-height: none;
+  aspect-ratio: 3 / 1;
+  overflow: hidden;
+}
+.logo-thumbnail > img,
+.activity-highlights a:hover .logo-thumbnail > img {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  display: block;
+  width: min(var(--logo-canvas-width, 140%), var(--logo-canvas-cap, 44rem));
+  max-width: none;
+  height: auto;
+  transform: translate(var(--logo-center-x, -36.5%), -49.5%);
+}
+.logo-thumbnail > img[src*="/logo-hakodate/"] {
+  --logo-canvas-width: 151%;
+  --logo-canvas-cap: 47.5rem;
+  --logo-center-x: -34.6%;
+}
+.logo-thumbnail > img[src*="/logo-year/"] {
+  --logo-canvas-width: 124.5%;
+  --logo-canvas-cap: 39rem;
+  --logo-center-x: -39%;
+}
+.row-date > .activity-row-symbol {
+  display: block;
+  width: 40px;
+  height: 40px;
+  margin-bottom: 6px;
   object-fit: contain;
+}
+.related-card > img {
+  width: min(100%, 4.5rem);
+  height: auto;
+  aspect-ratio: 1;
+  justify-self: center;
+}
+@media (max-width: 700px) {
+  .row-date > .activity-row-symbol {
+    display: inline-block;
+    width: 32px;
+    height: 32px;
+    margin: 0 8px 0 0;
+    vertical-align: middle;
+  }
+}
+@media (max-width: 600px) {
+  .published-articles .cms-published-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
 }
