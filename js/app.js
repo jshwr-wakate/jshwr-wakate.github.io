@@ -5,16 +5,36 @@ let filter='all',query='',savedOnly=false,currentActivity=null,currentPhoto=0,ro
 const bookmark='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M6 3h12v18l-6-4-6 4Z"/></svg>';
 let toastTimer;function toast(message){$('#toast').textContent=message;$('#toast').classList.add('visible');clearTimeout(toastTimer);toastTimer=setTimeout(()=>$('#toast').classList.remove('visible'),2200);}
 function dateLabel(a){return a.dateLabel||a.date.replaceAll('-','.');}
-const activitySymbols = {
-  field: 'assets/icons/map.png',
-  online: 'assets/icons/computer.png',
-  news: 'assets/icons/dialogue.png',
-  archive: 'assets/icons/book.png'
-};
+const categorySymbols = { field: 'map', online: 'computer', news: 'dialogue', archive: 'book' };
+const themeSymbols = [
+  [/農業水利|農学|灌漑|かんがい|irrigation|agriculture/i, 'rice'],
+  [/気象|降水|meteorology|weather/i, 'rain'],
+  [/治水|河川管理|flood management|flood control/i, 'dam']
+];
+
+function symbolForTitle(title) {
+  return themeSymbols.find(([pattern]) => pattern.test(title || ''))?.[1];
+}
+
+function activitySymbol(activity, session) {
+  const byId = id => WAKATE_ICON_OPTIONS.find(icon => icon.id === id);
+  const sessionSymbol = session && byId(symbolForTitle(session.title));
+  if (sessionSymbol) return sessionSymbol;
+
+  // Older entries often carry a generic brand selection. Resolve those from their content.
+  const selected = byId(activity.cmsIcon);
+  if (selected && selected.category !== 'brand') return selected;
+  const editorial = byId(activity.symbol) || WAKATE_ICON_OPTIONS.find(icon =>
+    icon.category !== 'brand' && activity.cover === icon.src);
+  if (editorial) return editorial;
+  const topic = byId(symbolForTitle(activity.title));
+  if (topic) return topic;
+  const legacy = { field: 'map', online: 'computer', harbor: 'bus' };
+  return byId(legacy[selected?.id] || categorySymbols[activity.category]) || byId('mother');
+}
+
 function activityLogo(activity) {
-  const selected = activity.cmsIcon && activity.cmsIcon !== 'mother'
-    && WAKATE_ICON_OPTIONS.find(icon => icon.id === activity.cmsIcon);
-  return selected?.src || activitySymbols[activity.category] || 'assets/wakate-logo.png';
+  return activitySymbol(activity).src;
 }
 function setHighlightSymbol(card, activity) {
   const image = card.querySelector('.highlight-image img');
@@ -40,7 +60,7 @@ $('#activity-grid').innerHTML=groups.filter(g=>g[1].length).map(([label,items,ph
 function clearFilters(){showAllActivities=false;filter='all';query='';savedOnly=false;$('#search').value='';renderGrid();}
 function changeCategory(value){showAllActivities=false;filter=value;savedOnly=false;query='';$('#search').value='';renderGrid();}
 $('#search-form').addEventListener('submit',e=>{e.preventDefault();query=$('#search').value.trim();renderGrid();$('#browse').scrollIntoView({behavior:'smooth',block:'start'});});let searchTimer;$('#search').addEventListener('input',e=>{clearTimeout(searchTimer);searchTimer=setTimeout(()=>{query=e.target.value.trim();renderGrid();},160);});
-document.querySelectorAll('[data-filter]').forEach(b=>b.addEventListener('click',()=>changeCategory(b.dataset.filter)));document.querySelectorAll('[data-category]').forEach(b=>b.addEventListener('click',()=>{changeCategory(b.dataset.category);$('#browse').scrollIntoView({behavior:'smooth'});}));document.querySelectorAll('[data-query]').forEach(b=>b.addEventListener('click',()=>{query=b.dataset.query;filter='all';savedOnly=false;$('#search').value=query;renderGrid();}));$('#clear-filter').addEventListener('click',clearFilters);$('#reset-search').addEventListener('click',clearFilters);$('#sort').addEventListener('change',renderGrid);$('#saved-button').addEventListener('click',()=>{$('#activity-browser').open=true;savedOnly=!savedOnly;query='';filter='all';$('#search').value='';renderGrid();$('#browse').scrollIntoView({behavior:'smooth'});});
+document.querySelectorAll('[data-filter]').forEach(b=>b.addEventListener('click',()=>changeCategory(b.dataset.filter)));document.querySelectorAll('[data-category]:not([data-open])').forEach(b=>b.addEventListener('click',()=>{changeCategory(b.dataset.category);$('#browse').scrollIntoView({behavior:'smooth'});}));document.querySelectorAll('[data-query]').forEach(b=>b.addEventListener('click',()=>{query=b.dataset.query;filter='all';savedOnly=false;$('#search').value=query;renderGrid();}));$('#clear-filter').addEventListener('click',clearFilters);$('#reset-search').addEventListener('click',clearFilters);$('#sort').addEventListener('change',renderGrid);$('#saved-button').addEventListener('click',()=>{$('#activity-browser').open=true;savedOnly=!savedOnly;query='';filter='all';$('#search').value='';renderGrid();$('#browse').scrollIntoView({behavior:'smooth'});});
 const detail=$('#detail-dialog');let activityTrail=[];
 function openActivity(id,push=true,photoIndex=null){if(push&&currentActivity&&detail.open&&currentActivity.id!==id)activityTrail.push({id:currentActivity.id,photo:currentPhoto,scroll:detail.scrollTop});const legacy=['waju-museum','agricultural-water','science-museum','nagara-water','ukai-museum','bus-conversation','weather-field','science-visit','inside-devices','balloon-experiment','gifu-city-view','nagara-riverside','river-model-discussion','wooden-waterworks','raised-stone-wall','waju-life-model','organizer-team','community-gathering','flow-under-gate','intake-landscape','weir-and-water','kotsu-water-history','waterworks-monument'];if(legacy.includes(id))id='gifu-2026';const a=ACTIVITIES.find(x=>x.id===id);if(!a)return;currentActivity=a;currentPhoto=0;if(push){history.pushState({activity:id},'',`#activity/${id}`);routePushed=true;}$('#detail-type').textContent=a.label;renderDetail(a);$('#detail-back').textContent=activityTrail.length?'← 前の記事へ':'← 閉じて戻る';if(a.photos?.length>1)showPhoto(photoIndex??(a.id==='gifu-2026'?4:0));if(!detail.open)detail.showModal();detail.scrollTop=0;}
 function renderHakodatePlan(a){const p=a.plan;return `<div class="hakodate-plan"><div class="plan-chips" aria-label="企画概要">${p.chips.map(c=>`<div><img src="${esc('assets/icons/'+c.icon+'.png')}" alt=""><span><small>${esc(c.label)}</small><strong>${esc(c.value)}</strong></span></div>`).join('')}</div><section aria-labelledby="plan-visits-title"><h3 id="plan-visits-title">3つの現場を、つなぐ。<small>見学候補</small></h3><div class="plan-visits">${p.visits.map(v=>`<article><img src="${esc('assets/icons/'+v.icon+'.png')}" alt=""><div><h4>${esc(v.title)}</h4><p>${esc(v.caption)}</p></div></article>`).join('')}</div></section><section aria-labelledby="plan-flow-title"><h3 id="plan-flow-title">見て、話して、持ち帰る。<small>当日の流れ・案</small></h3><ol class="plan-flow">${p.flow.map((v,i)=>`<li><span class="plan-step-number">0${i+1}</span><img src="${esc('assets/icons/'+v.icon+'.png')}" alt=""><small>${esc(v.time)}</small><strong>${esc(v.title)}</strong><p>${esc(v.caption)}</p>${i<2?'<span class="plan-step-arrow" aria-hidden="true">→</span>':''}</li>`).join('')}</ol></section><p class="plan-pending">${esc(a.sourceNote)}</p></div>`;}
@@ -144,7 +164,9 @@ function renderUpcomingActivities() {
     const button = element('button', 'upcoming-item');
     button.type = 'button';
     const image = element('img');
-    image.src = activityLogo(activity);
+    const symbol = activitySymbol(activity, session);
+    button.dataset.symbol = symbol.id;
+    image.src = symbol.src;
     image.alt = '';
     const copy = element('span', 'upcoming-copy');
     const meta = element('span', 'upcoming-meta');
