@@ -5,7 +5,7 @@
 *{box-sizing:border-box}body{margin:0;color:#292627;background:#faf9f8;font:1rem/1.7 system-ui,sans-serif}main{max-width:40rem;margin:auto;padding:2rem 1rem 4rem}a{color:#9b2334}h1{line-height:1.4;font-size:clamp(1.6rem,4vw,2.1rem);margin:1.6rem 0 .4rem}p{margin:.4rem 0 1rem}form{background:white;border:1px solid #dedbda;border-radius:.8rem;padding:clamp(1rem,4vw,2rem)}label{display:block;font-weight:650;margin:.8rem 0 .3rem}input,select,textarea{width:100%;border:1px solid #8a8284;border-radius:.35rem;background:white;color:inherit;padding:.65rem;font:inherit}textarea{min-height:8rem}button{font:inherit;font-weight:650;border:0;border-radius:.4rem;background:#c82f3f;color:white;padding:.65rem 1.3rem;margin-top:1rem;cursor:pointer}button:disabled{opacity:.65}#feedback{margin:.75rem 0 0}input:focus-visible,textarea:focus-visible,select:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid #a91d33;outline-offset:2px}.trap{position:absolute;left:-12000px}small{color:#5e595b}nav{display:flex;justify-content:space-between;align-items:center;gap:1rem}nav button{font-size:.85rem;margin:0;border:1px solid #8a8284;color:#292627;background:white}#done{padding:1.25rem;background:white;border:1px solid #dedbda;border-radius:.6rem}
 button[type=submit]:not(:disabled):hover{background:#a72032}nav button:not(:disabled):hover{background:#f5f3f2}
 </style></head><body><main>
-<nav><a href="./" data-en="Back to the group website">若手会のホームへ戻る</a><button type="button" id="language" lang="en">English</button></nav>
+<nav><a href="./" data-public-home data-en="Back to the group website">若手会のホームへ戻る</a><button type="button" id="language" lang="en">English</button></nav>
 <h1 data-en="Contact the group">若手会への問い合わせ</h1><p data-en="Ask about activities, joining Slack, or other questions. No account is required.">活動への参加やSlackについてのご相談などを受け付けています。アカウントの登録は不要です。</p>
 <form id="contact"><label for="kind" data-en="Topic">お問い合わせの種類</label><select id="kind" name="type"><option value="general" data-en="General inquiry">一般のお問い合わせ</option><option value="participation" data-en="Activities and participation">活動・参加のご相談</option><option value="slack" data-en="Joining Slack">Slackへの参加</option><option value="materials" data-en="Published resources">掲載資料について</option><option value="organizing" data-en="Getting involved in organizing">運営への参加相談</option></select>
 <label for="message" data-en="Your message (required)">お問い合わせ内容（必須）</label><textarea id="message" name="message" required minlength="2" maxlength="3600"></textarea>
@@ -13,7 +13,7 @@ button[type=submit]:not(:disabled):hover{background:#a72032}nav button:not(:disa
 <label for="email" data-en="Email address for a reply (optional)">返信用メールアドレス（任意）</label><input id="email" type="email" name="email" maxlength="254" autocomplete="email" aria-describedby="privacy"><small id="privacy" data-en="If you would like a reply, please include an email address. The group’s authorized organizers can read your message and reply address.">返信をご希望の場合はアドレスをご記入ください。お問い合わせの本文と返信先は、承認された若手会の運営メンバーが確認します。</small>
 <div class="trap" aria-hidden="true"><label for="website">Website</label><input id="website" name="website" tabindex="-1" autocomplete="off"></div>
 <div><button type="submit" data-en="Send message">問い合わせを送る</button></div><p id="feedback" role="status"></p>
-</form><section id="done" hidden tabindex="-1"><h2 data-en="Message received">お問い合わせを受け付けました</h2><p id="receipt"></p><a href="./" data-en="Back to the group website">若手会のホームへ戻る</a></section></main>
+</form><section id="done" hidden tabindex="-1"><h2 data-en="Message received">お問い合わせを受け付けました</h2><p id="receipt"></p><a href="./" data-public-home data-en="Back to the group website">若手会のホームへ戻る</a></section></main>
 <script src="services.js"></script>
 <script>
 'use strict';
@@ -21,31 +21,36 @@ const form=document.querySelector('#contact'),kind=form.elements.type,feedback=d
 const service=SERVICE_SITE;
 const type=new URL(location.href).searchParams.get('type');
 if([...kind.options].some(o=>o.value===type)) kind.value=type;
-let en=false, key='', sending=false, receipt='';
+let en=false, key='', sending=false, receipt='', feedbackKind='', feedbackDetail='', feedbackStatus=0;
+function showFeedback(kind,detail='',status=0){feedbackKind=kind;feedbackDetail=detail;feedbackStatus=status;if(!kind){feedback.textContent='';return;}if(kind==='sending'){feedback.textContent=en?'Sending…':'送信しています…';return;}if(kind==='network'){feedback.textContent=en?'Delivery could not be confirmed. Your message is still here.':'送信を確認できませんでした。入力内容を残したまま、もう一度お試しください。';return;}feedback.textContent=en?(status===429?'Too many attempts. Please wait before trying again.':status===400||status===422?'Please check your message and email address, then try again.':'Delivery could not be confirmed. Your message is still here. Please try again.'):detail||'もう一度お試しください。';}
 function language(english){
  en=english; document.documentElement.lang=en?'en':'ja';
+ document.title=en?'Contact | JSHWR Young Researchers Group':'若手会への問い合わせ｜水文・水資源学会 若手会';
  for(const node of document.querySelectorAll('[data-en]')){
   node.dataset.ja??=node.textContent; node.textContent=en?node.dataset.en:node.dataset.ja;
  }
- document.querySelector('#language').textContent=en?'日本語':'English';
+ const toggle=document.querySelector('#language');toggle.textContent=en?'日本語':'English';toggle.lang=en?'ja':'en';toggle.setAttribute('aria-label',en?'日本語に切り替え':'Switch to English');
+ showFeedback(feedbackKind,feedbackDetail,feedbackStatus);
+ for(const link of document.querySelectorAll('[data-public-home]')){const url=new URL(link.href);url.searchParams.set('lang',en?'en':'ja');link.href=url.href;}
  if(receipt)document.querySelector('#receipt').textContent=(en?'Reference: ':'受付番号：')+receipt;
 }
-try {language(localStorage.getItem('wakate-display-language')==='en')}catch{language(false)}
+const requestedLanguage=new URLSearchParams(location.search).get('lang');
+try {language(requestedLanguage==='en'||requestedLanguage!=='ja'&&localStorage.getItem('wakate-display-language')==='en')}catch{language(requestedLanguage==='en')}
 document.querySelector('#language').addEventListener('click',()=>{language(!en);try{localStorage.setItem('wakate-display-language',en?'en':'ja')}catch{}});
-form.addEventListener('input',()=>{if(!sending){key='';feedback.textContent='';}});
+form.addEventListener('input',()=>{if(!sending){key='';showFeedback('');}});
 form.addEventListener('submit',async event=>{
  event.preventDefault();if(sending)return;
  const data=Object.fromEntries(new FormData(form));
  data.requestId=key||=crypto.randomUUID();
  sending=true;const fields=[...form.elements];for(const field of fields)field.disabled=true;
- feedback.textContent=en?'Sending…':'送信しています…';
+ showFeedback('sending');
  try{
   const response=await fetch(new URL('api/public-inquiries',service||location.href),{method:'POST',credentials:'omit',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)});
   const result=await response.json();
-  if(!response.ok||!result.received||!result.receipt)throw Error(result.error||(en?'Please try again.':'もう一度お試しください。'));
+  if(!response.ok||!result.received||!result.receipt)throw Object.assign(Error(result.error||'もう一度お試しください。'),{status:response.status});
   receipt=result.receipt;language(en);form.hidden=true;const done=document.querySelector('#done');done.hidden=false;done.focus();
  }catch(error){
-  feedback.textContent=error instanceof TypeError||error instanceof SyntaxError?(en?'Delivery could not be confirmed. Your message is still here.':'送信を確認できませんでした。入力内容を残したまま、もう一度お試しください。'):error.message;
+  showFeedback(error instanceof TypeError||error instanceof SyntaxError?'network':'error',error.message,error.status);
  }finally{sending=false;for(const field of fields)field.disabled=false;}
 });
 </script></body></html>
