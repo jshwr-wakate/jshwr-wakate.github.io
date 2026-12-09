@@ -243,12 +243,7 @@ html[data-ui-language="en"] .participate-links button[data-ui-translated]>span {
   display:none
 }
 
-html[data-ui-language="en"] .translated-error>.ui-jp {
-  display:block!important;
-  font-size:13px!important;
-  font-weight:400!important;
-  margin-bottom:8px
-}
+
 
 html[data-ui-language="en"] .translated-error>.ui-en {
   display:block!important
