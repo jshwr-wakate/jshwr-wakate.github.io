@@ -46,6 +46,10 @@ const REGISTRATION_EN=Object.freeze({
  '他の参加者と話してみたいこと（任意）':'Topics you would like to discuss with other participants (optional)',
  '懇親会が開催される場合の参加希望（任意）':'Interest in a social gathering, if held (optional)',
  '宿泊エリア・日程の予定（任意）':'Planned accommodation area and dates (optional)',
+ '関心のある見学内容（任意）':'Field-visit topics of interest (optional)',
+ '交流の際に話してみたいこと（任意）':'Topics you would like to discuss with other participants (optional)',
+ '懇親会がある場合の参加希望（任意）':'Interest in a social gathering, if held (optional)',
+ '宿泊・移動についての希望（任意）':'Accommodation and travel preferences (optional)',
  '参加する':'Will attend','検討中':'Considering','参加しない':'Will not attend','参加を希望する':'Interested in attending',
  '2027年3月2日（火）17:00〜19:00（日本時間）、オンライン（Zoom）で開催します。':'Tuesday, 2 March 2027, 17:00–19:00 JST, online via Zoom.',
  '2027年5月18日（火）17:00〜19:00（日本時間）、オンライン（Zoom）で開催します。':'Tuesday, 18 May 2027, 17:00–19:00 JST, online via Zoom.',
@@ -61,10 +65,19 @@ const REGISTRATION_EN=Object.freeze({
 });
 function registrationEnglish(value){
  const text=String(value??'');if(Object.hasOwn(REGISTRATION_EN,text))return REGISTRATION_EN[text];
+ const base=text.replace(/(?:\s*[（(]\s*(?:任意|必須|optional|required)\s*[）)])+\s*$/iu,'');
+ const fieldKey=[base,base+'（任意）',base+'（必須）'].find(key=>Object.hasOwn(REGISTRATION_EN,key));
+ const fieldTranslation=fieldKey?REGISTRATION_EN[fieldKey]:'';
+ if(fieldTranslation)return fieldTranslation.replace(/(?:\s*[（(]\s*(?:任意|必須|optional|required)\s*[）)])+\s*$/iu,'');
  const sentences=text.match(/[^。]+。|[^。]+$/g)||[];
  return sentences.length&&sentences.every(s=>Object.hasOwn(REGISTRATION_EN,s))?sentences.map(s=>REGISTRATION_EN[s]).join(' '):text;
 }
 const formText=(tag,text)=>bilingual(tag,text,registrationEnglish(text));
+function registrationFieldLabel(value){
+ const label=String(value??''),suffix=/(?:\s*[（(]\s*(?:任意|必須|optional|required)\s*[）)])+\s*$/iu;
+ return bilingual('span',label.replace(suffix,''),registrationEnglish(label).replace(suffix,''));
+}
+
 function language(en){
   english=en;document.documentElement.lang=en?'en':'ja';
   document.title=en?'Event registration | JSHWR Young Researchers Group':'イベント参加受付｜水文・水資源学会 若手会';
@@ -177,7 +190,7 @@ function renderItem(data){
   }else{
     for(const f of def.fields){
       const label=el('label'),input=el(f.type==='choice'?'select':f.type==='longtext'?'textarea':'input');
-      label.append(formText('span',f.label),bilingual('small',f.required?'（必須）':'（任意）',f.required?' (required)':' (optional)'));
+      label.append(registrationFieldLabel(f.label),bilingual('small',f.required?'（必須）':'（任意）',f.required?' (required)':' (optional)'));
       if(f.type==='choice'){const first=bilingual('option','選択してください','Choose an option');first.value='';input.append(first);for(const o of f.options){const option=formText('option',o.label);option.value=o.id;input.append(option);}}
       else{if(input.tagName==='INPUT')input.type=f.type==='email'?'email':'text';input.maxLength=f.type==='email'?254:f.type==='longtext'?3000:500;}
       input.value=answers[f.id]||'';label.append(input);form.append(label);fields.set(f.id,{label,input});
@@ -229,3 +242,4 @@ async function load(){
 }
 load().catch(err=>{alertText(status,err);content.replaceChildren(action('受付情報を再読み込み','Reload registration',()=>load()));});
 </script></body></html>
+
