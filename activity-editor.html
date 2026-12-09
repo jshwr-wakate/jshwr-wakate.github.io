@@ -40,7 +40,7 @@
 </head>
 <body>
 <main>
-  <a href="index.html#manage">運営管理へ戻る</a>
+  <div class="actions" style="justify-content:space-between"><a href="index.html#manage" data-editor-back>運営管理へ戻る</a><button type="button" id="editor-language" lang="en" aria-label="Switch to English">English</button></div>
   <h1>HTML書き出し（GitHub更新用）</h1>
   <p><strong>通常の記事投稿・編集は、<a href="index.html#manage">運営管理</a>の「記事・イベント」から行います。</strong></p>
   <p>このページは、GitHub管理担当4名がHTML版の原稿をファイル化するときの補助ツールです。作成した <code>index.html</code> をGitHubへ反映して使います。ここでの保存だけでは公開されません。</p>
@@ -104,10 +104,48 @@
 const form=document.querySelector('#editor'), picker=document.querySelector('#existing'), sourceInput=document.querySelector('#source');
 const feedback=document.querySelector('#feedback'), saveLink=document.querySelector('#save');
 const photoList=document.querySelector('#photos'), field=name=>form.elements.namedItem(name);
+
+const editorTranslations = {"HTML書き出し（GitHub更新用）｜水文・水資源学会 若手会":"HTML export for GitHub updates | JSHWR Wakate","運営管理へ戻る":"Back to operations","HTML書き出し（GitHub更新用）":"HTML export for GitHub updates","通常の記事投稿・編集は、":"For normal article creation and editing, open ","運営管理":"Operations","の「記事・イベント」から行います。":" and select “Articles & events”.","このページは、GitHub管理担当4名がHTML版の原稿をファイル化するときの補助ツールです。作成した":"This helper lets the four GitHub administrators export an HTML source file. Publish the generated ","をGitHubへ反映して使います。ここでの保存だけでは公開されません。":" through GitHub. Saving it here does not publish it.","運営管理に保存した記事は、このファイルには含まれません。既に運営管理で編集している記事は、そちらで更新してください。":"Articles saved in Operations are not included in this file. If an article is already managed in Operations, continue editing it there.","編集する活動":"Activity to edit","記事を選ぶ":"Select an article","新しい記事を作成":"Create a new article","タイトル（必須）":"Title (required)","活動の種類":"Activity type","現地見学":"Field trip","オンライン勉強会":"Online study session","お知らせ":"News","過去の活動":"Past activities","開催日（日付未定は空欄）":"Event date (leave blank if undecided)","開催地・開催方法":"Location or format","例：オンライン":"For example: Online","概要（必須）":"Summary (required)","本文":"Article text","段落ごとに改行してください。":"Start each paragraph on a new line.","開催前の案内として「これからの活動」に掲載する（開催後はチェックを外す）":"List under “Upcoming activities” before the event (uncheck after the event)","写真・公開資料・申込リンクを添える":"Add photos, public resources and a registration link","写真は公開先に別途アップロードします。下には公開HP内の保存先と、写真の説明を入力してください。":"Upload photos to the website separately. Enter each photo’s path on the public website and a description below.","写真の入力欄を追加":"Add photo fields","公開資料のリンク":"Public resource link","https://… または assets/docs/report.pdf":"https://… or assets/docs/report.pdf","イベントの申込フォーム（任意）":"Event registration form (optional)","資料リンクに表示する文字":"Resource link label","例：当日の資料（PDF）":"For example: Event materials (PDF)","元のファイル・記事URLの設定":"Source file and article URL settings","手元の index.html を使う":"Use a local index.html file","ファイルを選ばなければ、この公開HPの index.html を作成時に読み込みます。":"If no file is selected, the current index.html from this public website is loaded when the file is generated.","記事URLの末尾（自動で付ける場合は空欄）":"Article URL suffix (leave blank to generate automatically)","例：2027-03-study":"For example: 2027-03-study","半角英小文字・数字・ハイフンを使えます。公開後も同じIDで記事を共有できます。":"Use lowercase letters, numbers and hyphens. The same ID can be used to share the article after publication.","公開用ファイルを作成":"Create a file for publication","「公開用ファイルを作る」を押し、「index.html を保存」を選びます。この時点では手元にファイルができ、公開は次の手順で行います。":"Select “Create publication file”, then “Save index.html”. This creates a local file. Follow the steps below to publish it.","GitHubで公式HPに反映する手順":"Publish to the official website through GitHub","若手会の公開リポジトリ":"Open the Wakate public repository","を開き、最新の main から作業用のブランチを作ります。":" and create a working branch from the latest main branch.","そのブランチの一番上の階層で「Add file（ファイルを追加）」→「Upload files（ファイルをアップロード）」を選び、保存した index.html を置きます。新しい写真・PDFは、入力したパスと同じフォルダに追加します。":"At the top level of that branch, select “Add file” → “Upload files” and upload the saved index.html. Add new photos and PDFs to folders matching the paths entered above.","「Compare & pull request」から変更を開き、「Files changed」で担当記事と追加資料を確認して main にマージします。GitHub Pages の公開後、記事を開いて確認します。":"Select “Compare & pull request”, review the article and added resources under “Files changed”, then merge into main. After GitHub Pages publishes the changes, open the article and check it.","公開用ファイルを作る":"Create publication file","index.html を保存":"Save index.html","写真":"Photo","写真の保存先":"Photo path","写真の説明":"Photo description","写真に写っている場所や活動":"Location or activity shown in the photo","撮影場所（任意）":"Photo location (optional)","例：岐阜市科学館":"For example: Gifu City Science Museum","写真一覧にも掲載する":"Also include in the photo gallery","この写真欄を削除":"Remove these photo fields","リンクは https:// から始まるURLか、assets/ 内の公開PDFを指定してください。":"Use a URL beginning with https:// or a public PDF within assets/.","若手会の index.html を選んでください。":"Select the Wakate website’s index.html file.","記事IDを確認してください。":"Check the article IDs.","「元のファイル・記事URLの設定」で、展開した website/index.html を選んでください。":"Under “Source file and article URL settings”, select website/index.html from the extracted files.","元の index.html を読み込めませんでした。手元のファイルを選んでください。":"Could not load the source index.html. Select a local file.","写真に assets/ 内の画像パスと写真の説明を入力してください。":"Enter an image path within assets/ and a description for every photo.","資料のリンク先と表示名を両方入力してください。":"Enter both the resource URL and its link label.","申込先には https:// で始まるフォームのURLを指定してください。":"Use a registration form URL beginning with https://.","この活動は別の担当者が変更しました。入力を控えてから最新版を読み直してください。":"Another editor has changed this activity. Keep a copy of your entries, then reload the latest version.","開催前の記事には今後の日付を指定してください。":"Use a future date for an upcoming activity.","重複しない記事IDを指定してください。":"Use a unique article ID.","更新用ファイルを作成しました。記事URLは #activity/{id} です。":"Update file created. The article URL is #activity/{id}."};
+let editorEnglish = false;
+const editorRequestedLanguage = new URLSearchParams(location.search).get('lang');
+try { editorEnglish=editorRequestedLanguage==='en'||editorRequestedLanguage!=='ja'&&localStorage.getItem('wakate-display-language')==='en'; } catch { editorEnglish=editorRequestedLanguage==='en'; }
+function editorText(text){
+ if(!editorEnglish)return text;
+ if(editorTranslations[text])return editorTranslations[text];
+ const match=String(text).match(/^更新用ファイルを作成しました。記事URLは #activity\/(.+) です。$/);
+ return match?'Update file created. The article URL is #activity/'+match[1]+'.':text;
+}
+function markEditorUI(root){
+ const walker=document.createTreeWalker(root,NodeFilter.SHOW_TEXT),nodes=[];
+ while(walker.nextNode())nodes.push(walker.currentNode);
+ for(const node of nodes){
+  if(node.parentElement?.closest('script,style,textarea,[data-editor-en]'))continue;
+  const text=node.textContent.trim();if(!editorTranslations[text])continue;
+  if(node.parentElement?.tagName==='OPTION'){node.parentElement.dataset.editorJa=node.textContent;node.parentElement.dataset.editorEn=editorTranslations[text];continue;}
+  const span=document.createElement('span');span.dataset.editorJa=node.textContent;span.dataset.editorEn=editorTranslations[text];span.textContent=node.textContent;node.replaceWith(span);
+ }
+ for(const field of root.querySelectorAll('[placeholder]')){const text=field.getAttribute('placeholder');if(editorTranslations[text]){field.dataset.editorPlaceholderJa=text;field.dataset.editorPlaceholderEn=editorTranslations[text];}}
+}
+function applyEditorLanguage(){
+ document.documentElement.lang=editorEnglish?'en':'ja';
+ document.title=editorText('HTML書き出し（GitHub更新用）｜水文・水資源学会 若手会');
+ for(const root of [document,document.querySelector('#photo-fields').content]){
+  for(const node of root.querySelectorAll('[data-editor-en]'))node.textContent=editorEnglish?node.dataset.editorEn:node.dataset.editorJa;
+  for(const node of root.querySelectorAll('[data-editor-placeholder-en]'))node.setAttribute('placeholder',editorEnglish?node.dataset.editorPlaceholderEn:node.dataset.editorPlaceholderJa);
+ }
+ const toggle=document.querySelector('#editor-language');toggle.textContent=editorEnglish?'日本語':'English';toggle.lang=editorEnglish?'ja':'en';toggle.setAttribute('aria-label',editorEnglish?'日本語に切り替え':'Switch to English');
+ for(const link of document.querySelectorAll('a[href^="index.html"]')){const url=new URL(link.href);url.searchParams.set('lang',editorEnglish?'en':'ja');link.href=url.href;}
+ const empty=document.querySelector('#existing option[value=""]');if(empty)empty.textContent=editorText('新しい記事を作成');
+ if(feedback.dataset.original)feedback.textContent=editorText(feedback.dataset.original);
+}
+function editorFeedback(text){feedback.dataset.original=text;feedback.textContent=editorText(text);}
+markEditorUI(document.querySelector('main'));markEditorUI(document.querySelector('#photo-fields').content);
+document.querySelector('#editor-language').addEventListener('click',()=>{editorEnglish=!editorEnglish;try{localStorage.setItem('wakate-display-language',editorEnglish?'en':'ja')}catch{}applyEditorLanguage();});
+
 const labels={field:'見学会レポート',online:'開催記録',news:'お知らせ',archive:'過去の活動'};
 let loaded=[], selected=null, sourceVersion=0, revision=0, downloadURL;
 function invalidate(){
- revision++; feedback.textContent='';
+ revision++; editorFeedback('');
  if(downloadURL)URL.revokeObjectURL(downloadURL);
  downloadURL=null;saveLink.hidden=true;saveLink.removeAttribute('href');
 }
@@ -170,9 +208,9 @@ async function listArticles(){
  const version=++sourceVersion;picker.disabled=true;invalidate();
  try{
   const page=readPage(await readSource());if(version!==sourceVersion)return;
-  loaded=page.articles;picker.replaceChildren(new Option('新しい記事を作成',''),...loaded.map(({node:a})=>new Option(a.querySelector('h2').textContent,a.dataset.id)));
+  loaded=page.articles;picker.replaceChildren(new Option(editorText('新しい記事を作成'),''),...loaded.map(({node:a})=>new Option(a.querySelector('h2').textContent,a.dataset.id)));
   selectArticle();
- }catch(e){if(version!==sourceVersion)return;loaded=[];picker.replaceChildren(new Option('新しい記事を作成',''));selectArticle();feedback.textContent=e.message;document.querySelector('#source-options').open=true;}
+ }catch(e){if(version!==sourceVersion)return;loaded=[];picker.replaceChildren(new Option(editorText('新しい記事を作成'),''));selectArticle();editorFeedback(e.message);document.querySelector('#source-options').open=true;}
  finally{if(version===sourceVersion)picker.disabled=false;}
 }
 picker.onchange=selectArticle;sourceInput.onchange=listArticles;
@@ -252,11 +290,12 @@ form.onsubmit=async e=>{
   article.append(document.createTextNode(nl+'      '));
   const result=source.slice(0,mark)+(target?'':nl+'      ')+article.outerHTML+source.slice(mark+(target?.raw.length||0));
   downloadURL=URL.createObjectURL(new Blob([result],{type:'text/html;charset=utf-8'}));saveLink.href=downloadURL;saveLink.hidden=false;
-  feedback.textContent='更新用ファイルを作成しました。記事URLは #activity/'+id+' です。';saveLink.focus();
- }catch(err){if(current===revision)feedback.textContent=err.message;}finally{button.disabled=false;}
+  editorFeedback('更新用ファイルを作成しました。記事URLは #activity/'+id+' です。');saveLink.focus();
+ }catch(err){if(current===revision)editorFeedback(err.message);}finally{button.disabled=false;}
 };
 listArticles();
 
+applyEditorLanguage();
 </script>
 </body>
 </html>

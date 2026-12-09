@@ -16,6 +16,14 @@ function cmsIcon(name) {
   return WAKATE_ICON_OPTIONS.find(icon => icon.id === name) || WAKATE_ICON_OPTIONS[0];
 }
 
+function localizedServiceURL(value) {
+  const url = value instanceof URL ? value : new URL(value, window.location.href);
+  if ([window.location.origin, 'https://jshwr-wakate.github.io', 'https://jshwr-wakate-ops.pages.dev'].includes(url.origin)) {
+    url.searchParams.set('lang', document.documentElement.dataset.uiLanguage === 'en' ? 'en' : 'ja');
+  }
+  return url.href;
+}
+
 function serviceURL(hash) {
   const formerKeys = { qa: 'qa-callout-button', posts: 'article-callout-button' };
   const configured = SERVICE_LINKS[hash] || SERVICE_LINKS[formerKeys[hash]] ||
@@ -23,24 +31,24 @@ function serviceURL(hash) {
   if (configured) {
     try {
       const url = new URL(configured);
-      if (url.protocol === 'https:') return url.href;
+      if (url.protocol === 'https:') return localizedServiceURL(url);
     } catch { /* Keep using the existing service if a replacement URL is incomplete. */ }
   }
   if (hash === 'contact' || hash.startsWith('contact/')) {
     const url = new URL('contact.html', window.location.href);
     url.searchParams.set('type', hash.split('/')[1] || 'general');
-    return url.href;
+    return localizedServiceURL(url);
   }
   const intake = /^(registration|respond)\/([-a-zA-Z0-9_]{1,100})$/.exec(hash);
   if (intake) {
     const url = new URL('registration.html', window.location.href);
     url.searchParams.set(intake[1] === 'registration' ? 'event' : 'form', intake[2]);
-    return url.href;
+    return localizedServiceURL(url);
   }
-  if (hash === 'join') return new URL('team-login.html', SERVICE_SITE).href;
+  if (hash === 'join') return localizedServiceURL(new URL('team-login.html', SERVICE_SITE));
   const url = new URL('office/', SERVICE_SITE);
   url.hash = hash;
-  return url.href;
+  return localizedServiceURL(url);
 }
 
 function serviceLink(label, hash, english) {
@@ -66,10 +74,11 @@ function showCommunity(kind) {
 }
 
 function attachEventResources(activity) {
-  if (!activity.cmsEvent && !['study-2027', 'hakodate-2027'].includes(activity.id)) return;
+  if (!activity.cmsEvent && !['study-2027', 'hakodate-2027'].includes(activity.id) && !studyEventPreset(activity.id)) return;
   const panel = element('section', 'event-resources');
   panel.id = 'event-resources';
   panel.append(element('h3', '', '参加・関係資料'));
+  if(activity.studySeries){appendStudySeriesLinks(panel);document.querySelector('.detail-copy').append(panel);return;}
   if (activity.upcoming && !activity.links?.some(link => link.registration)) {
     panel.append(serviceLink('参加受付を見る（登録不要）', 'registration/' + (activity.cmsId && !activity.baseEvent ? activity.cmsId : activity.id), 'View registration (no account required)'));
   }

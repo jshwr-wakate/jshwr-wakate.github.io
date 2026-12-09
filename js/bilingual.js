@@ -1,5 +1,161 @@
 /* Authored UI glosses only. No translation service, database write, or replacement of user text. */
 const UI_ENGLISH=Object.freeze({
+"2027年3月2日（火）17:00～19:00（日本時間）":"Tue 2 Mar 2027 \u00b7 17:00\u201319:00 JST",
+"2027年5月18日（火）17:00～19:00（日本時間）":"Tue 18 May 2027 \u00b7 17:00\u201319:00 JST",
+"2027年8月24日（火）17:00～19:00（日本時間）":"Tue 24 Aug 2027 \u00b7 17:00\u201319:00 JST",
+"この勉強会に申し込む":"Register for this session",
+
+"開催日程確定":"Dates confirmed",
+"Slack案内":"Slack community",
+"コミュニティ":"Community",
+"函館・道南（候補）":"Hakodate and southern Hokkaido (proposed)",
+"過去の活動":"Past activities",
+"北海道・東京・つくば":"Hokkaido, Tokyo and Tsukuba",
+"長崎・島原／諫早":"Nagasaki: Shimabara and Isahaya",
+"京都・オンライン":"Kyoto and online",
+"千葉・印旛沼":"Lake Inba, Chiba",
+"2027年3月2日・5月18日・8月24日":"2 March, 18 May and 24 August 2027",
+"日程案":"Proposed date",
+"30人":"30 people",
+"定員案":"Proposed capacity",
+"5班":"5 groups",
+"分野混合":"Mixed disciplines",
+"函館地方気象台":"Hakodate Local Meteorological Office",
+"気象観測・防災情報":"Weather observation and disaster information",
+"道南農業試験場":"Donan Agricultural Experiment Station",
+"作物・土壌・水分":"Crops, soil and water",
+"亀田川の治水施設":"Flood management facilities on the Kameda River",
+"河川・施設管理":"River and facility management",
+"集合":"Meet up",
+"函館駅":"Hakodate Station",
+"午前〜午後":"Morning to afternoon",
+"共通見学":"Joint field visits",
+"大型バスで3か所":"Three destinations by coach",
+"討議・共有":"Discussion and sharing",
+"サン・リフレ函館":"Sun Refre Hakodate",
+"日程・訪問先は未確定です。参加費・旅費支援は未定、受付状況は下の参加案内でご確認ください。":"Dates and destinations are not yet confirmed. Fees and travel support are also to be confirmed. See the participation information below for registration status.",
+"公式活動報告を読む":"Read the official activity report",
+"自己紹介・研究室紹介から、交流へ。":"Connecting through personal and laboratory introductions.",
+"自己紹介と対話の2時間。":"Two hours of introductions and discussion.",
+"3月は農学、5月は気象、8月は治水。":"Agriculture in March, meteorology in May, flood management in August.",
+"近況も、質問も、次のアイデアも。":"Share updates, questions and your next ideas.",
+"現地見学と研究交流の記録。":"Field visits and research exchange.",
+"雲仙普賢岳の防災と、諫早湾干拓。":"Disaster prevention at Mount Unzen and the Isahaya Bay reclamation area.",
+"研究発表、博士論文、キャリア交流。":"Research presentations, doctoral talks and career exchange.",
+"排水機場と湖沼をめぐる見学会。":"A field visit to pumping stations and lakes.",
+"若手会":"Young Researchers Group",
+"オンライン":"Online",
+"港・企画":"Harbor and planning",
+"雨":"Rain",
+"雲":"Cloud",
+"雪":"Snow",
+"太陽":"Sun",
+"川":"River",
+"ダム":"Dam",
+"田んぼ":"Rice fields",
+"しずく":"Water drop",
+"森":"Forest",
+"水位・観測":"Water level monitoring",
+"気温":"Air temperature",
+"観察":"Observation",
+"地図":"Map",
+"バス":"Bus",
+"まち歩き":"Town walk",
+"山・流域":"Mountains and watersheds",
+"学び":"Learning",
+"パソコン":"Computer",
+"話そう":"Conversation",
+"発表":"Presentation",
+"いっしょに":"Collaboration",
+"会合":"Meeting",
+"活動記録":"Activity records",
+"アイデア":"Ideas",
+"つながる":"Connections",
+"通年ロゴ":"Year-round logo",
+"岐阜2026 見学会":"Gifu field visit 2026",
+"オンライン交流":"Online exchange",
+"函館2027・企画用":"Hakodate 2027 planning",
+"オンラインで対話":"Online dialogue",
+"研究ノートと図":"Research notes and diagrams",
+"地図と現場観測":"Maps and field observations",
+"つながる矢印":"Connecting arrow",
+"次につなぐループ":"Continuing loop",
+"流れの区切り線":"Flow divider",
+"見出しのふきだし":"Heading bubble",
+"水辺の背景パターン":"Waterside background pattern",
+"岐阜・周辺地域":"Gifu and surrounding areas",
+"2027年8月31日案":"Proposed: 31 Aug 2027",
+"2027年3月・5月・8月":"March, May and August 2027",
+"岐阜見学会をともにつくった若手会メンバー":"Members who helped organize the Gifu field visit",
+"活動記事":"Activity reports",
+"本文へスキップ":"Skip to main content",
+"水文・水資源をめぐる研究と交流":"Research and exchange in hydrology and water resources",
+"水文・水資源学会 若手会":"JSHWR Young Researchers Group",
+"2026.09.13 / 岐阜現地見学会":"13 Sep 2026 / Gifu field visit",
+"開催記録 / 2026.11.27":"MEETING / 27 Nov 2026",
+"若手会では、世代ごとのメンバーが活動をつなぎ、交流を重ねてきました。ここでは、その歩みの一部をご紹介します。":"Successive generations of members have sustained our activities and connections. Here are some highlights from that history.",
+"表示順":"Sort by",
+"おすすめ順":"Recommended",
+"新しい順":"Newest first",
+"古い順":"Oldest first",
+"活動が見つかりませんでした":"No matching activities",
+"キーワードや活動の種類を変えてお試しください。":"Try another keyword or activity category.",
+"メンバーからの活動記事":"Reports from members",
+"記事一覧をひらく":"Browse all reports",
+"写真をもっと見る":"More photos",
+"活動とお知らせ":"Activities and news",
+"新しい活動とお知らせ":"Latest activities and news",
+"お知らせ・Slack":"News and Slack",
+"過去の活動記録":"Past activity records",
+"この端末に保存した活動":"Activities saved on this device",
+"この端末に保存しました":"Saved on this device",
+"保存を解除しました":"Removed from saved activities",
+"この活動のリンクをコピーしました":"Activity link copied",
+"アドレスバーのリンクをコピーしてください":"Please copy the link from your address bar.",
+"前の記事へ":"Previous activity",
+"開催記録":"Meeting report",
+"見学会レポート":"Field report",
+"日時未定":"Date to be confirmed",
+"カレンダーファイル":"Calendar file",
+"研究の話から、つながろう。":"Connect through research.",
+"他大学の修士・博士学生の方も、まずは活動を見て、気になることを相談してください。":"Master’s and doctoral students from other universities are welcome to explore our activities and ask about joining.",
+"現場での活動を知る":"Explore field activities",
+"若手会の1年を見る":"See our annual activities",
+"何を、誰と、どう続ける？":"What we do, who joins, and how it works",
+"現地見学・勉強会・対話が活動の柱":"Field visits, study sessions and dialogue",
+"研究者・技術者・学生が所属を越えて":"Researchers, engineers and students across institutions",
+"学会の研究グループ活動支援":"Society research group funding",
+"参加費・交通宿泊費・旅費支援":"Fees, travel, accommodation and support",
+"最初の、気になること。":"Questions before you join",
+"土木・農学・気象など、異なる研究背景から学び合う活動です。ご自身の関心や、知りたい内容を添えてご相談ください。":"We learn from one another across civil engineering, agriculture, meteorology and other fields. Tell us about your interests or what you would like to learn.",
+"参加条件・費用を相談する":"Ask about eligibility and costs",
+"分野別の勉強会":"Cross-disciplinary study sessions",
+"活動記事・これまでの取り組み":"Activity reports and past projects",
+"過去の記録は、世代ごとのメンバーがつないできた活動の歩みです。開催記録や当時の報告をもとにご紹介します。":"These records introduce activities carried forward by successive generations, drawing on meeting records and reports from the time.",
+"投稿型の記事・返信を見る":"View member posts and replies",
+"分野を越えた研究交流の場":"Research exchange across disciplines",
+"現地見学":"Field visits",
+"施設と観測の現場へ":"Visit facilities and observation sites",
+"実際の施設や地域を訪れ、治水・利水・観測の取り組みを学びます。":"Visit facilities and communities to learn about flood management, water use and monitoring.",
+"研究交流":"Research exchange",
+"背景から話し合う":"Understand different perspectives",
+"日々の対話":"Ongoing conversations",
+"所属を越えて相談する":"Talk across institutions",
+"大学や企業、地域の垣根を越えて、気軽に研究や活動の話ができる関係を育みます。":"Build connections for discussing research and activities across universities, companies and regions.",
+"次の出会いと学びへ、またつながっていく。 ↺":"Keep connecting, meeting and learning. ↺",
+"活動に使える、若手会の素材。":"Designs for your group activities",
+"ロゴ・30のアイコン・イラストと飾り。":"Logos, 30 icons, illustrations and decorative elements.",
+"素材ダウンロードへ":"Browse design materials",
+"函館での現地活動は企画段階で、開催日時・訪問先は未確定です。参加受付はイベントの案内でご確認ください。":"The Hakodate field visit is being planned. Dates and destinations are not yet confirmed. Check the event page for registration details.",
+"所属も、専門も、さまざま。活動をともにつくるメンバーを紹介します。":"Meet the people shaping our activities across institutions and disciplines.",
+"資料にも、次の活動にも。":"Designs for your next activity",
+"42種類のロゴ・アイコン・イラスト・飾り。ひとつずつ確認して、用途に合わせて使えます。":"Explore 42 logos, icons, illustrations and decorative elements for your materials and activities.",
+"利用メモを読む":"Read usage notes",
+"利用メモを確認する":"Read usage notes",
+"一致する素材がありません。":"No matching designs.",
+"本プロジェクト用に制作したベクター図形":"Vector artwork created for this project",
+"プレビューは小さな画像です。保存するPNGは縦横比を保ち、長辺が表示サイズになります。":"The preview is a small image. Downloaded PNGs keep their aspect ratio, with the stated size as the longer edge.",
+"水文・水資源学会 公式":"JSHWR official website",
 '質問と対話':'Q&A & discussion','Q&A・質問と対話':'Q&A & discussion','以前の閲覧権限':'Legacy viewing access','以前の閲覧権限を維持':'Keep legacy viewing access',
 '保存済みの回答を確認':'Check my saved response','保存済みの回答を確認しました':'Saved response found','関係者向け資料を確認':'Restricted resources','資料の閲覧には、サインインと閲覧許可が必要です。':'Sign in with an account authorized to view these resources.','この受付は、許可されたアカウントで利用できます。':'This form is available to authorized accounts.',
 'はじめての方へ戻る':'Back to the introduction','参加相談を保存する':'Save participation inquiry','お名前（任意）':'Name · Optional','大学・所属（任意）':'University or affiliation · Optional','学年・年次（任意）':'Year of study · Optional','現在の立場（任意）':'Current role · Optional','相談したいこと・参加への関心':'Your question or interest in joining','承認希望を保存する':'Request site access','ログイン・承認状況を確認する':'Sign-in & site access','自分の登録情報を確認する':'View your profile','この活動の受付一覧':'Forms & polls for this event','活動の案内に戻る':'Back to event details','もう一度回答する':'Respond again','オンライン勉強会の案内へ':'View study sessions','見学会のレポートを読む':'Read the field report','16枚のアルバムを見る':'View all 16 photos','Slackに参加する':'Join the Slack conversation','若手会について':'About','活動・記事':'Activities','写真':'Photos','若手会へ連絡':'Contact',
@@ -61,6 +217,9 @@ const UI_ENGLISH=Object.freeze({
 "公開の回答ページを開く":"View public response page"
 });
 const SEED_ENGLISH=Object.freeze({
+"study-a-2027":["Group A · Agriculture (agricultural water management) online study session", "Join us online on Tue 2 Mar 2027 from 17:00 to 19:00 JST for research presentations and discussion on agriculture (agricultural water management). Register from this event page; the Zoom link is shown on your registration receipt."],
+"study-b-2027":["Group B · Meteorology online study session", "Join us online on Tue 18 May 2027 from 17:00 to 19:00 JST for research presentations and discussion on meteorology. Register from this event page; the Zoom link is shown on your registration receipt. After the presentations, we will introduce the proposed Hakodate field visit for a further 30–60 minutes, ending between 19:30 and 20:00 JST."],
+"study-c-2027":["Group C · Flood management online study session", "Join us online on Tue 24 Aug 2027 from 17:00 to 19:00 JST for research presentations and discussion on flood management. Register from this event page; the Zoom link is shown on your registration receipt."],
 'gifu-2026':['Water in the field: Gifu 2026','The groups explored life in settlements protected by ring levees, how river water is diverted for irrigation and hydropower, and water-level monitoring along the Nagara River. They met afterwards to compare photos and observations.'],
 'online-2026-05-15':['Online study session 1 · 15 May 2026','Nine people from Kyoto University, Tohoku University, Gifu University and Toyama Prefectural University met online to introduce their laboratories and research interests.'],
 'online-2026-05-21':['Online study session 2 · 21 May 2026','Nine people introduced their laboratories and research interests. They came from Kyoto University, Tohoku University, Gifu University, Kyushu University, the National Institute of Information and Communications Technology (NICT) and Chiba University.'],
@@ -73,7 +232,8 @@ const SEED_ENGLISH=Object.freeze({
 'archive-2021':['Learning together online, 2020–2021','Earlier members sustained research presentations, doctoral talks and career exchange across regions.'],
 'archive-2019':['Flood control and water use at Lake Inba','A 2019 field visit and research discussion by earlier members around Lake Inba, Chiba.']
 });
-function seedEnglish(a,summary=false){const pair=!a.cmsId&&!a.revised&&SEED_ENGLISH[a.id];return pair?`<p class="seed-en${summary?' summary':''}" lang="en">${esc(pair[summary?1:0])}</p>`:'';}
+function seedEnglish(a,summary=false){if(isUnchangedStudySession(a))return '';const pair=hasSeedEnglish(a)&&SEED_ENGLISH[a.id];return pair?`<p class="seed-en${summary?' summary':''}" lang="en">${esc(pair[summary?1:0])}</p>`:'';}
+function uiTranslationAttributes(value){const en=uiEnglishText(value);return en?' data-ui-en="'+esc(en)+'"':'';}
 function uiEnglishText(jp){const raw=String(jp).trim();return UI_ENGLISH[raw]||UI_ENGLISH[raw.replace(/^[←＋+\s]+|[↗→↓＋×\s]+$/g,'')]||'';}
 function markOriginalText(node){
  for(const child of [...node.childNodes]){
@@ -81,23 +241,30 @@ function markOriginalText(node){
   else if(child.nodeType===1&&!child.matches('input,textarea,select,option,svg,img,.ui-en,.ui-jp,[lang=en],.english-note,.seed-en,[data-user-content]'))markOriginalText(child);
  }
 }
-function appendEnglish(node,en){if(!en||node.querySelector(':scope > .ui-en'))return;markOriginalText(node);node.dataset.uiTranslated='true';const small=document.createElement('small');small.className='ui-en';small.lang='en';small.textContent=en;const input=node.querySelector(':scope > input,:scope > textarea,:scope > select');const arrow=[...node.children].find(el=>!el.classList.contains('ui-jp')&&/^[\s↗→←↓＋+]+$/.test(el.textContent));node.insertBefore(small,input||arrow||null);}
+function appendEnglish(node,en){if(node.matches('option,title'))return;if(!en||node.querySelector(':scope > .ui-en'))return;markOriginalText(node);node.dataset.uiTranslated='true';const small=document.createElement('small');small.className='ui-en';small.lang='en';small.textContent=en;const input=node.querySelector(':scope > input,:scope > textarea,:scope > select');const arrow=[...node.children].find(el=>!el.classList.contains('ui-jp')&&/^[\s↗→←↓＋+]+$/.test(el.textContent));node.insertBefore(small,input||arrow||null);}
 function englishError(error){if(error?.status===429)return 'Too many attempts. Please wait before trying again.';if(error?.scope==='public_participation'&&[401,403].includes(error?.status))return 'Please reopen this form and try again. No sign-in is required for public forms.';if(error?.status===401)return 'Please sign in to continue.';if(error?.status===403)return 'This action requires approved site access or organizer permission. You can contact us before approval.';if(error?.status===409)return 'This item has changed or closed. Check its current status before retrying.';if(error?.status===422||error?.status===400)return 'Please check the marked fields and try again.';if(/確認でき|通信|保存結果/.test(error?.message||''))return 'We could not confirm the result. Keep your input and check your saved history before retrying.';return 'Please check the message above and try again.';}
 function appendEnglishError(node,error){const en=document.createElement('small');en.className='ui-en';en.lang='en';en.textContent=englishError(error);node.append(en);node.classList.add('translated-error');return node;}
 function uiEnglishParagraph(text){const p=document.createElement('p');p.className='english-note';p.lang='en';p.textContent=text;return p;}
-// Only finite, authored control/status labels are annotated. User bodies, values, names, options and headings are never searched or replaced.
-function annotateEnglishUI(root=document){const selector='[data-ui-en],button,a.primary-link,a.admin-action,.nav a,.nav button,label,.admin-state,.inquiry-status,.row-status,.upcoming-status,.listing-group > h4,#upcoming-title,.section-heading h2,.detail-next > h3,.detail-crosslinks button,.activity-browser > summary,.annual-cycle b,#detail-type,#event-resources > h3';const nodes=[];if(root.matches?.(selector))nodes.push(root);nodes.push(...root.querySelectorAll(selector));for(const node of nodes){if(node.closest('[data-language-control],[data-user-content],.post-body,.post-reply,.inquiry-message,.part-answer-summary')||node.classList.contains('answer-choice')||node.querySelector(':scope > .ui-en'))continue;const direct=[...node.childNodes].filter(n=>n.nodeType===3).map(n=>n.textContent).join('').trim();const en=node.dataset.uiEn||uiEnglishText(direct);if(en)appendEnglish(node,en);}}
+// Translate only explicitly marked content and finite authored UI labels. User input values and member-written bodies are preserved.
+function annotateEnglishUI(root=document){const selector='[data-ui-en],button,a.primary-link,a.admin-action,.nav a,.nav button,label,.admin-state,.inquiry-status,.row-status,.upcoming-status,.listing-group > h4,#upcoming-title,.section-heading h2,.detail-next > h3,.detail-crosslinks button,.activity-browser > summary,.annual-cycle b,#detail-type,#event-resources > h3,#info-title,#grid-title,#toast,.material-card h4,.materials-heading h3,.materials-heading p,.material-notes summary,.material-provenance,.material-large-preview + h3,.materials-actions a,.material-empty p,.admin-note';const nodes=[];if(root.matches?.(selector))nodes.push(root);nodes.push(...root.querySelectorAll(selector));for(const node of nodes){if(node.closest('[data-language-control],[data-user-content],.post-body,.post-reply,.inquiry-message,.part-answer-summary')||node.matches('option,title')||node.classList.contains('answer-choice')||node.querySelector(':scope > .ui-en'))continue;const direct=[...node.childNodes].filter(n=>n.nodeType===3).map(n=>n.textContent).join('').trim();const en=node.dataset.uiEn||uiEnglishText(direct);if(en)appendEnglish(node,en);}}
 const LANGUAGE_KEY='wakate-display-language';
 function selectedLanguage(){try{return localStorage.getItem(LANGUAGE_KEY)==='en'?'en':'ja';}catch{return 'ja';}}
 function setDisplayLanguage(value,persist=true){
- const lang=value==='en'?'en':'ja';document.documentElement.dataset.uiLanguage=lang;document.documentElement.lang=lang;
+ const lang=value==='en'?'en':'ja';document.documentElement.dataset.uiLanguage=lang;document.documentElement.lang=lang;if(document.body)document.body.lang=lang;
  if(persist)try{localStorage.setItem(LANGUAGE_KEY,lang);}catch{}
  for(const button of document.querySelectorAll('[data-language-toggle]')){button.textContent=lang==='ja'?'EN':'JP';button.lang=lang==='ja'?'en':'ja';button.setAttribute('aria-label',lang==='ja'?'Switch to English':'日本語に切り替え');button.setAttribute('aria-pressed',String(lang==='en'));button.title=lang==='ja'?'English':'日本語';}
  for(const button of document.querySelectorAll('[data-set-language]'))button.setAttribute('aria-pressed',String(button.dataset.setLanguage===lang));
  syncResponseLabels(lang);
  // Display changes only: keep the current hash, input nodes, values and unsaved state.
 }
+function uiElement(tag,className,jp,en=uiEnglishText(jp||"")){return setUiText(element(tag,className),jp||"",en);}
+function setUiText(node,jp,en){node.textContent=jp;if(en)node.dataset.uiEn=en;else delete node.dataset.uiEn;return node;}
+function syncAuthoredAttributes(lang=document.documentElement.dataset.uiLanguage){
+ for(const [suffix,attribute]of[['Placeholder','placeholder'],['Aria','aria-label'],['Title','title'],['Alt','alt']])for(const node of document.querySelectorAll('[data-ui-'+suffix.toLowerCase()+'-en]')){const en=node.dataset['ui'+suffix+'En'];const key='ui'+suffix+'Ja';if(node.dataset[key]===undefined)node.dataset[key]=node.getAttribute(attribute)||'';const value=lang==='en'?en:node.dataset[key];if(node.getAttribute(attribute)!==value)node.setAttribute(attribute,value);}
+ for(const node of document.querySelectorAll('option[data-ui-en],title[data-ui-en]')){if(node.dataset.uiJa===undefined)node.dataset.uiJa=node.textContent;const value=lang==='en'?node.dataset.uiEn:node.dataset.uiJa;if(node.textContent!==value)node.textContent=value;}
+}
 function syncResponseLabels(lang=document.documentElement.dataset.uiLanguage){
+ syncAuthoredAttributes(lang);
  if(typeof syncInquiryOptions==='function')syncInquiryOptions(lang);
  for(const control of document.querySelectorAll('.part-input-table input[aria-label],.part-quick button[aria-label]')){const jp=control.dataset.uiAriaJa||control.getAttribute('aria-label');if(!jp)continue;control.dataset.uiAriaJa=jp;control.setAttribute('aria-label',lang==='en'?jp.replace(/参加できる/g,'Available').replace(/調整できる/g,'Maybe').replace(/難しい/g,'Unavailable'):jp);}
 }
@@ -105,7 +272,7 @@ function ensureLanguageControls(){
  for(const header of document.querySelectorAll('.dialog-header,.part-dialog-head,.admin-head,.icon-dialog-head')){if(header.querySelector('[data-language-toggle]'))continue;const button=document.createElement('button');button.type='button';button.className='language-toggle dialog-language';button.setAttribute('data-language-control','');button.setAttribute('data-language-toggle','');const en=document.documentElement.dataset.uiLanguage==='en';button.textContent=en?'JP':'EN';button.lang=en?'ja':'en';button.setAttribute('aria-label',en?'日本語に切り替え':'Switch to English');button.setAttribute('aria-pressed',String(en));const close=header.querySelector('.close-button');header.insertBefore(button,close||null);}
 }
 function startBilingualUI(){
- setDisplayLanguage(selectedLanguage(),false);ensureLanguageControls();annotateEnglishUI();
+ setDisplayLanguage(new URLSearchParams(location.search).get('lang')||selectedLanguage(),false);ensureLanguageControls();annotateEnglishUI();
  document.addEventListener('click',event=>{const toggle=event.target.closest('[data-language-toggle]');const choice=event.target.closest('[data-set-language]');if(toggle)setDisplayLanguage(document.documentElement.dataset.uiLanguage==='en'?'ja':'en');else if(choice)setDisplayLanguage(choice.dataset.setLanguage);});
  let queued=false;const observer=new MutationObserver(()=>{if(queued)return;queued=true;requestAnimationFrame(()=>{queued=false;ensureLanguageControls();annotateEnglishUI();syncResponseLabels();});});observer.observe(document.body,{childList:true,subtree:true});
 }
