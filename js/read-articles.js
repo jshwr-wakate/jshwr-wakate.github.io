@@ -7,6 +7,7 @@ function readActivity(article) {
     src: image.getAttribute('src'),
     alt: image.alt,
     place: image.dataset.place || '',
+    placeEn: image.dataset.placeEn || '',
     gallery: (image.dataset.gallery ?? article.dataset.gallery) === 'true',
     ...(image.dataset.en ? { altEn: image.dataset.en } : {})
   }));
