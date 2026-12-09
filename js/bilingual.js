@@ -255,7 +255,7 @@ function selectedLanguage(){try{return localStorage.getItem(LANGUAGE_KEY)==='en'
 function setDisplayLanguage(value,persist=true){
  const lang=value==='en'?'en':'ja';document.documentElement.dataset.uiLanguage=lang;document.documentElement.lang=lang;if(document.body)document.body.lang=lang;
  if(persist)try{localStorage.setItem(LANGUAGE_KEY,lang);}catch{}
- for(const button of document.querySelectorAll('[data-language-toggle]')){button.textContent=lang==='ja'?'EN':'JP';button.lang=lang==='ja'?'en':'ja';button.setAttribute('aria-label',lang==='ja'?'Switch to English':'日本語に切り替え');button.setAttribute('aria-pressed',String(lang==='en'));button.title=lang==='ja'?'English':'日本語';}
+ for(const button of document.querySelectorAll('[data-language-toggle]')){button.textContent=lang==='ja'?'EN':'JP';button.lang=lang==='ja'?'en':'ja';button.setAttribute('aria-label',lang==='ja'?'Switch to English':'Switch to Japanese');button.setAttribute('aria-pressed',String(lang==='en'));button.title=lang==='ja'?'English':'日本語';}
  for(const button of document.querySelectorAll('[data-set-language]'))button.setAttribute('aria-pressed',String(button.dataset.setLanguage===lang));
  syncResponseLabels(lang);
  // Display changes only: keep the current hash, input nodes, values and unsaved state.
@@ -283,7 +283,7 @@ function syncResponseLabels(lang=document.documentElement.dataset.uiLanguage){
  for(const control of document.querySelectorAll('.part-input-table input[aria-label],.part-quick button[aria-label]')){const jp=control.dataset.uiAriaJa||control.getAttribute('aria-label');if(!jp)continue;control.dataset.uiAriaJa=jp;control.setAttribute('aria-label',lang==='en'?jp.replace(/参加できる/g,'Available').replace(/調整できる/g,'Maybe').replace(/難しい/g,'Unavailable'):jp);}
 }
 function ensureLanguageControls(){
- for(const header of document.querySelectorAll('.dialog-header,.part-dialog-head,.admin-head,.icon-dialog-head')){if(header.querySelector('[data-language-toggle]'))continue;const button=document.createElement('button');button.type='button';button.className='language-toggle dialog-language';button.setAttribute('data-language-control','');button.setAttribute('data-language-toggle','');const en=document.documentElement.dataset.uiLanguage==='en';button.textContent=en?'JP':'EN';button.lang=en?'ja':'en';button.setAttribute('aria-label',en?'日本語に切り替え':'Switch to English');button.setAttribute('aria-pressed',String(en));const close=header.querySelector('.close-button');header.insertBefore(button,close||null);}
+ for(const header of document.querySelectorAll('.dialog-header,.part-dialog-head,.admin-head,.icon-dialog-head')){if(header.querySelector('[data-language-toggle]'))continue;const button=document.createElement('button');button.type='button';button.className='language-toggle dialog-language';button.setAttribute('data-language-control','');button.setAttribute('data-language-toggle','');const en=document.documentElement.dataset.uiLanguage==='en';button.textContent=en?'JP':'EN';button.lang=en?'ja':'en';button.setAttribute('aria-label',en?'Switch to Japanese':'Switch to English');button.setAttribute('aria-pressed',String(en));const close=header.querySelector('.close-button');header.insertBefore(button,close||null);}
 }
 function startBilingualUI(){
  setDisplayLanguage(new URLSearchParams(location.search).get('lang')||selectedLanguage(),false);ensureLanguageControls();annotateEnglishUI();
