@@ -80,7 +80,8 @@ function applyPublishedActivity(entry) {
     const src = publishedMedia(image.url);
     if (!src) return [];
     const prior = original?.photos?.find(photo => photo.src === src);
-    return [{src, alt:image.caption || entry.title, place:prior?.place || entry.location || '',
+    const alt=image.caption || entry.title,place=prior?.place || entry.location || '';
+    return [{src, alt, place, altEn:uiEnglishText(alt)||(prior?.alt===alt?prior.altEn:''), placeEn:uiEnglishText(place)||(prior?.place===place?prior.placeEn:''),
       gallery:!image.activityId && (Array.isArray(entry.galleryImageIds)
         ? entry.galleryImageIds.includes(image.id)
         : (prior?.gallery ?? entry.category === 'field'))}];
@@ -108,13 +109,16 @@ function applyPublishedActivity(entry) {
     const title = card.querySelector('h3');
     title.removeAttribute('data-ui-en');
     title.replaceChildren(document.createTextNode(activity.title + ' '), element('span','','↗'));
+    if(uiEnglishText(activity.title))title.dataset.uiEn=uiEnglishText(activity.title);
     const meta=card.querySelector('small'); meta.removeAttribute('data-ui-en');
     meta.textContent=dateLabel(activity);
+    if(uiEnglishText(dateLabel(activity)))meta.dataset.uiEn=uiEnglishText(dateLabel(activity));
     setHighlightSymbol(card, activity);
   }
   if (id === 'gifu-2026') {
     const title=document.getElementById('home-title'); title.removeAttribute('data-ui-en');
     title.replaceChildren(document.createTextNode(activity.title+' '),element('span','','↗'));
+    if(uiEnglishText(activity.title))title.dataset.uiEn=uiEnglishText(activity.title);
     document.querySelector('.opening-bottom small').textContent=dateLabel(activity);
   }
 }
