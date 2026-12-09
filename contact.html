@@ -29,7 +29,7 @@ function language(english){
  for(const node of document.querySelectorAll('[data-en]')){
   node.dataset.ja??=node.textContent; node.textContent=en?node.dataset.en:node.dataset.ja;
  }
- const toggle=document.querySelector('#language');toggle.textContent=en?'日本語':'English';toggle.lang=en?'ja':'en';toggle.setAttribute('aria-label',en?'日本語に切り替え':'Switch to English');
+ const toggle=document.querySelector('#language');toggle.textContent=en?'日本語':'English';toggle.lang=en?'ja':'en';toggle.setAttribute('aria-label',en?'Switch to Japanese':'Switch to English');
  showFeedback(feedbackKind,feedbackDetail,feedbackStatus);
  for(const link of document.querySelectorAll('[data-public-home]')){const url=new URL(link.href);url.searchParams.set('lang',en?'en':'ja');link.href=url.href;}
  if(receipt)document.querySelector('#receipt').textContent=(en?'Reference: ':'受付番号：')+receipt;
