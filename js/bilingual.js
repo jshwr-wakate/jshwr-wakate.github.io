@@ -27,6 +27,7 @@ const UI_ENGLISH=Object.freeze({
 "道南農業試験場":"Donan Agricultural Experiment Station",
 "作物・土壌・水分":"Crops, soil and water",
 "亀田川の治水施設":"Flood management facilities on the Kameda River",
+"亀田川の治水施設（流域治水の公式情報）":"Kameda River flood management — official basin information",
 "河川・施設管理":"River and facility management",
 "集合":"Meet up",
 "函館駅":"Hakodate Station",
