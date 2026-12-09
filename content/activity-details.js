@@ -121,6 +121,14 @@ const activityDetails = {
       ]
     }
   },
+  "archive-2025": {
+    "visual": "2025",
+    "visualLabel": "OFFICIAL REPORT",
+    "visualText": "合同勉強会と秋田での現地見学。",
+    "source": "https://www.jstage.jst.go.jp/article/jjshwr/39/2/39_39.181/_article/-char/ja/",
+    "sourceLabel": "公式活動報告を読む",
+    "sourceNote": "池本敦哉ほか「水文・水資源学会若手会：2025年度の活動報告」（水文・水資源学会誌39巻2号、181–185頁、2026年掲載）をもとに紹介しています。対象は2025年度の活動です。"
+  },
   "archive-2024": {
     "visual": "2024",
     "visualLabel": "OFFICIAL REPORT",
