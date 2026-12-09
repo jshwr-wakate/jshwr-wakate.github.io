@@ -82,6 +82,11 @@ function attachEventResources(activity) {
   if (activity.upcoming && !activity.links?.some(link => link.registration)) {
     panel.append(serviceLink('参加受付を見る（登録不要）', 'registration/' + (activity.cmsId && !activity.baseEvent ? activity.cmsId : activity.id), 'View registration (no account required)'));
   }
-  panel.append(serviceLink('会員向け資料を開く（会員サイト）', 'activity/' + activity.id, 'Resources (member site)'));
+  if (activity.id === 'study-2027' || studyEventPreset(activity.id)) {
+    const note = element('p', '', 'Zoom参加先は、参加申込の完了画面に表示されます。運営メンバー登録は不要です。');
+    note.dataset.uiEn = 'The Zoom link appears after registration. You do not need an organizer account.';
+    panel.append(note);
+  }
+  panel.append(serviceLink('運営用の関係資料（ログインが必要）', 'activity/' + activity.id, 'Organizer resources (sign-in required)'));
   document.querySelector('.detail-copy').append(panel);
 }
