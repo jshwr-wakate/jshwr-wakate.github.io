@@ -37,7 +37,7 @@
     button:disabled { opacity: .65 }
     input[type=checkbox] { accent-color: #c82f3f }
   </style>
-</head>
+<script src="js/form-language.js?v=20261210-en" defer></script></head>
 <body>
 <main>
   <div class="actions" style="justify-content:space-between"><a href="index.html#manage" data-editor-back>運営管理へ戻る</a><button type="button" id="editor-language" lang="en" aria-label="Switch to English">English</button></div>
@@ -99,6 +99,7 @@
     <button type="button" data-remove>この写真欄を削除</button>
   </fieldset>
 </template>
+<script src="content/english-articles.js?v=20261210-en"></script>
 <script>
 'use strict';
 const form=document.querySelector('#editor'), picker=document.querySelector('#existing'), sourceInput=document.querySelector('#source');
@@ -112,6 +113,7 @@ try { editorEnglish=editorRequestedLanguage==='en'||editorRequestedLanguage!=='j
 function editorText(text){
  if(!editorEnglish)return text;
  if(editorTranslations[text])return editorTranslations[text];
+ if(typeof ARTICLE_ENGLISH!=='undefined'&&ARTICLE_ENGLISH[text])return ARTICLE_ENGLISH[text];
  const match=String(text).match(/^更新用ファイルを作成しました。記事URLは #activity\/(.+) です。$/);
  return match?'Update file created. The article URL is #activity/'+match[1]+'.':text;
 }
@@ -134,7 +136,8 @@ function applyEditorLanguage(){
   for(const node of root.querySelectorAll('[data-editor-placeholder-en]'))node.setAttribute('placeholder',editorEnglish?node.dataset.editorPlaceholderEn:node.dataset.editorPlaceholderJa);
  }
  const toggle=document.querySelector('#editor-language');toggle.textContent=editorEnglish?'日本語':'English';toggle.lang=editorEnglish?'ja':'en';toggle.setAttribute('aria-label',editorEnglish?'日本語に切り替え':'Switch to English');
- for(const link of document.querySelectorAll('a[href^="index.html"]')){const url=new URL(link.href);url.searchParams.set('lang',editorEnglish?'en':'ja');link.href=url.href;}
+ for(const link of document.querySelectorAll('a[href]')){const url=new URL(link.href,document.baseURI);if(url.origin!==location.origin||!url.pathname.endsWith('/index.html'))continue;url.searchParams.set('lang',editorEnglish?'en':'ja');link.href=url.href;}
+ for(const option of picker.options){if(option.dataset.sourceTitle)option.textContent=editorText(option.dataset.sourceTitle);}
  const empty=document.querySelector('#existing option[value=""]');if(empty)empty.textContent=editorText('新しい記事を作成');
  if(feedback.dataset.original)feedback.textContent=editorText(feedback.dataset.original);
 }
@@ -208,7 +211,7 @@ async function listArticles(){
  const version=++sourceVersion;picker.disabled=true;invalidate();
  try{
   const page=readPage(await readSource());if(version!==sourceVersion)return;
-  loaded=page.articles;picker.replaceChildren(new Option(editorText('新しい記事を作成'),''),...loaded.map(({node:a})=>new Option(a.querySelector('h2').textContent,a.dataset.id)));
+  loaded=page.articles;picker.replaceChildren(new Option(editorText('新しい記事を作成'),''),...loaded.map(({node:a})=>{const title=a.querySelector('h2').textContent,option=new Option(editorText(title),a.dataset.id);option.dataset.sourceTitle=title;return option;}));
   selectArticle();
  }catch(e){if(version!==sourceVersion)return;loaded=[];picker.replaceChildren(new Option(editorText('新しい記事を作成'),''));selectArticle();editorFeedback(e.message);document.querySelector('#source-options').open=true;}
  finally{if(version===sourceVersion)picker.disabled=false;}
