@@ -8,7 +8,7 @@ label,legend{font-weight:600}label{display:block;margin:.8rem 0}input,select,tex
 button,.choice{font:inherit;font-weight:600;border:1px solid #8a8284;border-radius:.45rem;padding:.55rem .95rem;background:white;color:#292627;cursor:pointer}.primary{background:#c82f3f;border-color:#c82f3f;color:white}.choice{display:block;margin:.65rem 0}.actions{justify-content:flex-start}button:disabled{opacity:.6}
 fieldset{border:1px solid #dedbda;border-radius:.4rem;margin:1rem 0;padding:.6rem .8rem}fieldset label{display:inline-flex;gap:.25rem;align-items:center;margin:.3rem .8rem .3rem 0}input[type=radio]{width:auto}summary{cursor:pointer;font-weight:650}code{display:block;overflow-wrap:anywhere;user-select:all}small{color:#5e595b}#status:not(:empty),.error:not(:empty){padding:.7rem 0}*:focus-visible{outline:3px solid #a91d33;outline-offset:2px}[hidden]{display:none!important}
 button:not(.primary):not(:disabled):hover,.choice:hover{background:#f5f3f2}.primary:not(:disabled):hover{background:#a72032;border-color:#a72032}input[type=radio]{accent-color:#c82f3f}
-</style></head>
+</style><script src="js/form-language.js?v=20261210-en" defer></script></head>
 <body><main><nav><a href="./" data-public-home data-en="Back to the group website">若手会のホームへ戻る</a><button type="button" id="language">English</button></nav>
 <h1 data-en="Event registration">イベント参加受付</h1>
 <p data-en="You can register or respond to a date poll without an account.">アカウントを作らずに、参加申込や日程調整の回答ができます。</p>
@@ -66,12 +66,12 @@ const REGISTRATION_EN=Object.freeze({
  '回答は企画準備と開催に関する連絡に使用し、個別回答は若手会の運営メンバーだけが確認できます。':'Responses will be used for planning and event communication. Only the group’s organizers can view individual responses.'
 });
 function registrationEnglish(value){
- const text=String(value??'');if(Object.hasOwn(REGISTRATION_EN,text))return REGISTRATION_EN[text];
+ const text=String(value??'').trim();if(Object.hasOwn(REGISTRATION_EN,text))return REGISTRATION_EN[text];
  const base=text.replace(/(?:\s*[（(]\s*(?:任意|必須|optional|required)\s*[）)])+\s*$/iu,'');
  const fieldKey=[base,base+'（任意）',base+'（必須）'].find(key=>Object.hasOwn(REGISTRATION_EN,key));
  const fieldTranslation=fieldKey?REGISTRATION_EN[fieldKey]:'';
  if(fieldTranslation)return fieldTranslation.replace(/(?:\s*[（(]\s*(?:任意|必須|optional|required)\s*[）)])+\s*$/iu,'');
- const sentences=text.match(/[^。]+。|[^。]+$/g)||[];
+ const sentences=(text.match(/[^。]+。|[^。]+$/g)||[]).map(s=>s.trim()).filter(Boolean);
  return sentences.length&&sentences.every(s=>Object.hasOwn(REGISTRATION_EN,s))?sentences.map(s=>REGISTRATION_EN[s]).join(' '):text;
 }
 const formText=(tag,text)=>bilingual(tag,text,registrationEnglish(text));
@@ -96,7 +96,15 @@ const requestedLanguage=url.searchParams.get('lang');
 language((['ja','en'].includes(requestedLanguage)?requestedLanguage:readStored('wakate-display-language'))==='en');
 document.getElementById('language').onclick=()=>{language(!english);setStored('wakate-display-language',english?'en':'ja');url.searchParams.set('lang',english?'en':'ja');history.replaceState(history.state,'',url);};
 function link(ja,en,params){const node=el('a');node.append(bilingual('span',ja,en));node.href='registration.html?'+new URLSearchParams({...params,lang:english?'en':'ja'});return node;}
-function alertText(node,error){delete node.dataset.ja;delete node.dataset.en;node.textContent=error.message;}
+function registrationErrorEnglish(error){
+ if(error?.status===429)return 'Too many attempts. Please wait before trying again.';
+ if(error?.status===401||error?.status===403)return 'Please reopen this public form and try again. No sign-in is required.';
+ if(error?.status===404)return 'This form is currently unavailable. Please return to the event announcement.';
+ if(error?.status===409)return 'This form or response has changed. Check your saved response before trying again.';
+ if(error?.status===400||error?.status===422)return 'Please check the required fields and your email address, then try again.';
+ return 'The result could not be confirmed. Your entries are still here. Check your saved response before retrying.';
+}
+function alertText(node,error){return word(node,error?.message||'結果を確認できませんでした。',registrationErrorEnglish(error));}
 function message(ja,en){word(status,ja,en);}
 function action(ja,en,fn){
   const btn=bilingual('button',ja,en);btn.type='button';
@@ -218,7 +226,7 @@ function renderItem(data){
       if(pollName){payload.displayName=pollName.value;payload.comment=comment.value;}
       const active=[...form.elements].filter(n=>!n.disabled);active.forEach(n=>n.disabled=true);feedback.replaceChildren(bilingual('span','送信しています…','Sending…'));
       try{renderItem(await personal('items/'+item.id+'/response',{method:'PUT',body:payload}));}
-      catch(err){feedback.replaceChildren(el('p',err.message),action('入力を残して保存状況を確認','Check the saved response',async()=>{
+      catch(err){feedback.replaceChildren(alertText(el('p'),err),action('入力を残して保存状況を確認','Check the saved response',async()=>{
         const saved=await personal('items/'+item.id+'/response');if(saved.response&&saved.response.revision>(response?.revision||0))renderItem(saved);else feedback.replaceChildren(bilingual('p','新しい保存は確認できません。入力内容を確認して再度送信できます。','No new saved response was found. Check your input before retrying.'));
       }));}
       finally{active.forEach(n=>n.disabled=false);}
