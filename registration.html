@@ -54,26 +54,50 @@ const REGISTRATION_EN=Object.freeze({
  '宿泊・移動についての希望（任意）':'Accommodation and travel preferences (optional)',
  '参加する':'Will attend','検討中':'Considering','参加しない':'Will not attend','参加を希望する':'Interested in attending','参加を希望しない':'Not interested in attending',
  '2027年3月2日（火）17:00〜19:00（日本時間）、オンライン（Zoom）で開催します。':'Tuesday, 2 March 2027, 17:00–19:00 JST, online via Zoom.',
+ '2027年3月2日（火）17:00〜19:00（日本時間）、Zoomで開催します。':'Tuesday, 2 March 2027, 17:00–19:00 JST, via Zoom.',
+ '2027年3月2日（火）17:00～19:00（日本時間）、Zoomで開催します。':'Tuesday, 2 March 2027, 17:00–19:00 JST, via Zoom.',
+ '2027年5月18日（火）17:00〜19:00（日本時間）、Zoomで開催します。':'Tuesday, 18 May 2027, 17:00–19:00 JST, via Zoom.',
+ '2027年5月18日（火）17:00～19:00（日本時間）、Zoomで開催します。':'Tuesday, 18 May 2027, 17:00–19:00 JST, via Zoom.',
+ '2027年8月24日（火）17:00〜19:00（日本時間）、Zoomで開催します。':'Tuesday, 24 August 2027, 17:00–19:00 JST, via Zoom.',
+ '2027年8月24日（火）17:00～19:00（日本時間）、Zoomで開催します。':'Tuesday, 24 August 2027, 17:00–19:00 JST, via Zoom.',
+ '参加予定の把握と当日のご案内のための申込フォームです。':'Please use this form to let us know whether you plan to attend and to receive information for the session.',
+ 'ご回答は若手会の運営メンバーが確認します。':'The group’s organizers will review your response.',
  '2027年5月18日（火）17:00〜19:00（日本時間）、オンライン（Zoom）で開催します。':'Tuesday, 18 May 2027, 17:00–19:00 JST, online via Zoom.',
  '2027年8月24日（火）17:00〜19:00（日本時間）、オンライン（Zoom）で開催します。':'Tuesday, 24 August 2027, 17:00–19:00 JST, online via Zoom.',
  '発表後、函館で計画中の現地見学会について30〜60分共有します。':'After the presentations, a 30–60 minute briefing will introduce the proposed Hakodate field visit.',
+ '発表後に函館で計画中の現地見学会を紹介する時間があります（30〜60分、19:30〜20:00終了予定）。':'After the presentations, we will introduce the proposed Hakodate field visit for a further 30–60 minutes, ending between 19:30 and 20:00 JST.',
+ '発表後に函館で計画中の現地見学会を紹介する時間があります（30～60分、19:30～20:00終了予定）。':'After the presentations, we will introduce the proposed Hakodate field visit for a further 30–60 minutes, ending between 19:30 and 20:00 JST.',
  '終了は19:30〜20:00の予定です。':'The session is expected to finish between 19:30 and 20:00 JST.',
  '回答は参加人数の把握と開催に関する連絡に使用します。':'Your response will be used to plan attendance and communicate about the event.',
  '個別回答は若手会の運営メンバーだけが確認できます。':'Only the group’s organizers can view individual responses.',
  '2027年8月31日を候補に、函館・道南での現地見学会を検討しています。':'A field visit to Hakodate and southern Hokkaido is being considered for 31 August 2027.',
+ '2027年8月31日（火）を候補に、函館・道南での現地見学会を検討しています。':'A field visit to Hakodate and southern Hokkaido is being considered for Tuesday, 31 August 2027.',
+ '日程・見学先・定員・参加費・交通費等の支援は未確定です。':'The date, destinations, capacity, participation fee, and support for travel and other expenses have not yet been confirmed.',
+ '企画検討のために参加希望を伺うもので、参加枠・宿泊・交通の予約を確定するものではありません。':'This form asks about your interest to help us plan the event. It does not reserve a place, accommodation or transport.',
+ 'ご回答は若手会の運営メンバーが確認し、企画の検討とご案内に使用します。':'The group’s organizers will review your response and use it to plan the event and provide further information.',
  '日程・訪問先・定員・参加費・旅費支援は未確定です。':'The date, destinations, capacity, fees and travel support have not yet been confirmed.',
  '現時点の参加希望を伺うもので、参加確定や宿泊の予約ではありません。':'This is an expression of interest; it does not confirm attendance or book accommodation.',
  '回答は企画準備と開催に関する連絡に使用し、個別回答は若手会の運営メンバーだけが確認できます。':'Responses will be used for planning and event communication. Only the group’s organizers can view individual responses.'
 });
-function registrationEnglish(value){
- const text=String(value??'').trim();if(Object.hasOwn(REGISTRATION_EN,text))return REGISTRATION_EN[text];
- const base=text.replace(/(?:\s*[（(]\s*(?:任意|必須|optional|required)\s*[）)])+\s*$/iu,'');
- const fieldKey=[base,base+'（任意）',base+'（必須）'].find(key=>Object.hasOwn(REGISTRATION_EN,key));
- const fieldTranslation=fieldKey?REGISTRATION_EN[fieldKey]:'';
- if(fieldTranslation)return fieldTranslation.replace(/(?:\s*[（(]\s*(?:任意|必須|optional|required)\s*[）)])+\s*$/iu,'');
- const sentences=(text.match(/[^。]+。|[^。]+$/g)||[]).map(s=>s.trim()).filter(Boolean);
- return sentences.length&&sentences.every(s=>Object.hasOwn(REGISTRATION_EN,s))?sentences.map(s=>REGISTRATION_EN[s]).join(' '):text;
+// Ignore formatting whitespace only. Changed wording must have its own reviewed
+// translation; unknown or partly changed descriptions stay in their source language.
+const registrationTextKey=value=>String(value??'').replace(/\s+/gu,'');
+const REGISTRATION_EN_NORMALIZED=Object.freeze(Object.fromEntries(Object.entries(REGISTRATION_EN).map(([ja,en])=>[registrationTextKey(ja),en])));
+function approvedRegistrationEnglish(value){
+ const text=String(value??'');
+ if(Object.hasOwn(REGISTRATION_EN,text))return REGISTRATION_EN[text];
+ const key=registrationTextKey(text);
+ return Object.hasOwn(REGISTRATION_EN_NORMALIZED,key)?REGISTRATION_EN_NORMALIZED[key]:undefined;
 }
+function registrationEnglish(value){
+ const text=String(value??'').trim(),exact=approvedRegistrationEnglish(text);if(exact!==undefined)return exact;
+ const base=text.replace(/(?:\s*[（(]\s*(?:任意|必須|optional|required)\s*[）)])+\s*$/iu,'');
+ const fieldTranslation=[base,base+'（任意）',base+'（必須）'].map(approvedRegistrationEnglish).find(value=>value!==undefined);
+ if(fieldTranslation)return fieldTranslation.replace(/(?:\s*[（(]\s*(?:任意|必須|optional|required)\s*[）)])+\s*$/iu,'');
+ const sentences=(text.match(/[^。]+。|[^。]+$/g)||[]).map(s=>s.trim()).filter(Boolean),translated=sentences.map(approvedRegistrationEnglish);
+ return translated.length&&translated.every(value=>value!==undefined)?translated.join(' '):text;
+}
+
 const formText=(tag,text)=>bilingual(tag,text,registrationEnglish(text));
 function registrationFieldLabel(value){
  const label=String(value??''),suffix=/(?:\s*[（(]\s*(?:任意|必須|optional|required)\s*[）)])+\s*$/iu;
@@ -85,7 +109,7 @@ function language(en){
   document.title=en?'Event registration | JSHWR Young Researchers Group':'イベント参加受付｜水文・水資源学会 若手会';
   setStored('wakate-display-language',en?'en':'ja');
   for(const node of document.querySelectorAll('[data-en]')){node.dataset.ja??=node.textContent;node.textContent=en?node.dataset.en:node.dataset.ja;}
-  const toggle=document.getElementById('language');toggle.textContent=en?'日本語':'English';toggle.lang=en?'ja':'en';toggle.setAttribute('aria-label',en?'日本語に切り替え':'Switch to English');
+  const toggle=document.getElementById('language');toggle.textContent=en?'日本語':'English';toggle.lang=en?'ja':'en';toggle.setAttribute('aria-label',en?'Switch to Japanese':'Switch to English');
   for(const anchor of document.querySelectorAll('a[href]')){
     const target=new URL(anchor.href,location.href);
     if(target.origin!==location.origin&&!['jshwr-wakate.github.io','jshwr-wakate-ops.pages.dev'].includes(target.hostname))continue;
@@ -96,6 +120,7 @@ const requestedLanguage=url.searchParams.get('lang');
 language((['ja','en'].includes(requestedLanguage)?requestedLanguage:readStored('wakate-display-language'))==='en');
 document.getElementById('language').onclick=()=>{language(!english);setStored('wakate-display-language',english?'en':'ja');url.searchParams.set('lang',english?'en':'ja');history.replaceState(history.state,'',url);};
 function link(ja,en,params){const node=el('a');node.append(bilingual('span',ja,en));node.href='registration.html?'+new URLSearchParams({...params,lang:english?'en':'ja'});return node;}
+function eventAnnouncementUrl(){const target=new URL('./',location.href);target.searchParams.set('lang',english?'en':'ja');target.hash='activity/'+eventId;return target.href;}
 function registrationErrorEnglish(error){
  if(error?.status===429)return 'Too many attempts. Please wait before trying again.';
  if(error?.status===401||error?.status===403)return 'Please reopen this public form and try again. No sign-in is required.';
@@ -248,7 +273,7 @@ async function load(){
   content.replaceChildren();
   if(!data.items.length){const box=el('section');box.append(bilingual('h2','現在、受付中のフォームはありません','There are no open forms for this event.'));content.append(box);}
   for(const item of data.items){const target=link(item.definition.title,registrationEnglish(item.definition.title),{event:eventId,form:item.id});target.className='choice';target.append(bilingual('small',item.accepting?'　受付中':'　受付終了',item.accepting?' · Open':' · Closed'));content.append(target);}
-  const back=bilingual('a','活動の案内を見る','View the event announcement');back.href='./#activity/'+eventId;content.append(back);message('','');
+  const back=bilingual('a','活動の案内を見る','View the event announcement');back.href=eventAnnouncementUrl();content.append(back);message('','');
 }
 load().catch(err=>{alertText(status,err);content.replaceChildren(action('受付情報を再読み込み','Reload registration',()=>load()));});
 </script></body></html>
