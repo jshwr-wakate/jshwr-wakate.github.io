@@ -235,9 +235,9 @@ const SEED_ENGLISH=Object.freeze({
 'archive-2021':['Learning together online, 2020–2021','Earlier members sustained research presentations, doctoral talks and career exchange across regions.'],
 'archive-2019':['Flood control and water use at Lake Inba','A 2019 field visit and research discussion by earlier members around Lake Inba, Chiba.']
 });
-function seedEnglish(a,summary=false){if(isUnchangedStudySession(a))return '';const pair=hasSeedEnglish(a)&&SEED_ENGLISH[a.id];return pair?`<p class="seed-en${summary?' summary':''}" lang="en">${esc(pair[summary?1:0])}</p>`:'';}
+function seedEnglish(a,summary=false){if(uiEnglishText(a.title)||isUnchangedStudySession(a))return '';const pair=hasSeedEnglish(a)&&SEED_ENGLISH[a.id];return pair?`<p class="seed-en${summary?' summary':''}" lang="en">${esc(pair[summary?1:0])}</p>`:'';}
 function uiTranslationAttributes(value){const en=uiEnglishText(value);return en?' data-ui-en="'+esc(en)+'"':'';}
-function uiEnglishText(jp){const raw=String(jp).trim();return UI_ENGLISH[raw]||UI_ENGLISH[raw.replace(/^[←＋+\s]+|[↗→↓＋×\s]+$/g,'')]||'';}
+function uiEnglishText(jp){const raw=String(jp).trim();const key=raw.replace(/^[←＋+\s]+|[↗→↓＋×\s]+$/g,'');return (typeof ARTICLE_ENGLISH!=='undefined'&&(ARTICLE_ENGLISH[raw]||ARTICLE_ENGLISH[key]))||UI_ENGLISH[raw]||UI_ENGLISH[key]||'';}
 function markOriginalText(node){
  for(const child of [...node.childNodes]){
   if(child.nodeType===3){if(!child.textContent.trim()||/^[\s↗→←↓＋×+○△·/]+$/.test(child.textContent))continue;const span=document.createElement('span');span.className='ui-jp';span.lang='ja';child.replaceWith(span);span.append(child);}
@@ -245,10 +245,10 @@ function markOriginalText(node){
  }
 }
 function appendEnglish(node,en){if(node.matches('option,title'))return;if(!en||node.querySelector(':scope > .ui-en'))return;markOriginalText(node);node.dataset.uiTranslated='true';const small=document.createElement('small');small.className='ui-en';small.lang='en';small.textContent=en;const input=node.querySelector(':scope > input,:scope > textarea,:scope > select');const arrow=[...node.children].find(el=>!el.classList.contains('ui-jp')&&/^[\s↗→←↓＋+]+$/.test(el.textContent));node.insertBefore(small,input||arrow||null);}
-function englishError(error){if(error?.status===429)return 'Too many attempts. Please wait before trying again.';if(error?.scope==='public_participation'&&[401,403].includes(error?.status))return 'Please reopen this form and try again. No sign-in is required for public forms.';if(error?.status===401)return 'Please sign in to continue.';if(error?.status===403)return 'This action requires approved site access or organizer permission. You can contact us before approval.';if(error?.status===409)return 'This item has changed or closed. Check its current status before retrying.';if(error?.status===422||error?.status===400)return 'Please check the marked fields and try again.';if(/確認でき|通信|保存結果/.test(error?.message||''))return 'We could not confirm the result. Keep your input and check your saved history before retrying.';return 'Please check the message above and try again.';}
+function englishError(error){if(error?.status===429)return 'Too many attempts. Please wait before trying again.';if(error?.scope==='public_participation'&&[401,403].includes(error?.status))return 'Please reopen this form and try again. No sign-in is required for public forms.';if(error?.status===401)return 'Please sign in to continue.';if(error?.status===403)return 'This action requires approved site access or organizer permission. You can contact us before approval.';if(error?.status===409)return 'This item has changed or closed. Check its current status before retrying.';if(error?.status===422||error?.status===400)return 'Please check the marked fields and try again.';if(/確認でき|通信|保存結果/.test(error?.message||''))return 'We could not confirm the result. Keep your input and check your saved history before retrying.';return 'Something went wrong. Please check your connection and try again.';}
 function appendEnglishError(node,error){const en=document.createElement('small');en.className='ui-en';en.lang='en';en.textContent=englishError(error);node.append(en);node.classList.add('translated-error');return node;}
 function uiEnglishParagraph(text){const p=document.createElement('p');p.className='english-note';p.lang='en';p.textContent=text;return p;}
-// Translate only explicitly marked content and finite authored UI labels. User input values and member-written bodies are preserved.
+// Translate explicitly marked content and reviewed, exact-match public article/UI text. Input values and unreviewed user content are preserved.
 function annotateEnglishUI(root=document){const selector='[data-ui-en],button,a.primary-link,a.admin-action,.nav a,.nav button,label,.admin-state,.inquiry-status,.row-status,.upcoming-status,.listing-group > h4,#upcoming-title,.section-heading h2,.detail-next > h3,.detail-crosslinks button,.activity-browser > summary,.annual-cycle b,#detail-type,#event-resources > h3,#info-title,#grid-title,#toast,.material-card h4,.materials-heading h3,.materials-heading p,.material-notes summary,.material-provenance,.material-large-preview + h3,.materials-actions a,.material-empty p,.admin-note';const nodes=[];if(root.matches?.(selector))nodes.push(root);nodes.push(...root.querySelectorAll(selector));for(const node of nodes){if(node.closest('[data-language-control],[data-user-content],.post-body,.post-reply,.inquiry-message,.part-answer-summary')||node.matches('option,title')||node.classList.contains('answer-choice')||node.querySelector(':scope > .ui-en'))continue;const direct=[...node.childNodes].filter(n=>n.nodeType===3).map(n=>n.textContent).join('').trim();const en=node.dataset.uiEn||uiEnglishText(direct);if(en)appendEnglish(node,en);}}
 const LANGUAGE_KEY='wakate-display-language';
 function selectedLanguage(){try{return localStorage.getItem(LANGUAGE_KEY)==='en'?'en':'ja';}catch{return 'ja';}}
@@ -263,11 +263,22 @@ function setDisplayLanguage(value,persist=true){
 function uiElement(tag,className,jp,en=uiEnglishText(jp||"")){return setUiText(element(tag,className),jp||"",en);}
 function setUiText(node,jp,en){node.textContent=jp;if(en)node.dataset.uiEn=en;else delete node.dataset.uiEn;return node;}
 function syncAuthoredAttributes(lang=document.documentElement.dataset.uiLanguage){
- for(const [suffix,attribute]of[['Placeholder','placeholder'],['Aria','aria-label'],['Title','title'],['Alt','alt']])for(const node of document.querySelectorAll('[data-ui-'+suffix.toLowerCase()+'-en]')){const en=node.dataset['ui'+suffix+'En'];const key='ui'+suffix+'Ja';if(node.dataset[key]===undefined)node.dataset[key]=node.getAttribute(attribute)||'';const value=lang==='en'?en:node.dataset[key];if(node.getAttribute(attribute)!==value)node.setAttribute(attribute,value);}
+ for(const [suffix,attribute]of[['Placeholder','placeholder'],['Aria','aria-label'],['Title','title'],['Alt','alt'],['Href','href']])for(const node of document.querySelectorAll('[data-ui-'+suffix.toLowerCase()+'-en]')){const en=node.dataset['ui'+suffix+'En'];const key='ui'+suffix+'Ja';if(node.dataset[key]===undefined)node.dataset[key]=node.getAttribute(attribute)||'';const value=lang==='en'?en:node.dataset[key];if(node.getAttribute(attribute)!==value)node.setAttribute(attribute,value);}
  for(const node of document.querySelectorAll('option[data-ui-en],title[data-ui-en]')){if(node.dataset.uiJa===undefined)node.dataset.uiJa=node.textContent;const value=lang==='en'?node.dataset.uiEn:node.dataset.uiJa;if(node.textContent!==value)node.textContent=value;}
+}
+// Keep public forms in the selected language without touching input values.
+function syncPublicLanguageLinks(lang=document.documentElement.dataset.uiLanguage){
+ for(const link of document.querySelectorAll('a[href]:not([download])')){
+  const url=new URL(link.href,document.baseURI);
+  if(!['https://jshwr-wakate.github.io','https://jshwr-wakate-ops.pages.dev',location.origin].includes(url.origin))continue;
+  if(!/\/(?:registration|contact|team-login|index|activity-editor)\.html$|\/office\/?$|^\/$/.test(url.pathname))continue;
+  url.searchParams.set('lang',lang==='en'?'en':'ja');
+  if(link.href!==url.href)link.href=url.href;
+ }
 }
 function syncResponseLabels(lang=document.documentElement.dataset.uiLanguage){
  syncAuthoredAttributes(lang);
+ syncPublicLanguageLinks(lang);
  if(typeof syncInquiryOptions==='function')syncInquiryOptions(lang);
  for(const control of document.querySelectorAll('.part-input-table input[aria-label],.part-quick button[aria-label]')){const jp=control.dataset.uiAriaJa||control.getAttribute('aria-label');if(!jp)continue;control.dataset.uiAriaJa=jp;control.setAttribute('aria-label',lang==='en'?jp.replace(/参加できる/g,'Available').replace(/調整できる/g,'Maybe').replace(/難しい/g,'Unavailable'):jp);}
 }
